@@ -5,11 +5,12 @@ SFTPs ``custom_components/freezekeeper/`` to the HA config dir and restarts HA c
 Used for the ha-test1 dev loop (panel/card cache-bust on each manifest version bump).
 
 Credentials are **never** committed. They are read, in order of precedence, from:
-  1. environment variables (HA_DEPLOY_HOST / _PORT / _USER / _PASSWORD / _REMOTE)
+  1. environment variables (HA_DEPLOY_HOST / _PORT / _USER / _KEY / _PASSWORD / _REMOTE)
   2. a git-ignored ``scripts/deploy.local.env`` (simple ``KEY=VALUE`` lines)
-  3. the defaults below (LAN-local host/user; password has no default)
+  3. the defaults below (LAN-local host/user; key and password have no default)
 
 Copy ``scripts/deploy.local.env.example`` → ``scripts/deploy.local.env`` and set
+``HA_DEPLOY_KEY`` (path to an SSH private key, preferred) or
 ``HA_DEPLOY_PASSWORD`` (and override host etc. if your instance differs).
 
 Usage:
@@ -34,7 +35,8 @@ DEFAULTS = {
     "HA_DEPLOY_HOST": "192.168.178.98",
     "HA_DEPLOY_PORT": "22",
     "HA_DEPLOY_USER": "root",
-    "HA_DEPLOY_PASSWORD": "",  # no default — must be provided
+    "HA_DEPLOY_KEY": "",  # SSH private key path — preferred over the password
+    "HA_DEPLOY_PASSWORD": "",  # fallback if no key is set
     "HA_DEPLOY_REMOTE": "/config/custom_components/freezekeeper",
 }
 
@@ -75,13 +77,14 @@ def main() -> int:
     host = _cfg("HA_DEPLOY_HOST", file_env)
     port = int(_cfg("HA_DEPLOY_PORT", file_env))
     user = _cfg("HA_DEPLOY_USER", file_env)
+    key = _cfg("HA_DEPLOY_KEY", file_env)
     pwd = _cfg("HA_DEPLOY_PASSWORD", file_env)
     remote = _cfg("HA_DEPLOY_REMOTE", file_env)
     local = Path(args.local).resolve()
 
-    if not pwd:
+    if not key and not pwd:
         print(
-            "error: no password — set HA_DEPLOY_PASSWORD or scripts/deploy.local.env "
+            "error: no credentials — set HA_DEPLOY_KEY or HA_DEPLOY_PASSWORD or scripts/deploy.local.env "
             "(see scripts/deploy.local.env.example)",
             file=sys.stderr,
         )
@@ -93,7 +96,11 @@ def main() -> int:
     ssh = paramiko.SSHClient()
     ssh.set_missing_host_key_policy(paramiko.AutoAddPolicy())
     print(f"Connecting {user}@{host}:{port} …")
-    ssh.connect(host, port=port, username=user, password=pwd, timeout=15)
+    if key:
+        ssh.connect(host, port=port, username=user, key_filename=os.path.expanduser(key),
+                    allow_agent=False, look_for_keys=False, timeout=15)
+    else:
+        ssh.connect(host, port=port, username=user, password=pwd, timeout=15)
     sftp = ssh.open_sftp()
 
     def mkdirs(path: str) -> None:
