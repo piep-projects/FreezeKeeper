@@ -1,6 +1,7 @@
 # FreezeKeeper — Roadmap-Vorschlag: Erfassen per Code (ohne Etikettendrucker)
 
-> **Status: Entwurf zur Diskussion (04.12.2026).** Noch nichts davon ist beschlossen.
+> **Status: Entwurf zur Diskussion (04.12.2026, ergänzt 05.12.2026).** Beschlossen ist
+> bisher nur 4.0 (zwei getrennte Einstiege zur Neuaufnahme). Alles andere ist Vorschlag.
 > Das Dokument trennt **Ist-Stand** (im Code v0.3.8 nachgesehen), **Vorschlag** und
 > **offene Punkte**. Was nicht ausprobiert wurde, ist als *ungetestet* markiert.
 
@@ -43,6 +44,22 @@ Drei Arten von Codes sollen nebeneinander funktionieren:
 ---
 
 ## 4. Ablauf
+
+### 4.0 Zwei Einstiege zur Neuaufnahme — *entschieden 05.12.2026*
+
+Neuaufnahmen kommen über zwei getrennte Einstiege mit eigenen Formularen:
+
+| | Neuaufnahme mit Etikettendruck | Neu erfassen mit vorhandenem Code |
+|---|---|---|
+| Einstieg | ＋ im Panel (wie heute) | nur über einen Scan (Deep-Link `?code=`, 4.1) eines unbekannten Codes |
+| Formular | heutiges `_vAdd`, **unverändert** | neue Ansicht 5.1 |
+| Code | FreezeKeeper vergibt die ID und druckt sie | liegt schon vor (Aufkleber oder EAN) |
+| Pflichtfelder | Name, Kategorie, Gefriereinheit (wie heute; die Kategorie liefert die Haltbarkeit, die auf dem Etikett steht, `label_printer.py`) | nur Name (4.3) |
+| Abschluss | „🖨 n Etikett(en) drucken & speichern“ | „✓ Einlagern“, ohne Druck |
+
+Gründe: Der bestehende Druckablauf bleibt unberührt (Grundsatz 2), und jedes Formular verlangt nur die Felder, die sein Weg braucht.
+
+Folge dieser Entscheidung: Ohne Drucker gibt es im Panel **keinen ＋-Einstieg**. Wer keinen Scanner zur Hand hat oder einen Code von Hand eingeben will, kommt nicht in „Neu erfassen“. Dasselbe betrifft den Rückfall bei fehlendem HTTPS (Kamera im Browser nicht verfügbar). Ob dafür eine Code-Eingabe nötig ist, ist offen (Punkt 7).
 
 ### 4.1 Andockstelle: Deep-Link ins Panel
 
@@ -110,6 +127,8 @@ Die Bestätigung könnte im Panel stattfinden (Deep-Link, mit Anmeldung) oder au
 ## 5. UI-Skizzen (Panel, mobil)
 
 ### 5.1 Unbekannter Code
+
+Diese Ansicht öffnet sich nur nach dem Scan eines unbekannten Codes (4.0). Die heutige Neuaufnahme mit Druck bleibt daneben unverändert bestehen.
 
 ```
 ╔══════════════════════════════════╗
@@ -229,3 +248,6 @@ Jede Phase aktualisiert FDS, Handbuch und README im selben Pull Request und wird
 4. **Bestätigte Entnahme:** im Panel (mit Anmeldung) oder auf der Webhook-Seite (GET zeigt, POST bucht)? Soll sie irgendwann Standard werden?
 5. **Sorte:** abgeleitet aus den Packungen (Vorschlag) oder eigene Tabelle?
 6. **Aufgabenteilung:** wer übernimmt welche Phase?
+7. **Code-Eingabe von Hand:** Weil es ohne Drucker kein ＋ gibt (4.0): Braucht man eine Eingabe für Codes ohne Scanner bzw. ohne HTTPS, und wo sitzt sie? Oder reicht der Weg über die native Kamera-App?
+8. **Erfassen ganz ohne Code** (ohne Drucker, ohne Aufkleber): Ist das vorgesehen? Die Packung wäre dann nur über die Liste auffindbar. Nach der Entscheidung 4.0 gibt es dafür keinen Einstieg.
+9. **Nachdruck für Packungen mit vorhandenem Code** („🖨 Etikett“ in 5.4): Fehlt die Kategorie, steht auf dem Etikett keine Haltbarkeit. Möglich wäre: Druck sperren, „Haltbarkeit unbekannt“ drucken oder vor dem Druck nach der Kategorie fragen.
