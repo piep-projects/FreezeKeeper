@@ -1,8 +1,8 @@
 # Änderungen und offene Fragen
 
-Diese Übersicht beschreibt die Verbesserungen in der lokalen FreezeKeeper-Testinstanz. Die Bedienung steht auf den verlinkten Handbuchseiten. Dies ist weder ein Versionsprotokoll des Originalprojekts noch der Stand des produktiven Home Assistant Green.
+Diese Übersicht nennt die Erweiterungen im FreezeKeeper-Fork. Die Bedienung steht auf den verlinkten Handbuchseiten.
 
-## Umgesetzt bis zum 7. Dezember 2026
+## Im Fork umgesetzt
 
 | Bereich | Verbesserung | Anleitung |
 | --- | --- | --- |
@@ -16,7 +16,7 @@ Diese Übersicht beschreibt die Verbesserungen in der lokalen FreezeKeeper-Testi
 
 ## Getrenntes Experiment mit Etikettvorlagen
 
-Helle und dunkle SVG-Vorlagen, eine Schriftauswahl im Browser und ein Prototyp mit `resvg_py` wurden außerhalb von FreezeKeeper ausprobiert. Sie haben weder den Pillow-Renderer ersetzt noch sind sie eine Benutzereinstellung. Der oben beschriebene Etikettablauf verwendet weiterhin gespeicherte PNGs. Vorlagen und technische Details stehen unter [Entwicklung](development.md#svg-vorlagen-als-experiment).
+Helle und dunkle SVG-Vorlagen, eine Schriftauswahl im Browser und eine PNG-Erzeugung mit `resvg_py` sind getrennte Versuche. Sie haben die Bitmap-Zeichnung mit Pillow nicht ersetzt und sind keine Benutzereinstellung. Vorlagen und Ansätze stehen unter [Entwicklung](development.md#svg).
 
 ## Offene Entscheidungen und Prüfungen
 
@@ -26,4 +26,4 @@ Helle und dunkle SVG-Vorlagen, eine Schriftauswahl im Browser und ein Prototyp m
 - Browser- und Brother-Druck mit echter Hardware sowie eine Mehrfachentnahme mit entbehrlichen Testeinträgen prüfen.
 - Entscheiden, wann ältere PNG-Versionen entfernt werden dürfen, ohne gespeicherte Direktlinks zu beschädigen.
 
-Die technischen Zusammenhänge stehen unter [Entwicklung](development.md); ausführliche Prüfergebnisse bleiben in der lokalen Projektübergabe. Auf dem produktiven Home Assistant Green sind diese Änderungen noch nicht installiert.
+Die verschiedenen Ansätze sind unter [Entwicklung](development.md) beschrieben.

@@ -208,6 +208,7 @@ def ensure_label_images(
             unit.name if unit else entry.freezer_unit, entry.portions, entry.frozen_date,
             entry.mhd_min, entry.mhd_max, qr_url,
         ))
+        # A content-based URL keeps older labels printable after an entry changes.
         name_hash = hmac.new(webhook_id.encode(), label_data.encode(), sha256).hexdigest()[:24]
         name = f"{entry.id:06d}-{name_hash}-v3.png"
         path = label_dir / name

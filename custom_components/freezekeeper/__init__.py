@@ -230,6 +230,7 @@ def _register_services(hass: HomeAssistant, store: FreezeKeeperStore) -> None:
                 entries,
                 {c.id: c for c in store.get_categories()},
                 {u.id: u for u in store.get_freezer_units()},
+                # /local/ labels are public so they can be printed without a HA login.
                 Path(hass.config.path("www")) / "freezekeeper-labels",
                 _build_webhook_url(hass, webhook_id, entry_data.get(CONF_HA_URL, "")),
                 webhook_id,

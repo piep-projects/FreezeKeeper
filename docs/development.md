@@ -1,43 +1,53 @@
 # Entwicklung
 
-Diese Seite beschreibt die Ergänzungen im FreezeKeeper-Fork und ihren technischen Stand. Die Bedienung steht unter [Bestand](inventory.md) und [Etiketten und Drucken](labels.md). Die Änderungen laufen bisher in einer lokalen Home-Assistant-Testinstanz; auf dem produktiven Home Assistant Green sind sie nicht installiert.
+FreezeKeeper verwendet derzeit Bitmap-Etiketten. SVG-Vorlagen sind ein eigenständiger Entwurf für einen möglichen weiteren Weg. Diese Seite beschreibt die beiden Ansätze und die Ergänzungen der Bestandsansicht. Die [Bedienung](inventory.md) und die [Druckaktionen](labels.md) stehen im Handbuch.
 
-## Gespeicherte Etiketten und Vorschau
+## Etiketten und Vorschau
 
-Beim Anlegen und Abrufen aktiver Einträge erzeugt `label_printer.py` mit Pillow für jede Packung ein PNG. `ensure_label_images()` speichert es unter `config/www/freezekeeper-labels/`. Der Dienst in `__init__.py` ergänzt die Antwort um `label_url`, zum Beispiel `/local/freezekeeper-labels/<dateiname>.png`. Damit kann das Etikett später auch ohne eingerichteten Drucker geöffnet und gedruckt werden.
+### Bitmap/PNG
 
-Der Dateiname enthält die Packungs-ID, einen aus dem Etikettinhalt abgeleiteten Hash und eine Layout-Version. Ändert sich ein Eintrag, erhält sein Etikett eine neue URL; alte PNGs bleiben für bereits verwendete Direktlinks erhalten. Der Ordner `www` wird von Home Assistant ohne Anmeldung ausgeliefert. Im aktuellen QR-Code steht weiterhin ein Webhook-Link, der beim Aufruf sofort die Entnahme bucht. Diese Etiketten und Direktlinks sind daher nur für das vorgesehene lokale Netz gedacht.
+Für jede Packung wird ein PNG-Etikett gespeichert. Es ist auch dann vorhanden, wenn kein Drucker eingerichtet oder der Drucker gerade nicht erreichbar ist. Die Vorschau und der normale Druckdialog des Browsers verwenden dieses gespeicherte Bild. Nach einer Änderung der Packung entsteht ein neues Etikett mit einem neuen Link; ältere Etiketten bleiben erreichbar.
 
-Im Panel zeigt die Spalte **Etikett** ein kleines, anklickbares Vorschaubild; fehlt eine `label_url`, steht dort ein Strich. Ein Klick öffnet den Dialog mit dem PNG und bei einem einzelnen Eintrag mit einem Direktlink. Die Schaltfläche **Drucken** verwendet das gespeicherte Bild und öffnet den Browser-Druckdialog. **Direkt drucken** verwendet weiterhin den Brother-Druckpfad aus `label_printer.py`. Das Bild in der Bestandsliste ist auf dem [Screenshot des Bestands](images/inventory-selection.jpg) zu sehen.
+### Pillow
 
-| Teil | Zuständige Datei |
-| --- | --- |
-| PNG erzeugen, speichern und an Brother senden | `custom_components/freezekeeper/label_printer.py` |
-| `label_url` an Einträge anhängen und Dienste registrieren | `custom_components/freezekeeper/__init__.py` |
-| Vorschaubild, Dialog und Browser-Druck | `custom_components/freezekeeper/freezekeeper-panel.html` |
+Pillow zeichnet das Etikett als Bild: Rahmen, Text, Datumsfelder und QR-Code werden auf einer Pixel-Fläche angeordnet. Die Beschreibung kann mehrere Zeilen belegen; die Höhe des Bildes passt sich daran an. Der Kategoriename wird innerhalb seiner Tabellenzelle abgeschnitten, falls er zu lang ist. Für den direkten Brother-Druck wird das Bild mit derselben Zeichenroutine erzeugt und anschließend in Druckerdaten umgewandelt.
 
-Die Panel-Datei liegt zusätzlich unter `www/freezekeeper-panel.html`. Beide Kopien müssen bei Änderungen identisch bleiben; `__init__.py` kopiert die ausgelieferte Fassung beim Start nach `config/www/` der Home-Assistant-Instanz.
+Dieser Weg funktioniert ohne SVG-Renderer. Für ein anderes Layout müssen die Zeichenpositionen und Schriften in der Bildzeichnung angepasst werden.
 
-## Bestand und Mehrfachbearbeitung
+### Vorschau in der Bestandsliste
 
-Das Panel filtert die Liste beim Tippen nach der **Beschreibung**, ohne die ganze Ansicht neu aufzubauen. Weitere Filter stehen unter den Spaltenüberschriften. Optionale Spalten werden im Browser pro Home-Assistant-Benutzer gespeichert; Checkbox und Beschreibung bleiben sichtbar. Die Kopf-Checkbox wählt nur sichtbare Treffer aus oder ab, während die Fußleiste auf alle ausgewählten IDs wirkt, auch wenn ein späterer Filter einzelne Zeilen ausblendet.
+Die Spalte **Etikett** zeigt eine kleine Vorschau des PNGs. Ein Klick öffnet das Etikett in voller Größe; für ein einzelnes Etikett wird auch ein Direktlink angezeigt. Fehlt ein gespeichertes Etikett, erscheint an seiner Stelle ein Strich. Auf dem [Bestands-Screenshot](images/inventory-selection.jpg) sind die kleinen Vorschaubilder zu sehen.
 
-Ein kleines Werkzeug-Symbol am Zeilenende und ein Rechtsklick öffnen dieselben Aktionen. Für mehrere ausgewählte Packungen bietet die Fußleiste **Bearbeiten** an. Das Panel sendet nur ausgefüllte Felder an den Dienst `freezekeeper.update_entries`. `store.py` prüft alle IDs und Werte vor der Änderung und speichert die Einträge gemeinsam. Eine ungültige Auswahl wird vollständig abgelehnt. Bei neuer Kategorie oder neuem Einfrierdatum werden beide MHD-Daten neu berechnet; ID und Packungsnummerierung bleiben bestehen. Danach werden die betroffenen Etikett-URLs neu ermittelt.
+## SVG
 
-Die zugehörigen Prüfungen stehen in `tests/test_bulk_edit.py`: gezielte Änderungen, Ablehnung einer ungültigen Auswahl, MHD-Neuberechnung und neue Etikett-URL nach einer Änderung. Die [Bedienung mit Screenshots](inventory.md) steht im Handbuch.
+### Templates
 
-## SVG-Vorlagen als Experiment
+Ein SVG-Template trennt Gestaltung und Daten. Textfelder wie `name`, `category` oder `mhd` haben eine feste ID; beim Erzeugen des Etiketts wird ihr Beispieltext durch die Werte der Packung ersetzt. Das Kategoriefeld hat einen Clip-Bereich, damit langer Text nicht in die nächste Zelle läuft.
 
-Die [helle Vorlage](prototypes/label-normal.svg) und die [dunkle Vorlage](prototypes/label-dark.svg) sind Kopien aus einem **separaten Prototyp**, damit die Gestaltung hier sichtbar und diskutierbar ist. Beide haben dieselben Datenfelder als SVG-Element-IDs: `entry-id`, `name`, `frozen-date`, `portions`, `category` und `mhd`. Der Text wird am jeweiligen Element ersetzt; das Feld `category` ist durch `category-clip` begrenzt. Die dunkle Variante verwendet einen vertikalen Verlauf und weiße Schrift. Das Feld „QR später“ ist nur ein Platzhalter.
+Die beiden Entwürfe haben dieselben Datenfelder. **Normal** verwendet einen hellen Hintergrund; **Dunkel** einen dunklen Verlauf mit weißer Schrift. „QR später“ ist ein Platzhalter und kein funktionsfähiger Code.
 
-![Helle Etikettvorlage](prototypes/label-normal.svg)
+[Normal als SVG öffnen](prototypes/label-normal.svg) · [Dunkel als SVG öffnen](prototypes/label-dark.svg)
 
-![Dunkle Etikettvorlage](prototypes/label-dark.svg)
+![Helles SVG-Etikett](prototypes/label-normal.svg)
 
-Im separaten Prototyp füllt `render.py` die SVG-Felder aus JSON-Daten und erzeugt mit `resvg_py` ein PNG. Eine Browser-Testseite wechselt zwischen beiden Vorlagen und lädt testweise TTF-, OTF-, WOFF- oder WOFF2-Schriften. Die gewählte Schrift bleibt nur in diesem Browser-Tab. Der Python-Renderer verwendet derzeit gebündelte DejaVu-Schriften und verarbeitet nur die helle Vorlage; die Auswahl aus der Browser-Testseite wird nicht übernommen.
+![Dunkles SVG-Etikett](prototypes/label-dark.svg)
 
-**Stand:** FreezeKeeper selbst verwendet weiterhin Pillow. Es gibt noch keine Vorlagen- oder Schriftauswahl in der Integration. Die SVGs sind weder Druckvorlagen des aktuellen Brother-Ablaufs noch Grundlage der gespeicherten PNGs. Vor einer Übernahme müssen Rendering, Schriftverwaltung, Druckbarkeit und der Betrieb auf Home Assistant Green geprüft werden.
+### Schriften und PNG-Erzeugung
 
-## Offene Arbeit
+Eine Browser-Demo kann zwischen den Templates wechseln und testweise eine eigene TTF-, OTF-, WOFF- oder WOFF2-Schrift laden. Diese Auswahl gilt nur für die Demo. Ein separater Versuch füllt die SVG-Felder mit Daten und wandelt die helle Vorlage mit `resvg_py` in ein PNG um. Dort werden gebündelte DejaVu-Schriften verwendet; hochgeladene Browser-Schriften werden nicht übernommen.
 
-Die noch zu treffenden Entscheidungen stehen gesammelt unter [Änderungen und offene Fragen](changes.md#offene-entscheidungen-und-prufungen). Besonders wichtig sind das spätere QR-Ziel mit bestätigter Entnahme, der Umgang mit alten Etikettlinks und Tests mit echtem Drucker. Ausführliche Testnotizen liegen in der lokalen Projektübergabe; die hier veröffentlichten SVGs und Screenshots enthalten keine funktionsfähigen QR-Codes oder Zugangsdaten.
+Die SVGs sind **noch nicht** Teil der FreezeKeeper-Etiketterzeugung. Bevor sie die Bitmap-Zeichnung ersetzen oder ergänzen können, müssen Template-Auswahl, dauerhafte Schriftverwaltung und die Ausgabe für den Druck geklärt werden.
+
+## Bestandsansicht
+
+### Suche, Spalten und Auswahl
+
+Die Suche filtert beim Tippen nach der Beschreibung. Spaltenfilter und Sortierung wirken auf dieselbe Liste. Optionale Spalten lassen sich pro Benutzer ausblenden; Checkbox und Beschreibung bleiben sichtbar. Die Checkbox oben wählt nur die gerade sichtbaren Treffer aus oder ab. Die Fußleiste bezieht sich weiterhin auf alle ausgewählten Packungen, auch auf später ausgeblendete.
+
+### Aktionen und Mehrfachbearbeitung
+
+Ein Werkzeug-Symbol am Zeilenende und ein Rechtsklick öffnen dieselben Aktionen. Für mehrere ausgewählte Packungen bietet die Fußleiste gemeinsames Bearbeiten an. Nur ausgefüllte Felder werden geändert. Ungültige Auswahlen werden vollständig abgelehnt; bei einer neuen Kategorie oder einem neuen Einfrierdatum werden die MHD-Daten neu berechnet. Die [Anleitung mit Screenshots](inventory.md) zeigt den Ablauf.
+
+## Offene Entscheidungen
+
+Der zukünftige QR-Ablauf, die Übernahme der SVG-Templates und der Umgang mit alten Etikettlinks stehen unter [Änderungen und offene Fragen](changes.md#offene-entscheidungen-und-prufungen).

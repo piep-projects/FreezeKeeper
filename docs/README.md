@@ -1,6 +1,6 @@
 # FreezeKeeper-Handbuch
 
-Diese Dokumentation beschreibt den Stand der lokalen Home-Assistant-Testinstanz vom 7. Dezember 2026. Die Bezeichnungen der Schaltflächen entsprechen der deutschen Oberfläche.
+Diese Dokumentation beschreibt die Bedienung und die Erweiterungen des FreezeKeeper-Forks. Die Bezeichnungen der Schaltflächen entsprechen der deutschen Oberfläche.
 
 ## FreezeKeeper verwenden
 
@@ -9,11 +9,9 @@ Diese Dokumentation beschreibt den Stand der lokalen Home-Assistant-Testinstanz 
 
 ## Projektstand
 
-- [Entwicklung](development.md) erklärt die Ergänzungen im Fork, die betroffenen Dateien und den Stand des SVG-Experiments.
+- [Entwicklung](development.md) erklärt die Wege für Etiketten, die SVG-Templates und die Ergänzungen der Bestandsansicht.
 - [Änderungen und offene Fragen](changes.md) hält die Verbesserungen und noch ausstehenden Entscheidungen fest.
-- Das bisherige `HANDBUCH.md` im Stammverzeichnis des Repositories enthält weiterhin die Anleitungen zu Installation, Dashboard, Kategorien und Gefriereinheiten. Diese Themen können später hierher umziehen.
-- `FDS.md` im Stammverzeichnis bleibt die funktionale Spezifikation. Der lokale Testaufbau und der Implementierungsstand werden getrennt von diesem Benutzerhandbuch dokumentiert.
+- `HANDBUCH.md` im Stammverzeichnis des Repositories enthält die Anleitungen zu Installation, Dashboard, Kategorien und Gefriereinheiten.
+- `FDS.md` im Stammverzeichnis ist die funktionale Spezifikation.
 
-Die Screenshots zeigen Testeinträge und Beispiel-Etiketten ohne funktionsfähigen QR-Code oder Zugangsdaten. Auf dem produktiven Home Assistant Green sind diese Änderungen noch nicht installiert.
-
-Wenn sich ein Ablauf ändert, aktualisieren wir die passende Anleitung, ergänzen [Änderungen und offene Fragen](changes.md) und ersetzen veraltete Screenshots.
+Die Screenshots zeigen Beispiel-Einträge und Etiketten ohne funktionsfähigen QR-Code oder Zugangsdaten.

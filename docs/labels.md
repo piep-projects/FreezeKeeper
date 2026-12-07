@@ -10,7 +10,7 @@ Mit **Speichern** werden Packungen auch ohne eingerichteten Drucker erfasst. Fre
 | **Drucken** | Öffnet den normalen Druckdialog des Browsers für das gespeicherte Etikett. Mehrere ausgewählte Etiketten werden auf getrennten Druckseiten vorbereitet. |
 | **Etikett öffnen** | Öffnet die Vorschau des gespeicherten PNGs, ohne zu drucken. |
 
-Diese Aktionen sind über das Werkzeug-Symbol der Zeile, das Kontextmenü per Rechtsklick und die Fußleiste für ausgewählte Packungen erreichbar. Ein Ausdruck auf einem echten Drucker wurde in der lokalen Testinstanz noch nicht geprüft.
+Diese Aktionen sind über das Werkzeug-Symbol der Zeile, das Kontextmenü per Rechtsklick und die Fußleiste für ausgewählte Packungen erreichbar.
 
 Wenn sich ein Eintrag ändert, erhält das neu erzeugte Etikett eine neue URL. So zeigt der Browser kein veraltetes Bild aus seinem Zwischenspeicher. Vorhandene PNGs und bereits gedruckte Etiketten bleiben erhalten.
 
@@ -22,4 +22,4 @@ Der QR-Code enthält derzeit eine Webhook-URL, die beim Öffnen sofort eine Entn
 
 ## Experiment mit SVG-Vorlagen
 
-Die hellen und dunklen SVG-Vorlagen sowie die Seite zum Testen eigener Schriften sind getrennte Experimente. FreezeKeeper erzeugt die gespeicherten Etiketten weiterhin mit Pillow. Der hier beschriebene Ablauf hängt nicht von diesen Experimenten ab. Die [Entwicklerdokumentation](development.md#svg-vorlagen-als-experiment) zeigt beide Vorlagen und erklärt den Prototyp.
+Die hellen und dunklen SVG-Vorlagen sowie die Seite zum Testen eigener Schriften sind getrennte Experimente. FreezeKeeper erzeugt die gespeicherten Etiketten weiterhin mit Pillow. Der hier beschriebene Ablauf hängt nicht von diesen Experimenten ab. Die [Entwicklerdokumentation](development.md#svg) zeigt beide Vorlagen und erklärt den Ansatz.
