@@ -19,7 +19,3 @@ Lange Kategorienamen werden innerhalb des Kategoriefelds auf dem gespeicherten E
 ## Aktuelles QR-Verhalten
 
 Der QR-Code enthält derzeit eine Webhook-URL, die beim Öffnen sofort eine Entnahme bucht. Wer den QR-Code lesen kann, kann diese Entnahme auslösen. Verwende die aktuellen Etikettlinks deshalb nur im vorgesehenen lokalen Netzwerk. Eine Produktseite mit ausdrücklicher Bestätigung der Entnahme ist geplant, aber noch nicht umgesetzt.
-
-## Experiment mit SVG-Vorlagen
-
-Die hellen und dunklen SVG-Vorlagen sowie die Seite zum Testen eigener Schriften sind getrennte Experimente. FreezeKeeper erzeugt die gespeicherten Etiketten weiterhin mit Pillow. Der hier beschriebene Ablauf hängt nicht von diesen Experimenten ab. Die [Entwicklerdokumentation](development.md#svg) zeigt beide Vorlagen und erklärt den Ansatz.

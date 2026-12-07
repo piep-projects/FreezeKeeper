@@ -14,16 +14,9 @@ Diese Übersicht nennt die Erweiterungen im FreezeKeeper-Fork. Die Bedienung ste
 | Aktionen | Ein kleines einfarbiges Werkzeug-Symbol und ein Kontextmenü per Rechtsklick bieten dieselben Zeilenaktionen. Escape schließt Menüs und Etikettvorschau. | [Bestand](inventory.md) |
 | Bearbeitung | Ausgewählte Packungen können gemeinsam bearbeitet werden. Ungültige Auswahlen werden vollständig abgelehnt. Änderungen an Kategorie oder Einfrierdatum berechnen das MHD neu; aktualisierte Etiketten erhalten eine neue URL. | [Bestand](inventory.md) |
 
-## Getrenntes Experiment mit Etikettvorlagen
-
-Helle und dunkle SVG-Vorlagen, eine Schriftauswahl im Browser und eine PNG-Erzeugung mit `resvg_py` sind getrennte Versuche. Sie haben die Bitmap-Zeichnung mit Pillow nicht ersetzt und sind keine Benutzereinstellung. Vorlagen und Ansätze stehen unter [Entwicklung](development.md#svg).
-
-## Offene Entscheidungen und Prüfungen
+## Offene Entscheidungen
 
 - Entscheiden, ob sowohl die Werkzeug-Aktionen in der Zeile als auch das Kontextmenü bleiben sollen.
 - Den QR-Code mit sofortiger Entnahme durch eine Produktseite mit Bestätigung ersetzen; dabei das Verhalten bereits gedruckter Etiketten klären.
 - Entscheiden, ob SVG-Vorlagen und eigene Schriften Teil der Etiketterzeugung werden sollen. Derzeit sind sie nur ein Prototyp.
-- Browser- und Brother-Druck mit echter Hardware sowie eine Mehrfachentnahme mit entbehrlichen Testeinträgen prüfen.
 - Entscheiden, wann ältere PNG-Versionen entfernt werden dürfen, ohne gespeicherte Direktlinks zu beschädigen.
-
-Die verschiedenen Ansätze sind unter [Entwicklung](development.md) beschrieben.

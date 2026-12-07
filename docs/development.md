@@ -50,4 +50,4 @@ Ein Werkzeug-Symbol am Zeilenende und ein Rechtsklick öffnen dieselben Aktionen
 
 ## Offene Entscheidungen
 
-Der zukünftige QR-Ablauf, die Übernahme der SVG-Templates und der Umgang mit alten Etikettlinks stehen unter [Änderungen und offene Fragen](changes.md#offene-entscheidungen-und-prufungen).
+Der zukünftige QR-Ablauf, die Übernahme der SVG-Templates und der Umgang mit alten Etikettlinks stehen unter [Änderungen und offene Fragen](changes.md#offene-entscheidungen).
