@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Callable
+from dataclasses import replace
 from datetime import date, datetime, timedelta
 from typing import Any
 
@@ -100,6 +101,39 @@ class FreezeKeeperStore:
         entry.withdrawn_at = datetime.now()
         await self._async_save()
         return entry
+
+    async def async_update_entries(self, ids: list[int], changes: dict[str, Any]) -> list[FreezeEntry]:
+        allowed = {"description", "category_id", "portions", "freezer_unit", "frozen_date"}
+        if not ids or len(ids) != len(set(ids)) or not changes or not changes.keys() <= allowed:
+            raise ValueError("Einträge und mindestens ein gültiges Feld angeben.")
+        entries = [self._entries.get(entry_id) for entry_id in ids]
+        if any(entry is None or entry.status != EntryStatus.ACTIVE for entry in entries):
+            raise ValueError("Mindestens ein Eintrag fehlt oder wurde bereits entnommen.")
+        if "description" in changes and not changes["description"].strip():
+            raise ValueError("Beschreibung darf nicht leer sein.")
+        if "description" in changes:
+            changes = {**changes, "description": changes["description"].strip()}
+        if "category_id" in changes and changes["category_id"] not in self._categories:
+            raise ValueError("Kategorie nicht gefunden.")
+        if "freezer_unit" in changes and changes["freezer_unit"] not in self._freezer_units:
+            raise ValueError("Gefriereinheit nicht gefunden.")
+        if "portions" in changes and not 1 <= changes["portions"] <= 100:
+            raise ValueError("Portionen müssen zwischen 1 und 100 liegen.")
+        if "frozen_date" in changes and not isinstance(changes["frozen_date"], date):
+            raise ValueError("Ungültiges Einfrierdatum.")
+
+        updated = []
+        for entry in entries:
+            fields = changes.copy()
+            if "category_id" in changes or "frozen_date" in changes:
+                category = self._categories[fields.get("category_id", entry.category_id)]
+                frozen_date = fields.get("frozen_date", entry.frozen_date)
+                fields["mhd_min"] = frozen_date + timedelta(days=category.min_days)
+                fields["mhd_max"] = frozen_date + timedelta(days=category.max_days)
+            updated.append(replace(entry, **fields))
+        self._entries.update(zip(ids, updated))
+        await self._async_save()
+        return updated
 
     def get_entry(self, entry_id: int) -> FreezeEntry | None:
         return self._entries.get(entry_id)

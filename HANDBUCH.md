@@ -91,7 +91,7 @@ Tippe auf **＋** im Dashboard oder im Panel-Header, um eine neue Packung zu erf
 | **Beschreibung** | Ja | Freitext, z. B. „Kichererbsen-Curry" |
 | **Kategorie** | Ja | Bestimmt die Haltbarkeitsdauer (min/max Tage) |
 | **Portionen** | Nein | Anzahl Portionen in dieser Packung |
-| **Packungen** | Nein | Wenn du mehrere identische Packungen einfrierst, hier die Gesamtzahl eintragen — es wird für jede Packung ein eigenes Etikett gedruckt |
+| **Packungen** | Nein | Wenn du mehrere identische Packungen einfrierst, hier die Gesamtzahl eintragen — für jede Packung wird ein eigenes Etikett gespeichert |
 | **Gefriereinheit** | Ja | Wo liegt die Packung? (z. B. „Gefriertruhe oben") |
 | **Einfrierdatum** | Ja | Voreingestellt auf heute |
 
@@ -107,16 +107,16 @@ Das ist der Zeitraum, in dem die Packung verbraucht werden sollte.
 
 ### Speichern und Drucken
 
-Tippe auf **„🖨 x Etikett(en) drucken & speichern"**.
+Tippe auf **„Speichern"**, um die Packungen ohne Drucker zu erfassen. Für jede Packung wird ein Etikettenbild gespeichert und in der Bestandsliste als anklickbare Vorschau gezeigt. Dort kannst du das Bild auch öffnen und später drucken.
 
-- Für jede Packung wird ein Datensatz angelegt und ein Etikett gedruckt.
-- Nach erfolgreichem Druck kehrt die Ansicht zum Dashboard zurück.
+**„x Etikett(en) speichern & an Brother senden"** erhält den bisherigen direkten Brother-Druckablauf.
+„Direkt drucken“ zeigt ohne eingerichtete Druckeradresse einen Hinweis statt einen Druckfehler. **„Drucken"** öffnet den normalen Druckdialog des Browsers für das gespeicherte Etikett. **„Etikett öffnen"** zeigt das Bild und seinen Direktlink, ohne zu drucken.
 
 ---
 
 ## 5. Etikett
 
-Jedes Etikett wird automatisch auf dem Brother QL-820NWBc gedruckt (62 mm Band).
+Jedes Etikett wird als PNG gespeichert. Mit einem eingerichteten Brother QL-820NWBc kann es zusätzlich direkt gedruckt werden (62 mm Band).
 
 <img src="mockup_label_larger_font.svg" alt="Etikett-Mockup" width="420">
 
@@ -189,7 +189,8 @@ Tippe auf einen der vier Kreise im Dashboard, um das Panel mit der gefilterten �
 
 | Spalte | Inhalt |
 |--------|--------|
-| (Checkbox) | Auswahl für Bulk-Druck |
+| (Checkbox) | Auswahl für gemeinsame Aktionen |
+| **Etikett** | Anklickbare Vorschau des gespeicherten Etiketts |
 | **ID** | 6-stellige Packungsnummer |
 | **Beschreibung** | Name und Packungsnummer (x/y) |
 | **Kategorie** | Lebensmittelkategorie |
@@ -197,10 +198,11 @@ Tippe auf einen der vier Kreise im Dashboard, um das Panel mit der gefilterten �
 | **St.** | Ampelstatus 🟢🟠🔴 |
 | **Port.** | Anzahl Portionen |
 | **Einheit** | Gefriereinheit |
+| **Aktionen** | Werkzeug-Symbol für die Aktionen dieser Zeile |
 
 ### Filtern
 
-Unter jedem Spaltentitel befindet sich ein Eingabefeld. Tippe dort einen Suchbegriff ein — die Tabelle wird sofort gefiltert, ohne die Seite neu zu laden.
+Das Suchfeld über der Tabelle filtert beim Tippen nach **Beschreibung**. Unter den übrigen Spaltentiteln befinden sich zusätzliche Filterfelder; auch sie aktualisieren die Tabelle sofort.
 
 - **ID, Beschreibung:** Freitextsuche
 - **Kategorie, Einheit:** Suche nach Name
@@ -214,21 +216,39 @@ Mit **„✕ Filter"** oben rechts werden alle Filter auf einmal zurückgesetzt.
 
 Tippe auf einen Spaltentitel (die Schaltfläche mit ⇅), um nach dieser Spalte zu sortieren. Ein zweites Tippen kehrt die Sortierrichtung um (▲ aufsteigend / ▼ absteigend).
 
-### Zeile aufklappen
+### Aktionen für einen Eintrag
 
-Tippe auf eine Zeile, um die Aktionsleiste zu öffnen:
+Tippe auf das Werkzeug-Symbol am Ende einer Zeile, um die Aktionsleiste zu öffnen. Auf einem Computer kannst du stattdessen mit der rechten Maustaste auf die Zeile klicken. Ein Klick auf die Beschreibung öffnet keine Aktionen.
 
 | Schaltfläche | Aktion |
 |--------------|--------|
 | **Entnehmen** | Packung direkt aus der Übersicht entnehmen |
-| **🖨 Etikett** | Etikett dieser Packung nachdrucken |
+| **Direkt drucken** | Etikett an den eingerichteten Brother-Drucker senden; ohne Druckeradresse erscheint ein Hinweis |
+| **Drucken** | Normalen Druckdialog für das gespeicherte Etikett öffnen |
+| **Etikett öffnen** | Gespeichertes Etikett und Direktlink anzeigen |
 | **✕ Schließen** | Zeile wieder einklappen |
 
-### Mehrere Etiketten nachdrucken
+Mit **Escape** schließt du die Aktionsleiste, das Kontextmenü oder die Etikettvorschau.
+
+### Mehrere Einträge bearbeiten
+
+1. Suche bei Bedarf nach einer Beschreibung, zum Beispiel „Brötchen“.
+2. Wähle die gewünschten Einträge aus. Die Checkbox in der Kopfzeile wählt nur die gerade angezeigten Treffer aus und kann sie auch wieder abwählen.
+3. Klicke in der Fußleiste auf **Bearbeiten**. Der Dialog zeigt die Anzahl aller ausgewählten Einträge an.
+4. Trage nur die Angaben ein, die für alle ausgewählten Einträge geändert werden sollen: Gefriereinheit, Beschreibung, Kategorie, Portionen oder Einfrierdatum. Leere Felder bleiben unverändert.
+5. Klicke auf **Änderungen speichern**. Bei einer geänderten Kategorie oder einem geänderten Einfrierdatum wird das MHD neu berechnet. Die Etikettvorschau erhält danach eine neue URL.
+
+Die Änderung wird nur gespeichert, wenn **alle** ausgewählten Einträge gültig und noch aktiv sind. Die Packungsnummer und die Angabe „x/y“ bleiben erhalten. Mit **Escape** oder **Abbrechen** schließt du den Dialog ohne Änderung.
+
+### Gemeinsame Aktionen
 
 1. Setze Häkchen bei den gewünschten Packungen (oder nutze die Checkbox in der Kopfzeile für alle sichtbaren Einträge).
 2. In der Leiste am unteren Rand erscheinen die Optionen:
-   - **🖨 Etiketten drucken** — druckt alle markierten Etiketten auf einmal
+   - **Bearbeiten** — Angaben für alle ausgewählten Einträge ändern
+   - **Entnehmen** — nach einer Bestätigung alle ausgewählten Einträge entnehmen
+   - **Direkt drucken** — Etiketten an den eingerichteten Brother-Drucker senden
+   - **Drucken** — den normalen Druckdialog für die ausgewählten Etiketten öffnen
+   - **Etikett öffnen** — die ausgewählten Etiketten als Vorschau zeigen
    - **Aufheben** — Auswahl zurücksetzen
 
 ---

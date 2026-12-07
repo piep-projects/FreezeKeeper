@@ -65,7 +65,7 @@ Dieses Dokument beschreibt alle funktionalen Anforderungen, Datenstrukturen, UI-
 | FA-01.1 | Der Benutzer kann Beschreibung (Freitext), Kategorie (Dropdown), Portionen (Zahl), Anzahl Packungen (Zahl), Gefriereinheit (Dropdown) und Einfrierdatum (Datum, Vorschlag: heute) erfassen. |
 | FA-01.2 | Das System berechnet MHD_min und MHD_max automatisch aus Einfrierdatum + Kategorie-Haltbarkeit und zeigt sie live im Formular an. |
 | FA-01.3 | Nach Bestätigung wird für jede Packung ein eigener Datensatz mit eindeutiger, fortlaufender ID angelegt. |
-| FA-01.4 | Pro Datensatz wird ein Etikett gedruckt (siehe FA-05). |
+| FA-01.4 | Pro Datensatz wird ein Etikett gespeichert; direkter Druck ist optional (siehe FA-05). |
 | FA-01.5 | Die Datensätze werden unmittelbar nach dem Drucken persistent gespeichert. |
 
 ### 3.2 Entnahme (FA-02)
@@ -101,12 +101,13 @@ Dieses Dokument beschreibt alle funktionalen Anforderungen, Datenstrukturen, UI-
 
 | ID | Anforderung |
 |----|-------------|
-| FA-05.1 | Etiketten werden auf dem Brother QL-820NWBc gedruckt (62 mm Endlosband). |
+| FA-05.1 | Etiketten können auf dem Brother QL-820NWBc gedruckt werden (62 mm Endlosband); Erfassen ohne Drucker ist möglich. |
 | FA-05.2 | Jedes Etikett enthält: Titel „FreezeKeeper" mit ID, Beschreibung (groß, umgebrochen), Info-Tabelle (Eingefroren dd/mm/yy / Port. / Kategorie), „Verbrauchen bis" (MHD_min–MHD_max im Format dd/mm/yy, rot), QR-Code rechts unten. |
 | FA-05.3 | Der QR-Code enthält die Webhook-URL zur direkten Entnahme-Buchung. |
 | FA-05.4 | Optional (konfigurierbar): zusätzlicher 1D-Barcode (Code 128) für Inventur mit dediziertem Handscanner. |
 | FA-05.5 | Etiketten-Nachdruck: Einzeln via inline Aktionsleiste in der Detailansicht; mehrere gleichzeitig via Checkbox-Mehrfachauswahl + Bulk-Druck. Nachgedruckte Etiketten sind identisch zum Original (gleiche ID, kein neuer Datensatz). |
 | FA-05.6 | Schlägt der Druck fehl, zeigt das Panel den tatsächlichen Grund im Klartext an (z. B. nicht erreichbarer Drucker inkl. konfigurierter Adresse, fehlende Drucker-URL). Der vollständige Traceback wird ins HA-Protokoll geschrieben. Der Druckaufruf läuft dafür über die WebSocket-Verbindung, da die REST-Schnittstelle von HA nur einen generischen HTTP-500-Fehler ohne Ursache liefert; REST bleibt Fallback und verweist dann aufs Protokoll. |
+| FA-05.7 | Für jede erfasste Packung wird ein PNG-Etikett gespeichert und in der Bestandsliste als anklickbare Vorschau gezeigt. Der direkte Brother-Druck bleibt eine separate Option. |
 
 ### 3.6 Konfiguration (FA-06)
 

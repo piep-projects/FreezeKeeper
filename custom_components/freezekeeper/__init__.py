@@ -25,7 +25,8 @@ from .const import (
     DOMAIN,
     PLATFORMS,
 )
-from .models import FreezeCategory, FreezerUnit
+from .label_printer import ensure_label_images
+from .models import FreezeCategory, FreezeEntry, FreezerUnit
 from .store import FreezeKeeperStore
 from .webhook import async_register_webhook
 
@@ -64,7 +65,7 @@ def _build_webhook_url(hass: HomeAssistant, webhook_id: str, ha_url: str = "") -
         return ""
 
     url = f"{base.rstrip('/')}/api/webhook/{webhook_id}"
-    _LOGGER.info("FreezeKeeper webhook URL: %s", url)
+    _LOGGER.info("FreezeKeeper webhook URL konfiguriert")
     return url
 
 
@@ -72,7 +73,7 @@ _VERSION    = json.loads((Path(__file__).parent / "manifest.json").read_text()).
 _CARD_JS    = "freezekeeper-card.js"
 _PANEL_HTML = "freezekeeper-panel.html"
 _CARD_URL   = f"/local/{_CARD_JS}?v={_VERSION}"
-_PANEL_URL  = "/freezekeeper"
+_PANEL_URL  = f"/local/{_PANEL_HTML}?v={_VERSION}-bulk1"
 
 
 def _deploy_file(src: Path, dst: Path) -> bool:
@@ -120,7 +121,7 @@ def _register_panel(hass: HomeAssistant) -> None:
             sidebar_title="FreezeKeeper",
             sidebar_icon="mdi:snowflake",
             frontend_url_path="freezekeeper",
-            config={"url": f"/local/{_PANEL_HTML}?v={_VERSION}"},
+            config={"url": _PANEL_URL},
             require_admin=False,
         )
         _LOGGER.info("FreezeKeeper: Panel /freezekeeper registriert")
@@ -219,6 +220,25 @@ def _print_error_message(exc: Exception, printer_url: str) -> str:
 
 def _register_services(hass: HomeAssistant, store: FreezeKeeperStore) -> None:
 
+    async def labelled_entries(entries: list[FreezeEntry]) -> list[dict]:
+        cfg = hass.config_entries.async_entries(DOMAIN)
+        entry_data = {**cfg[0].data, **cfg[0].options} if cfg else {}
+        webhook_id = entry_data.get("webhook_id", "")
+        try:
+            urls = await hass.async_add_executor_job(
+                ensure_label_images,
+                entries,
+                {c.id: c for c in store.get_categories()},
+                {u.id: u for u in store.get_freezer_units()},
+                Path(hass.config.path("www")) / "freezekeeper-labels",
+                _build_webhook_url(hass, webhook_id, entry_data.get(CONF_HA_URL, "")),
+                webhook_id,
+            ) if entries else {}
+        except Exception:
+            _LOGGER.exception("FreezeKeeper: Etiketten konnten nicht gespeichert werden")
+            urls = {}
+        return [{**entry.to_dict(), "label_url": urls.get(entry.id)} for entry in entries]
+
     async def add_entries(call: ServiceCall) -> dict:
         frozen_date_raw: str | None = call.data.get("frozen_date")
         frozen_date = date.fromisoformat(frozen_date_raw) if frozen_date_raw else date.today()
@@ -230,7 +250,22 @@ def _register_services(hass: HomeAssistant, store: FreezeKeeperStore) -> None:
             freezer_unit=call.data["freezer_unit"],
             frozen_date=frozen_date,
         )
-        return {"entries": [e.to_dict() for e in entries]}
+        return {"entries": await labelled_entries(entries)}
+
+    async def update_entries(call: ServiceCall) -> dict:
+        changes = {key: call.data[key] for key in (
+            "description", "category_id", "portions", "freezer_unit", "frozen_date"
+        ) if key in call.data}
+        if "frozen_date" in changes:
+            try:
+                changes["frozen_date"] = date.fromisoformat(changes["frozen_date"])
+            except ValueError as exc:
+                raise ServiceValidationError("Ungültiges Einfrierdatum.") from exc
+        try:
+            entries = await store.async_update_entries(call.data["ids"], changes)
+        except ValueError as exc:
+            raise ServiceValidationError(str(exc)) from exc
+        return {"entries": await labelled_entries(entries)}
 
     async def withdraw(call: ServiceCall) -> dict:
         entry = await store.async_withdraw(int(call.data["id"]))
@@ -241,16 +276,20 @@ def _register_services(hass: HomeAssistant, store: FreezeKeeperStore) -> None:
         return {"entry": entry.to_dict()}
 
     async def get_entries(_call: ServiceCall) -> dict:
+        entries = store.get_active_entries()
         return {
-            "entries": [e.to_dict() for e in store.get_active_entries()],
+            "entries": await labelled_entries(entries),
             "counts": store.get_traffic_light_counts(),
         }
 
     async def get_config(_call: ServiceCall) -> dict:
+        cfg = hass.config_entries.async_entries(DOMAIN)
+        entry_data = {**cfg[0].data, **cfg[0].options} if cfg else {}
         return {
             "categories": [c.to_dict() for c in store.get_categories()],
             "freezer_units": [u.to_dict() for u in store.get_freezer_units()],
             "next_id": store.get_next_id(),
+            "printer_configured": bool(entry_data.get(CONF_PRINTER_URL, "").strip()),
         }
 
     async def upsert_category(call: ServiceCall) -> None:
@@ -288,6 +327,18 @@ def _register_services(hass: HomeAssistant, store: FreezeKeeperStore) -> None:
             vol.Required("portions"): vol.Coerce(int),
             vol.Required("package_total"): vol.Coerce(int),
             vol.Required("freezer_unit"): cv.string,
+            vol.Optional("frozen_date"): cv.string,
+        }),
+        supports_response=SupportsResponse.OPTIONAL,
+    )
+    hass.services.async_register(
+        DOMAIN, "update_entries", update_entries,
+        schema=vol.Schema({
+            vol.Required("ids"): vol.All([vol.Coerce(int)], vol.Length(min=1)),
+            vol.Optional("description"): cv.string,
+            vol.Optional("category_id"): cv.string,
+            vol.Optional("portions"): vol.All(vol.Coerce(int), vol.Range(min=1, max=100)),
+            vol.Optional("freezer_unit"): cv.string,
             vol.Optional("frozen_date"): cv.string,
         }),
         supports_response=SupportsResponse.OPTIONAL,

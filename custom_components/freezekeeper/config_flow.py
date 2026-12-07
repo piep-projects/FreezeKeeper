@@ -20,7 +20,7 @@ from .const import (
 LABEL_TYPES = {"62": "62 mm – DK-22205 (Endlos)", "62red": "62 mm – DK-22251 (Endlos, 2-farbig)"}
 
 _SCHEMA = vol.Schema({
-    vol.Required(CONF_PRINTER_URL): str,
+    vol.Optional(CONF_PRINTER_URL, default=""): str,
     vol.Optional(CONF_LABEL_TYPE, default=DEFAULT_LABEL_TYPE): vol.In(LABEL_TYPES),
     vol.Optional(CONF_PRINT_1D_BARCODE, default=DEFAULT_PRINT_1D_BARCODE): bool,
     vol.Optional(CONF_HA_URL, default=""): str,

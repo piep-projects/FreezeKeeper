@@ -2,7 +2,7 @@
 
 <img src="custom_components/freezekeeper/icon.svg" alt="FreezeKeeper Icon" width="96" align="right">
 
-Home Assistant Custom Integration zur Verwaltung von Tiefkühlgut — mit automatischer Haltbarkeitskontrolle und Etikettendruck über einen Brother QL-820NWBc.
+Home Assistant Custom Integration zur Verwaltung von Tiefkühlgut — mit automatischer Haltbarkeitskontrolle, gespeicherten Etiketten und optionalem Druck über einen Brother QL-820NWBc.
 
 ---
 
@@ -13,6 +13,7 @@ Home Assistant Custom Integration zur Verwaltung von Tiefkühlgut — mit automa
 - **Ampel-Dashboard** — kompaktes Widget mit Echtzeit-Bestandszählung nach Haltbarkeitsstatus
 - **HA Panel** — vollständige UI als eigenes HA-Sidebar-Panel (`/freezekeeper`), isoliert von HA-Keyboard-Shortcuts
 - **Bestandsübersicht** — vollständige, filterbare und sortierbare Tabelle aller Einträge
+- **Mehrfachbearbeitung** — ausgewählte Einträge gemeinsam in ein anderes Fach verschieben oder ihre Angaben ändern
 - **Ablaufwarnung** — automatischer Statuswechsel grün → orange → rot basierend auf min/max Haltbarkeit pro Kategorie
 - **Etiketten-Nachdruck** — Einzel- oder Bulk-Nachdruck direkt aus der Bestandsübersicht
 - **Konfigurierbar** — Kategorien, Gefriereinheiten, ID-Startwert und Drucker-Einstellungen über das ⚙-Icon im Widget
@@ -55,7 +56,7 @@ Der QR-Code enthält eine Webhook-URL zur direkten Entnahme-Buchung per Handy-Ka
 ### Voraussetzungen
 
 - Home Assistant (beliebige Installationsmethode)
-- Brother QL-820NWBc, per WLAN oder USB erreichbar
+- Brother QL-820NWBc nur für den direkten Etikettendruck erforderlich
 - Python-Abhängigkeiten werden von HA automatisch installiert (`brother_ql`, `qrcode`, `pillow`, `python-barcode`)
 
 ---
@@ -128,7 +129,7 @@ config/
 
 1. **Einstellungen → Geräte & Dienste → Integration hinzufügen**
 2. Suche nach **FreezeKeeper**
-3. Drucker-URL eingeben (z. B. `tcp://192.168.1.50` für WLAN)
+3. Drucker-URL nur für direkten Brother-Druck eingeben (z. B. `tcp://192.168.1.50` für WLAN)
 4. Etikettentyp, 1D-Barcode-Option und ggf. HA Basis-URL einstellen
 5. Speichern — die Integration startet und legt den Sensor `sensor.freezekeeper` an
 
@@ -152,6 +153,7 @@ Die FreezeKeeper-Karte erscheint nun im Dashboard.
 
 | Dokument | Inhalt |
 |----------|--------|
+| [`docs/`](docs/README.md) | Living guide for the current inventory, label, and printing workflows, with screenshots and a change record |
 | [`HANDBUCH.md`](HANDBUCH.md) | Benutzerhandbuch (Bedienung, Schritt-für-Schritt) |
 | [`FDS.md`](FDS.md) | Functional Design Specification (vollständige Spezifikation) |
 | [`MOCKUPS.md`](MOCKUPS.md) | ASCII-Mockups aller UI-Screens |

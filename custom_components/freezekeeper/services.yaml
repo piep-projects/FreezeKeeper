@@ -1,3 +1,35 @@
+update_entries:
+  name: Einträge bearbeiten
+  description: Ändert angegebene Felder für mehrere aktive Einträge gemeinsam.
+  fields:
+    ids:
+      name: Eintrags-IDs
+      required: true
+      selector:
+        object:
+    description:
+      name: Beschreibung
+      selector:
+        text:
+    category_id:
+      name: Kategorie-ID
+      selector:
+        text:
+    portions:
+      name: Portionen
+      selector:
+        number:
+          min: 1
+          max: 100
+    freezer_unit:
+      name: Gefriereinheit-ID
+      selector:
+        text:
+    frozen_date:
+      name: Einfrierdatum
+      selector:
+        date:
+
 add_entries:
   name: Einträge hinzufügen
   description: Friert Lebensmittel ein und legt Datensätze an (ein Eintrag pro Packung).
