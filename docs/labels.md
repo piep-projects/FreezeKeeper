@@ -16,6 +16,14 @@ Wenn sich ein Eintrag ändert, erhält das neu erzeugte Etikett eine neue URL. S
 
 Lange Kategorienamen werden innerhalb des Kategoriefelds auf dem gespeicherten Etikett abgeschnitten.
 
+## SVG-Etiketten ausprobieren
+
+In der Live-Demo kannst du die Etikettdaten ändern, zwischen **Normal** und **Dunkel** wechseln und eine eigene Schriftdatei testen. Die Änderungen bleiben im Browser und werden nicht in FreezeKeeper gespeichert. Die SVG-Vorlagen sind ein Entwurf; FreezeKeeper erzeugt seine Etiketten derzeit als PNG.
+
+<iframe src="../demo/" title="Live-Demo der SVG-Etiketten" style="width:100%;height:900px;border:1px solid #adb5bd;border-radius:8px"></iframe>
+
+<a href="../demo/" target="_blank" rel="noopener">Demo in einem eigenen Tab öffnen</a>
+
 ## Aktuelles QR-Verhalten
 
 Der QR-Code enthält derzeit eine Webhook-URL, die beim Öffnen sofort eine Entnahme bucht. Wer den QR-Code lesen kann, kann diese Entnahme auslösen. Verwende die aktuellen Etikettlinks deshalb nur im vorgesehenen lokalen Netzwerk. Eine Produktseite mit ausdrücklicher Bestätigung der Entnahme ist geplant, aber noch nicht umgesetzt.
