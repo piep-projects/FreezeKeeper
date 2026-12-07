@@ -18,7 +18,7 @@ Lange Kategorienamen werden innerhalb des Kategoriefelds auf dem gespeicherten E
 
 ## SVG-Etiketten ausprobieren
 
-In der Live-Demo kannst du die Etikettdaten ändern, zwischen **Normal**, **Dunkel** und **Klein** wechseln und eine eigene Schriftdatei testen. **Klein** zeigt ID und Beschreibung in einer Zeile, darunter Einfrierdatum und Portionen. Die Änderungen bleiben im Browser und werden nicht in FreezeKeeper gespeichert. Die SVG-Vorlagen sind ein Entwurf; FreezeKeeper erzeugt seine Etiketten derzeit als PNG.
+In der Live-Demo kannst du die Etikettdaten ändern, zwischen **Normal**, **Dunkel** und **Klein** wechseln oder eine eigene SVG-Datei laden. **Klein** zeigt ID und Beschreibung in einer Zeile, darunter Einfrierdatum und Portionen. Bei eigenen SVGs werden Textfelder mit den IDs `entry-id`, `name`, `frozen-date`, `portions`, `category` und `mhd` aktualisiert; die Beispielwerte aus der Demo werden auch ohne IDs erkannt. Eigene Schriftdateien kannst du mit den mitgelieferten Vorlagen testen. Die Änderungen bleiben im Browser und werden nicht in FreezeKeeper gespeichert. Die SVG-Vorlagen sind ein Entwurf; FreezeKeeper erzeugt seine Etiketten derzeit als PNG.
 
 <iframe src="../demo/" title="Live-Demo der SVG-Etiketten" style="width:100%;height:900px;border:1px solid #adb5bd;border-radius:8px"></iframe>
 
