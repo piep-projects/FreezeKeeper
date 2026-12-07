@@ -18,13 +18,14 @@ Lange Texte werden innerhalb der Felder auf dem gespeicherten Etikett abgeschnit
 
 ## SVG-Etiketten ausprobieren
 
-Ändere die Etikettdaten oder lade über **Vorlage → Eigene…** eine SVG-Datei.
+Ändere die Etikettdaten oder lade über **Vorlage → Eigene…** eine SVG-Datei. Der QR-Code öffnet die Demo mit den eingegebenen Werten.
 
 <fk-label-demo></fk-label-demo>
-<script src="../demo/label-demo.js?v=date-input-1" defer></script>
+<script src="../demo/qrcodegen.js" defer></script>
+<script src="../demo/label-demo.js?v=qr-demo-1" defer></script>
 
 <a href="../demo/" target="_blank" rel="noopener">Demo in einem eigenen Tab öffnen</a>
 
 ## Aktuelles QR-Verhalten
 
-Der QR-Code enthält derzeit eine Webhook-URL, die beim Öffnen sofort eine Entnahme bucht. Wer den QR-Code lesen kann, kann diese Entnahme auslösen. Verwende die aktuellen Etikettlinks deshalb nur im vorgesehenen lokalen Netzwerk. Eine Produktseite mit ausdrücklicher Bestätigung der Entnahme ist geplant, aber noch nicht umgesetzt.
+Der QR-Code auf gespeicherten FreezeKeeper-Etiketten enthält derzeit eine Webhook-URL, die beim Öffnen sofort eine Entnahme bucht. Wer den QR-Code lesen kann, kann diese Entnahme auslösen. Verwende die aktuellen Etikettlinks deshalb nur im vorgesehenen lokalen Netzwerk. Eine Produktseite mit ausdrücklicher Bestätigung der Entnahme ist geplant, aber noch nicht umgesetzt.
