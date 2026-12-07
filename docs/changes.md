@@ -16,7 +16,7 @@ Diese Übersicht beschreibt die Verbesserungen in der lokalen FreezeKeeper-Testi
 
 ## Getrenntes Experiment mit Etikettvorlagen
 
-Helle und dunkle SVG-Vorlagen, eine Schriftauswahl im Browser und ein Prototyp mit `resvg_py` wurden außerhalb von FreezeKeeper ausprobiert. Sie haben weder den Pillow-Renderer ersetzt noch sind sie eine Benutzereinstellung. Der oben beschriebene Etikettablauf verwendet weiterhin gespeicherte PNGs.
+Helle und dunkle SVG-Vorlagen, eine Schriftauswahl im Browser und ein Prototyp mit `resvg_py` wurden außerhalb von FreezeKeeper ausprobiert. Sie haben weder den Pillow-Renderer ersetzt noch sind sie eine Benutzereinstellung. Der oben beschriebene Etikettablauf verwendet weiterhin gespeicherte PNGs. Vorlagen und technische Details stehen unter [Entwicklung](development.md#svg-vorlagen-als-experiment).
 
 ## Offene Entscheidungen und Prüfungen
 
@@ -26,4 +26,4 @@ Helle und dunkle SVG-Vorlagen, eine Schriftauswahl im Browser und ein Prototyp m
 - Browser- und Brother-Druck mit echter Hardware sowie eine Mehrfachentnahme mit entbehrlichen Testeinträgen prüfen.
 - Entscheiden, wann ältere PNG-Versionen entfernt werden dürfen, ohne gespeicherte Direktlinks zu beschädigen.
 
-Entwicklungsdetails und Prüfergebnisse stehen in der lokalen Projektübergabe. Auf dem produktiven Home Assistant Green sind diese Änderungen noch nicht installiert.
+Die technischen Zusammenhänge stehen unter [Entwicklung](development.md); ausführliche Prüfergebnisse bleiben in der lokalen Projektübergabe. Auf dem produktiven Home Assistant Green sind diese Änderungen noch nicht installiert.

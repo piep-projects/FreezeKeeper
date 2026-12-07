@@ -9,6 +9,7 @@ Diese Dokumentation beschreibt den Stand der lokalen Home-Assistant-Testinstanz 
 
 ## Projektstand
 
+- [Entwicklung](development.md) erklärt die Ergänzungen im Fork, die betroffenen Dateien und den Stand des SVG-Experiments.
 - [Änderungen und offene Fragen](changes.md) hält die Verbesserungen und noch ausstehenden Entscheidungen fest.
 - Das bisherige `HANDBUCH.md` im Stammverzeichnis des Repositories enthält weiterhin die Anleitungen zu Installation, Dashboard, Kategorien und Gefriereinheiten. Diese Themen können später hierher umziehen.
 - `FDS.md` im Stammverzeichnis bleibt die funktionale Spezifikation. Der lokale Testaufbau und der Implementierungsstand werden getrennt von diesem Benutzerhandbuch dokumentiert.

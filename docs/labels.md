@@ -22,4 +22,4 @@ Der QR-Code enthält derzeit eine Webhook-URL, die beim Öffnen sofort eine Entn
 
 ## Experiment mit SVG-Vorlagen
 
-Die hellen und dunklen SVG-Vorlagen sowie die Seite zum Testen eigener Schriften sind getrennte Experimente. FreezeKeeper erzeugt die gespeicherten Etiketten weiterhin mit Pillow. Der hier beschriebene Ablauf hängt nicht von diesen Experimenten ab.
+Die hellen und dunklen SVG-Vorlagen sowie die Seite zum Testen eigener Schriften sind getrennte Experimente. FreezeKeeper erzeugt die gespeicherten Etiketten weiterhin mit Pillow. Der hier beschriebene Ablauf hängt nicht von diesen Experimenten ab. Die [Entwicklerdokumentation](development.md#svg-vorlagen-als-experiment) zeigt beide Vorlagen und erklärt den Prototyp.

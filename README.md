@@ -153,7 +153,7 @@ Die FreezeKeeper-Karte erscheint nun im Dashboard.
 
 | Dokument | Inhalt |
 |----------|--------|
-| [`docs/`](docs/README.md) | Aktuelles Handbuch für Bestand, Etiketten und Drucken mit Screenshots und Änderungsübersicht |
+| [`docs/`](docs/README.md) | Handbuch und Entwicklerdokumentation mit Screenshots, SVG-Experimenten und Änderungsübersicht |
 | [`HANDBUCH.md`](HANDBUCH.md) | Benutzerhandbuch (Bedienung, Schritt-für-Schritt) |
 | [`FDS.md`](FDS.md) | Functional Design Specification (vollständige Spezifikation) |
 | [`MOCKUPS.md`](MOCKUPS.md) | ASCII-Mockups aller UI-Screens |
