@@ -1,7 +1,5 @@
 # Entwicklung
 
-FreezeKeeper verwendet derzeit Bitmap-Etiketten. SVG-Vorlagen sind ein eigenständiger Entwurf für einen möglichen weiteren Weg. Diese Seite beschreibt die beiden Ansätze und die Ergänzungen der Bestandsansicht.
-
 ## Etiketten und Vorschau
 
 ### Bitmap/PNG
@@ -20,27 +18,11 @@ Die Spalte **Etikett** zeigt eine kleine Vorschau des PNGs. Ein Klick öffnet da
 
 ### Templates
 
-Eine andere Möglichkeit, Etiketten zu erzeugen, könnte SVG sein. Dabei trennt ein SVG-Template Gestaltung und Daten. SVG-Templates können mit einem beliebigen SVG-Editor gestaltet werden.
-Textfelder wie `name`, `category` oder `mhd` haben eine feste ID; beim Erzeugen des Etiketts wird ihr Text durch die Werte der Packung ersetzt.
-SVG-Templates haben den Vorteil, dass sie auflösungsunabhängig sind und in beliebigen Größen angelegt werden können.
+Ein SVG-Template trennt Gestaltung und Daten. Die [Demo](labels.md#svg-etiketten-ausprobieren) ersetzt Text in Elementen mit den IDs `entry-id`, `name`, `frozen-date`, `portions`, `category` und `mhd`. Die Ausrichtung legt das SVG fest, zum Beispiel mit `text-anchor="end"` für rechtsbündigen Text.
 
 #### Beispiele
 
-**Normal** verwendet einen hellen Hintergrund; **Dunkel** einen dunklen Verlauf mit weißer Schrift. **Klein** enthält nur ID, Beschreibung, Einfrierdatum und Portionen. „QR später“ ist in den großen Vorlagen ein Platzhalter und kein funktionsfähiger Code.
-
-[Normal als SVG öffnen](prototypes/label-normal.svg) · [Dunkel als SVG öffnen](prototypes/label-dark.svg) · [Klein als SVG öffnen](prototypes/label-small.svg)
-
-![Helles SVG-Etikett](prototypes/label-normal.svg)
-
-![Dunkles SVG-Etikett](prototypes/label-dark.svg)
-
-![Kleines SVG-Etikett](prototypes/label-small.svg)
-
-### Schriften und PNG-Erzeugung
-
-Mit einem passenden Renderer kann die Schriftart in Templates durch eigene TTF-, OTF-, WOFF- oder WOFF2-Schriften angepasst werden.
-
-> Die SVGs sind **noch nicht** Teil der FreezeKeeper-Etiketterzeugung.
+[Normal](prototypes/label-normal.svg) · [Dunkel](prototypes/label-dark.svg) · [Klein](prototypes/label-small.svg)
 
 ## Bestandsansicht
 
