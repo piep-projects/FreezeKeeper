@@ -8,8 +8,9 @@ theme:
 extra_javascript:
   - js/theme-labels.js
 nav:
-  - Handbuch: README.md
   - Bestand: inventory.md
-  - Etiketten und Drucken: labels.md
-  - Entwicklung: development.md
-  - Änderungen und offene Fragen: changes.md
+  - Etiketten: labels.md
+  - Projekt:
+      - Überblick: README.md
+      - Entwicklung: development.md
+      - Änderungen und offene Fragen: changes.md
