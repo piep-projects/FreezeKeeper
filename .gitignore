@@ -13,6 +13,7 @@ __pycache__/
 .venv/
 dist/
 *.egg-info/
+site/
 
 # Deploy credentials (never commit)
 scripts/deploy.local.env
