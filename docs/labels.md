@@ -21,7 +21,7 @@ Lange Texte werden innerhalb der Felder auf dem gespeicherten Etikett abgeschnit
 Ändere die Etikettdaten oder lade über **Vorlage → Eigene…** eine SVG-Datei.
 
 <fk-label-demo></fk-label-demo>
-<script src="../demo/label-demo.js" defer></script>
+<script src="../demo/label-demo.js?v=b332f4f" defer></script>
 
 <a href="../demo/" target="_blank" rel="noopener">Demo in einem eigenen Tab öffnen</a>
 
