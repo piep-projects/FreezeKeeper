@@ -22,7 +22,7 @@ Lange Texte werden innerhalb der Felder auf dem gespeicherten Etikett abgeschnit
 
 <fk-label-demo></fk-label-demo>
 <script src="../demo/qrcodegen.js" defer></script>
-<script src="../demo/label-demo.js?v=qr-demo-1" defer></script>
+<script src="../demo/label-demo.js?v=keyboard-1" defer></script>
 
 <a href="../demo/" target="_blank" rel="noopener">Demo in einem eigenen Tab öffnen</a>
 
