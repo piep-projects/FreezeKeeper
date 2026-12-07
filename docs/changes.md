@@ -1,29 +1,29 @@
-# Changes and open decisions
+# Änderungen und offene Fragen
 
-This is a product-level record for the local FreezeKeeper test. Each implemented change has its operating instructions in the linked guide page. This is not a release log for the upstream project or the production Home Assistant Green.
+Diese Übersicht beschreibt die Verbesserungen in der lokalen FreezeKeeper-Testinstanz. Die Bedienung steht auf den verlinkten Handbuchseiten. Dies ist weder ein Versionsprotokoll des Originalprojekts noch der Stand des produktiven Home Assistant Green.
 
-## Implemented by 7 December 2026
+## Umgesetzt bis zum 7. Dezember 2026
 
-| Area | Improvement | Guide |
+| Bereich | Verbesserung | Anleitung |
 | --- | --- | --- |
-| Saved labels | Packages can be saved without a printer; each has a persistent PNG, inventory thumbnail, preview, and local direct link. Category text is clipped inside its label cell. | [Labels](labels.md) |
-| Printing | Direct Brother printing stays visible and gives a setup hint when no printer is configured. Browser printing uses the normal print dialog; selected labels can be printed together. | [Labels](labels.md) |
-| Inventory | Live description search, per-column filters, and sorting update the rows without rebuilding the whole view or resetting its scroll position. | [Inventory](inventory.md) |
-| Columns | Optional columns are stored per Home Assistant user; checkbox and description stay visible. The columns popup closes on outside click or Escape. | [Inventory](inventory.md) |
-| Selection | The header checkbox selects only visible filtered rows, indicates none/some/all, and is aligned with row checkboxes. Footer actions apply to all selected packages. | [Inventory](inventory.md) |
-| Actions | A small monochrome wrench and a right-click context menu expose the same row actions. The footer has actions for selected entries; Escape closes menus and the label preview. | [Inventory](inventory.md) |
-| Editing | Selected packages can be edited together. Invalid selections reject the entire change; category/date changes recalculate best-before dates and edited labels get a fresh URL. | [Inventory](inventory.md) |
+| Gespeicherte Etiketten | Packungen können ohne Drucker gespeichert werden. Jede hat ein dauerhaftes PNG, eine Vorschau im Bestand und einen lokalen Direktlink. Langer Text im Kategoriefeld wird abgeschnitten. | [Etiketten](labels.md) |
+| Drucken | Der direkte Brother-Druck bleibt sichtbar und zeigt ohne eingerichteten Drucker einen Hinweis. Für den normalen Ausdruck wird der Druckdialog des Browsers geöffnet; ausgewählte Etiketten können gemeinsam gedruckt werden. | [Etiketten](labels.md) |
+| Bestand | Die Live-Suche nach Beschreibung, Spaltenfilter und Sortierung aktualisieren die Zeilen, ohne die gesamte Ansicht neu aufzubauen oder die Scrollposition zurückzusetzen. | [Bestand](inventory.md) |
+| Spalten | Optionale Spalten werden für den jeweiligen Home-Assistant-Benutzer gespeichert. Checkbox und Beschreibung bleiben sichtbar. Das Spaltenmenü schließt sich bei einem Klick außerhalb oder mit Escape. | [Bestand](inventory.md) |
+| Auswahl | Die Checkbox in der Kopfzeile wählt nur sichtbare, gefilterte Zeilen aus. Sie zeigt an, ob keiner, einige oder alle ausgewählt sind. Die Aktionen in der Fußleiste gelten für alle ausgewählten Packungen. | [Bestand](inventory.md) |
+| Aktionen | Ein kleines einfarbiges Werkzeug-Symbol und ein Kontextmenü per Rechtsklick bieten dieselben Zeilenaktionen. Escape schließt Menüs und Etikettvorschau. | [Bestand](inventory.md) |
+| Bearbeitung | Ausgewählte Packungen können gemeinsam bearbeitet werden. Ungültige Auswahlen werden vollständig abgelehnt. Änderungen an Kategorie oder Einfrierdatum berechnen das MHD neu; aktualisierte Etiketten erhalten eine neue URL. | [Bestand](inventory.md) |
 
-## Separate label-template experiment
+## Getrenntes Experiment mit Etikettvorlagen
 
-Normal and dark SVG templates, a browser font picker, and a `resvg_py` rendering prototype were tried outside FreezeKeeper. They have not replaced the Pillow renderer or become a user setting. The label workflow above continues to use saved PNGs.
+Helle und dunkle SVG-Vorlagen, eine Schriftauswahl im Browser und ein Prototyp mit `resvg_py` wurden außerhalb von FreezeKeeper ausprobiert. Sie haben weder den Pillow-Renderer ersetzt noch sind sie eine Benutzereinstellung. Der oben beschriebene Etikettablauf verwendet weiterhin gespeicherte PNGs.
 
-## Open decisions and checks
+## Offene Entscheidungen und Prüfungen
 
-- Decide whether both the inline wrench actions and right-click context menu should remain.
-- Replace the immediate-withdrawal QR with a product page and explicit confirmation; decide how existing printed labels will behave.
-- Decide whether the SVG templates and custom fonts should become part of saved-label generation. They are currently only a prototype.
-- Verify browser and Brother printing with real hardware, and test a bulk withdrawal with disposable entries.
-- Decide when older versioned PNGs may be cleaned up without breaking saved direct links.
+- Entscheiden, ob sowohl die Werkzeug-Aktionen in der Zeile als auch das Kontextmenü bleiben sollen.
+- Den QR-Code mit sofortiger Entnahme durch eine Produktseite mit Bestätigung ersetzen; dabei das Verhalten bereits gedruckter Etiketten klären.
+- Entscheiden, ob SVG-Vorlagen und eigene Schriften Teil der Etiketterzeugung werden sollen. Derzeit sind sie nur ein Prototyp.
+- Browser- und Brother-Druck mit echter Hardware sowie eine Mehrfachentnahme mit entbehrlichen Testeinträgen prüfen.
+- Entscheiden, wann ältere PNG-Versionen entfernt werden dürfen, ohne gespeicherte Direktlinks zu beschädigen.
 
-Development details and validation are kept with the local project handover. The production Home Assistant Green has not received these changes.
+Entwicklungsdetails und Prüfergebnisse stehen in der lokalen Projektübergabe. Auf dem produktiven Home Assistant Green sind diese Änderungen noch nicht installiert.

@@ -2,8 +2,9 @@ site_name: FreezeKeeper
 docs_dir: docs
 theme:
   name: mkdocs
+  locale: de
 nav:
-  - Guide: README.md
-  - Inventory: inventory.md
-  - Labels and printing: labels.md
-  - Changes and open decisions: changes.md
+  - Handbuch: README.md
+  - Bestand: inventory.md
+  - Etiketten und Drucken: labels.md
+  - Änderungen und offene Fragen: changes.md

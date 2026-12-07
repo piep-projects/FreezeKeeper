@@ -1,31 +1,31 @@
-# Inventory and bulk editing
+# Bestand und Mehrfachbearbeitung
 
-Open the **FreezeKeeper** panel in Home Assistant and choose **Gesamtbestand** to see active packages.
+Öffne das **FreezeKeeper**-Panel in Home Assistant und wähle **Gesamtbestand**, um die aktiven Packungen zu sehen.
 
-## Find and select packages
+## Packungen finden und auswählen
 
-The search field filters the description while you type, without rebuilding the entire view or jumping to the top. The fields below column headings provide additional filters; click a heading to change the sort order. **Spalten** lets you hide optional columns. Checkbox and description stay visible. Column choices are stored in this browser for the current Home Assistant user. Clicking outside the columns popup or pressing Escape closes it.
+Das Suchfeld filtert beim Tippen nach der Beschreibung. Die Ansicht wird dabei nicht vollständig neu aufgebaut und springt nicht an den Anfang. Die Felder unter den Spaltentiteln bieten weitere Filter; ein Klick auf einen Spaltentitel ändert die Sortierung. Über **Spalten** kannst du optionale Spalten ausblenden. Checkbox und Beschreibung bleiben sichtbar. Die Spaltenauswahl wird in diesem Browser für den jeweiligen Home-Assistant-Benutzer gespeichert. Ein Klick außerhalb des Menüs oder Escape schließt es.
 
-Select individual packages with their checkboxes. The header checkbox selects or clears only the rows currently visible after filtering. It shows an empty box, a check, or a dash for none, all, or some visible rows selected. A selection made before changing the filter remains selected; the footer count and actions include those hidden selections.
+Wähle einzelne Packungen über ihre Checkboxen aus. Die Checkbox in der Kopfzeile wählt nur die gerade sichtbaren, gefilterten Einträge aus oder hebt deren Auswahl wieder auf. Sie zeigt ein leeres Kästchen, einen Haken oder einen Strich, je nachdem, ob keiner, alle oder einige der sichtbaren Einträge ausgewählt sind. Bereits ausgewählte Einträge bleiben auch nach einer Änderung des Filters ausgewählt; die Anzahl und Aktionen in der Fußleiste berücksichtigen sie weiterhin.
 
-![Filtered inventory with two of three sample rolls selected](images/inventory-selection.jpg)
+![Gefilterter Bestand mit zwei von drei ausgewählten Beispiel-Packungen](images/inventory-selection.jpg)
 
-## Move several packages to another freezer unit
+## Mehrere Packungen in ein anderes Fach verschieben
 
-1. Search for the description, for example **Brötchen**.
-2. Select the packages to move. Use the header checkbox if all visible matches should move.
-3. Choose **Bearbeiten** in the footer.
-4. Choose the destination under **Gefriereinheit** and leave other fields unchanged.
-5. Choose **Änderungen speichern**.
+1. Suche nach der Beschreibung, zum Beispiel **Brötchen**.
+2. Wähle die Packungen aus, die du verschieben möchtest. Wenn alle sichtbaren Treffer betroffen sind, nutze die Checkbox in der Kopfzeile.
+3. Wähle in der Fußleiste **Bearbeiten**.
+4. Wähle unter **Gefriereinheit** das neue Fach und lasse die übrigen Felder leer.
+5. Wähle **Änderungen speichern**.
 
-The dialog shows the total number of selected packages. It can also change **Beschreibung**, **Kategorie**, **Portionen**, and **Einfrierdatum** for all of them. Empty fields remain unchanged. Changing category or frozen date recalculates both best-before dates. Package IDs and the `x/y` numbering stay the same.
+Der Dialog zeigt die Gesamtzahl der ausgewählten Packungen. Du kannst dort auch **Beschreibung**, **Kategorie**, **Portionen** und **Einfrierdatum** für alle ausgewählten Einträge ändern. Leere Felder bleiben unverändert. Bei einer Änderung der Kategorie oder des Einfrierdatums werden beide MHD-Daten neu berechnet. Die Packungs-IDs und die Nummerierung `x/y` bleiben erhalten.
 
-![Bulk edit dialog with a destination freezer unit selected](images/bulk-edit.jpg)
+![Mehrfachbearbeitung mit ausgewählter Gefriereinheit](images/bulk-edit.jpg)
 
-FreezeKeeper validates the whole selection before saving. If one package is missing or already withdrawn, none of the selected packages changes. An error leaves the dialog values and selection in place. **Abbrechen** or Escape closes the dialog without saving.
+FreezeKeeper prüft die gesamte Auswahl vor dem Speichern. Wenn eine Packung fehlt oder bereits entnommen wurde, wird keine der ausgewählten Packungen geändert. Bei einem Fehler bleiben die Eingaben und die Auswahl im Dialog erhalten. **Abbrechen** oder Escape schließt ihn ohne Änderung.
 
-## Other actions
+## Weitere Aktionen
 
-The small wrench at the end of a row opens its actions. On a computer, right-clicking the row opens the same actions as a context menu. Clicking the description does not open a menu. Escape closes an open preview, context menu, row actions, or column menu, one layer at a time.
+Das kleine Werkzeug-Symbol am Ende einer Zeile öffnet die Aktionen für diesen Eintrag. Am Computer kannst du dieselben Aktionen über einen Rechtsklick auf die Zeile öffnen. Ein Klick auf die Beschreibung öffnet kein Menü. Escape schließt eine geöffnete Etikettvorschau, ein Kontextmenü, die Zeilenaktionen oder das Spaltenmenü, jeweils eine Ebene nach der anderen.
 
-When one or more packages are selected, the footer offers **Bearbeiten**, **Entnehmen**, **Direkt drucken**, **Drucken**, **Etikett öffnen**, and **Aufheben**. Withdrawal asks for confirmation. See [Labels and printing](labels.md) for the three label actions.
+Sobald mindestens eine Packung ausgewählt ist, bietet die Fußleiste **Bearbeiten**, **Entnehmen**, **Direkt drucken**, **Drucken**, **Etikett öffnen** und **Aufheben** an. Vor der Entnahme wird eine Bestätigung verlangt. Die drei Etikettaktionen sind unter [Etiketten und Drucken](labels.md) beschrieben.

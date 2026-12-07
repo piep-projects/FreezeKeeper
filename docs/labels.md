@@ -1,25 +1,25 @@
-# Labels and printing
+# Etiketten und Drucken
 
-## Save first, print later
+## Erst speichern, später drucken
 
-**Speichern** records each package even when no printer is configured. FreezeKeeper saves a PNG label for each package and shows a clickable thumbnail in the inventory. **Etikett öffnen** displays the saved label; for one label, the preview also shows a direct link that another computer on the local network can open without signing in to Home Assistant. Escape closes the preview.
+Mit **Speichern** werden Packungen auch ohne eingerichteten Drucker erfasst. FreezeKeeper speichert für jede Packung ein PNG-Etikett und zeigt im Bestand eine anklickbare Vorschau. **Etikett öffnen** zeigt das gespeicherte Bild. Bei einem einzelnen Etikett enthält die Vorschau außerdem einen Direktlink, den ein anderer Rechner im lokalen Netzwerk ohne Home-Assistant-Anmeldung öffnen kann. Escape schließt die Vorschau.
 
-| Action | Result |
+| Aktion | Ergebnis |
 | --- | --- |
-| **Direkt drucken** | Sends the label to the configured Brother printer. The action stays visible without a printer and then shows a setup hint. |
-| **Drucken** | Opens the browser's normal print dialog for the saved label. Multiple selected labels are prepared as separate print pages. |
-| **Etikett öffnen** | Opens the saved PNG preview without printing. |
+| **Direkt drucken** | Sendet das Etikett an den eingerichteten Brother-Drucker. Die Aktion bleibt ohne Drucker sichtbar und zeigt dann einen Einrichtungshinweis. |
+| **Drucken** | Öffnet den normalen Druckdialog des Browsers für das gespeicherte Etikett. Mehrere ausgewählte Etiketten werden auf getrennten Druckseiten vorbereitet. |
+| **Etikett öffnen** | Öffnet die Vorschau des gespeicherten PNGs, ohne zu drucken. |
 
-These actions are available from the row wrench or right-click menu and from the footer for selected packages. Printing a real label on physical hardware has not yet been verified in this local test.
+Diese Aktionen sind über das Werkzeug-Symbol der Zeile, das Kontextmenü per Rechtsklick und die Fußleiste für ausgewählte Packungen erreichbar. Ein Ausdruck auf einem echten Drucker wurde in der lokalen Testinstanz noch nicht geprüft.
 
-When an entry changes, FreezeKeeper gives its regenerated label a new URL so the browser does not show a cached old image. Existing PNGs and previously printed labels remain as they were.
+Wenn sich ein Eintrag ändert, erhält das neu erzeugte Etikett eine neue URL. So zeigt der Browser kein veraltetes Bild aus seinem Zwischenspeicher. Vorhandene PNGs und bereits gedruckte Etiketten bleiben erhalten.
 
-Long category names are clipped inside the category cell of the saved label.
+Lange Kategorienamen werden innerhalb des Kategoriefelds auf dem gespeicherten Etikett abgeschnitten.
 
-## Current QR behavior
+## Aktuelles QR-Verhalten
 
-The current QR code contains a webhook URL that immediately books withdrawal when opened. Anyone who can read that QR can trigger it, so keep current label links within the intended local network. A product page with explicit withdrawal confirmation is planned but has not been implemented.
+Der QR-Code enthält derzeit eine Webhook-URL, die beim Öffnen sofort eine Entnahme bucht. Wer den QR-Code lesen kann, kann diese Entnahme auslösen. Verwende die aktuellen Etikettlinks deshalb nur im vorgesehenen lokalen Netzwerk. Eine Produktseite mit ausdrücklicher Bestätigung der Entnahme ist geplant, aber noch nicht umgesetzt.
 
-## Template experiment
+## Experiment mit SVG-Vorlagen
 
-The normal and dark SVG templates and custom-font page are separate experiments. FreezeKeeper still renders saved labels with Pillow; the user-facing workflow above does not depend on those experiments.
+Die hellen und dunklen SVG-Vorlagen sowie die Seite zum Testen eigener Schriften sind getrennte Experimente. FreezeKeeper erzeugt die gespeicherten Etiketten weiterhin mit Pillow. Der hier beschriebene Ablauf hängt nicht von diesen Experimenten ab.

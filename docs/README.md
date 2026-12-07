@@ -1,18 +1,18 @@
-# FreezeKeeper guide
+# FreezeKeeper-Handbuch
 
-This is the living draft of the FreezeKeeper manual. It describes the behavior implemented in the local Home Assistant test instance as of 7 December 2026. Keep the German button names as they appear in the interface.
+Diese Dokumentation beschreibt den Stand der lokalen Home-Assistant-Testinstanz vom 7. Dezember 2026. Die Bezeichnungen der Schaltflächen entsprechen der deutschen Oberfläche.
 
-## Use FreezeKeeper
+## FreezeKeeper verwenden
 
-- [Inventory and bulk editing](inventory.md): find entries, choose columns, select packages, move them together, and use row actions.
-- [Labels and printing](labels.md): save labels without a printer, preview them, and choose a printing method.
+- [Bestand und Mehrfachbearbeitung](inventory.md): Einträge finden, Spalten auswählen, Packungen markieren und gemeinsam bearbeiten.
+- [Etiketten und Drucken](labels.md): Etiketten ohne Drucker speichern, ansehen und später drucken.
 
-## Project record
+## Projektstand
 
-- [Changes and open decisions](changes.md) records each improvement as it becomes available and links to the relevant guide page.
-- The existing `HANDBUCH.md` in the repository root still contains installation, dashboard, categories, and freezer-unit instructions. These topics can move here as the guide grows.
-- `FDS.md` in the repository root remains the functional specification. The local test setup and implementation state are tracked separately from this user guide.
+- [Änderungen und offene Fragen](changes.md) hält die Verbesserungen und noch ausstehenden Entscheidungen fest.
+- Das bisherige `HANDBUCH.md` im Stammverzeichnis des Repositories enthält weiterhin die Anleitungen zu Installation, Dashboard, Kategorien und Gefriereinheiten. Diese Themen können später hierher umziehen.
+- `FDS.md` im Stammverzeichnis bleibt die funktionale Spezifikation. Der lokale Testaufbau und der Implementierungsstand werden getrennt von diesem Benutzerhandbuch dokumentiert.
 
-The screenshots use illustrative test entries and nonfunctional sample labels. They contain no operational QR code or credentials. The production Home Assistant Green has not received these changes.
+Die Screenshots zeigen Testeinträge und Beispiel-Etiketten ohne funktionsfähigen QR-Code oder Zugangsdaten. Auf dem produktiven Home Assistant Green sind diese Änderungen noch nicht installiert.
 
-When a behavior changes, update its guide page, add a short entry to [changes.md](changes.md), and replace any screenshot that no longer matches the interface.
+Wenn sich ein Ablauf ändert, aktualisieren wir die passende Anleitung, ergänzen [Änderungen und offene Fragen](changes.md) und ersetzen veraltete Screenshots.

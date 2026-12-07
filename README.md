@@ -153,7 +153,7 @@ Die FreezeKeeper-Karte erscheint nun im Dashboard.
 
 | Dokument | Inhalt |
 |----------|--------|
-| [`docs/`](docs/README.md) | Living guide for the current inventory, label, and printing workflows, with screenshots and a change record |
+| [`docs/`](docs/README.md) | Aktuelles Handbuch für Bestand, Etiketten und Drucken mit Screenshots und Änderungsübersicht |
 | [`HANDBUCH.md`](HANDBUCH.md) | Benutzerhandbuch (Bedienung, Schritt-für-Schritt) |
 | [`FDS.md`](FDS.md) | Functional Design Specification (vollständige Spezifikation) |
 | [`MOCKUPS.md`](MOCKUPS.md) | ASCII-Mockups aller UI-Screens |
