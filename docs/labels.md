@@ -18,7 +18,7 @@ Lange Kategorienamen werden innerhalb des Kategoriefelds auf dem gespeicherten E
 
 ## SVG-Etiketten ausprobieren
 
-In der Live-Demo kannst du die Etikettdaten ändern, zwischen **Normal** und **Dunkel** wechseln und eine eigene Schriftdatei testen. Die Änderungen bleiben im Browser und werden nicht in FreezeKeeper gespeichert. Die SVG-Vorlagen sind ein Entwurf; FreezeKeeper erzeugt seine Etiketten derzeit als PNG.
+In der Live-Demo kannst du die Etikettdaten ändern, zwischen **Normal**, **Dunkel** und **Klein** wechseln und eine eigene Schriftdatei testen. **Klein** zeigt nur ID, Beschreibung, Einfrierdatum und Portionen. Die Änderungen bleiben im Browser und werden nicht in FreezeKeeper gespeichert. Die SVG-Vorlagen sind ein Entwurf; FreezeKeeper erzeugt seine Etiketten derzeit als PNG.
 
 <iframe src="../demo/" title="Live-Demo der SVG-Etiketten" style="width:100%;height:900px;border:1px solid #adb5bd;border-radius:8px"></iframe>
 

@@ -26,13 +26,15 @@ SVG-Templates haben den Vorteil, dass sie auflösungsunabhängig sind und in bel
 
 #### Beispiele
 
-Die beiden Entwürfe haben dieselben Datenfelder. **Normal** verwendet einen hellen Hintergrund; **Dunkel** einen dunklen Verlauf mit weißer Schrift. „QR später“ ist ein Platzhalter und kein funktionsfähiger Code.
+**Normal** verwendet einen hellen Hintergrund; **Dunkel** einen dunklen Verlauf mit weißer Schrift. **Klein** enthält nur ID, Beschreibung, Einfrierdatum und Portionen. „QR später“ ist in den großen Vorlagen ein Platzhalter und kein funktionsfähiger Code.
 
-[Normal als SVG öffnen](prototypes/label-normal.svg) · [Dunkel als SVG öffnen](prototypes/label-dark.svg)
+[Normal als SVG öffnen](prototypes/label-normal.svg) · [Dunkel als SVG öffnen](prototypes/label-dark.svg) · [Klein als SVG öffnen](prototypes/label-small.svg)
 
 ![Helles SVG-Etikett](prototypes/label-normal.svg)
 
 ![Dunkles SVG-Etikett](prototypes/label-dark.svg)
+
+![Kleines SVG-Etikett](prototypes/label-small.svg)
 
 ### Schriften und PNG-Erzeugung
 
