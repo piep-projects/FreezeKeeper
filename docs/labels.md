@@ -26,6 +26,5 @@ Lange Texte werden innerhalb der Felder auf dem gespeicherten Etikett abgeschnit
 
 <a href="../demo/" target="_blank" rel="noopener">Demo in einem eigenen Tab öffnen</a>
 
-## Aktuelles QR-Verhalten
-
-Der QR-Code auf gespeicherten FreezeKeeper-Etiketten enthält derzeit eine Webhook-URL, die beim Öffnen sofort eine Entnahme bucht. Wer den QR-Code lesen kann, kann diese Entnahme auslösen. Verwende die aktuellen Etikettlinks deshalb nur im vorgesehenen lokalen Netzwerk. Eine Produktseite mit ausdrücklicher Bestätigung der Entnahme ist geplant, aber noch nicht umgesetzt.
+> Aktuelles QR-Verhalten
+> Der QR-Code auf gespeicherten FreezeKeeper-Etiketten enthält derzeit eine Webhook-URL, die beim Öffnen sofort eine Entnahme bucht.
