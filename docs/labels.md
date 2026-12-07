@@ -1,6 +1,6 @@
 # Etiketten und Drucken
 
-## Erst speichern, später drucken
+## Etiketten speichern und drucken
 
 FreezeKeeper speichert für jeden Eintrag ein PNG-Etikett und zeigt im Bestand eine anklickbare Vorschau. **Etikett öffnen** zeigt das gespeicherte Bild. Bei einem einzelnen Etikett enthält die Vorschau außerdem einen Direktlink, den ein anderer Rechner öffnen kann. Escape schließt die Vorschau.
 
