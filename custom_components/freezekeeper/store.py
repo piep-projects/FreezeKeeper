@@ -123,6 +123,7 @@ class FreezeKeeperStore:
             raise ValueError("Ungültiges Einfrierdatum.")
 
         updated = []
+        now = datetime.now()
         for entry in entries:
             fields = changes.copy()
             if "category_id" in changes or "frozen_date" in changes:
@@ -130,7 +131,8 @@ class FreezeKeeperStore:
                 frozen_date = fields.get("frozen_date", entry.frozen_date)
                 fields["mhd_min"] = frozen_date + timedelta(days=category.min_days)
                 fields["mhd_max"] = frozen_date + timedelta(days=category.max_days)
-            updated.append(replace(entry, **fields))
+            changed = any(getattr(entry, key) != value for key, value in fields.items())
+            updated.append(replace(entry, **fields, updated_at=now if changed else entry.updated_at))
         self._entries.update(zip(ids, updated))
         await self._async_save()
         return updated

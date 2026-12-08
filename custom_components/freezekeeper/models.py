@@ -55,6 +55,7 @@ class FreezeEntry:
     id: int
     description: str
     category_id: str
+    # TODO: Choose a clearer user-facing name than "Portionen"; keep the stored key for compatibility.
     portions: int
     package_index: int
     package_total: int
@@ -64,6 +65,7 @@ class FreezeEntry:
     mhd_max: date
     status: EntryStatus
     created_at: datetime
+    updated_at: datetime | None = None
     withdrawn_at: datetime | None = None
 
     def traffic_light(self) -> TrafficLight:
@@ -89,6 +91,7 @@ class FreezeEntry:
             "status": self.status.value,
             "traffic_light": self.traffic_light().value,
             "created_at": self.created_at.isoformat(),
+            "updated_at": self.updated_at.isoformat() if self.updated_at else None,
             "withdrawn_at": self.withdrawn_at.isoformat() if self.withdrawn_at else None,
         }
 
@@ -107,5 +110,6 @@ class FreezeEntry:
             mhd_max=date.fromisoformat(data["mhd_max"]),
             status=EntryStatus(data["status"]),
             created_at=datetime.fromisoformat(data["created_at"]),
+            updated_at=datetime.fromisoformat(data["updated_at"]) if data.get("updated_at") else None,
             withdrawn_at=datetime.fromisoformat(data["withdrawn_at"]) if data.get("withdrawn_at") else None,
         )

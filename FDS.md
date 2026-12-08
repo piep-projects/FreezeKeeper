@@ -62,9 +62,9 @@ Dieses Dokument beschreibt alle funktionalen Anforderungen, Datenstrukturen, UI-
 
 | ID | Anforderung |
 |----|-------------|
-| FA-01.1 | Der Benutzer kann Beschreibung (Freitext), Kategorie (Dropdown), Portionen (Zahl), Anzahl Packungen (Zahl), Gefriereinheit (Dropdown) und Einfrierdatum (Datum, Vorschlag: heute) erfassen. |
+| FA-01.1 | Der Benutzer kann Beschreibung (Freitext), Kategorie (Dropdown), Portionen (Zahl), Anzahl Einträge (Zahl), Gefriereinheit (Dropdown) und Einfrierdatum (Datum, Vorschlag: heute) erfassen. |
 | FA-01.2 | Das System berechnet MHD_min und MHD_max automatisch aus Einfrierdatum + Kategorie-Haltbarkeit und zeigt sie live im Formular an. |
-| FA-01.3 | Nach Bestätigung wird für jede Packung ein eigener Datensatz mit eindeutiger, fortlaufender ID angelegt. |
+| FA-01.3 | Nach Bestätigung wird die angegebene Anzahl Einträge mit jeweils eindeutiger, fortlaufender ID angelegt. |
 | FA-01.4 | Pro Datensatz wird ein Etikett gespeichert; direkter Druck ist optional (siehe FA-05). |
 | FA-01.5 | Die Datensätze werden unmittelbar nach dem Drucken persistent gespeichert. |
 
@@ -107,7 +107,7 @@ Dieses Dokument beschreibt alle funktionalen Anforderungen, Datenstrukturen, UI-
 | FA-05.4 | Optional (konfigurierbar): zusätzlicher 1D-Barcode (Code 128) für Inventur mit dediziertem Handscanner. |
 | FA-05.5 | Etiketten-Nachdruck: Einzeln via inline Aktionsleiste in der Detailansicht; mehrere gleichzeitig via Checkbox-Mehrfachauswahl + Bulk-Druck. Nachgedruckte Etiketten sind identisch zum Original (gleiche ID, kein neuer Datensatz). |
 | FA-05.6 | Schlägt der Druck fehl, zeigt das Panel den tatsächlichen Grund im Klartext an (z. B. nicht erreichbarer Drucker inkl. konfigurierter Adresse, fehlende Drucker-URL). Der vollständige Traceback wird ins HA-Protokoll geschrieben. Der Druckaufruf läuft dafür über die WebSocket-Verbindung, da die REST-Schnittstelle von HA nur einen generischen HTTP-500-Fehler ohne Ursache liefert; REST bleibt Fallback und verweist dann aufs Protokoll. |
-| FA-05.7 | Für jede erfasste Packung wird ein PNG-Etikett gespeichert und in der Bestandsliste als anklickbare Vorschau gezeigt. Der direkte Brother-Druck bleibt eine separate Option. |
+| FA-05.7 | Für jeden erfassten Eintrag wird ein PNG-Etikett gespeichert und in der Bestandsliste als anklickbare Vorschau gezeigt. Der direkte Brother-Druck bleibt eine separate Option. |
 
 ### 3.6 Konfiguration (FA-06)
 
@@ -118,7 +118,7 @@ Dieses Dokument beschreibt alle funktionalen Anforderungen, Datenstrukturen, UI-
 | FA-06.3 | Druckermodell, Etikettenbreite und 1D-Barcode-Option sind konfigurierbar. |
 | FA-06.4 | Die Konfiguration ist über das ⚙-Icon im Dashboard-Widget oder im Panel-Header erreichbar. Sie öffnet die Einstellungsansicht im FreezeKeeper-Panel. |
 | FA-06.5 | Die HA-Basis-URL (`ha_url`) ist optional konfigurierbar. Sie wird für die Webhook-URL im QR-Code verwendet und ist nur nötig, wenn HA die eigene URL nicht automatisch ermitteln kann (z. B. hinter einem Reverse Proxy oder in Docker ohne konfigurierte `external_url`/`internal_url`). Die automatische Erkennung versucht folgende Quellen in Reihenfolge: `ha_url` aus der Konfiguration → `external_url`/`internal_url` aus HA-Einstellungen → `get_url()` Helper → lokale IP via Socket. |
-| FA-06.6 | Der ID-Zähler (`next_id`) ist über die Einstellungsansicht im Panel konfigurierbar. Der Benutzer kann einen Startwert (≥ 1) setzen — die nächste neu angelegte Packung erhält diese ID. Bereits bestehende Einträge werden nicht verändert. Der Zähler wird persistent gespeichert. |
+| FA-06.6 | Der ID-Zähler (`next_id`) ist über die Einstellungsansicht im Panel konfigurierbar. Der Benutzer kann einen Startwert (≥ 1) setzen — der nächste neue Eintrag erhält diese ID. Bereits bestehende Einträge werden nicht verändert. Der Zähler wird persistent gespeichert. |
 
 ---
 
@@ -131,15 +131,16 @@ Dieses Dokument beschreibt alle funktionalen Anforderungen, Datenstrukturen, UI-
 | `id` | int (auto-increment) | Eindeutige ID, entspricht Barcode-Nummer |
 | `description` | string | Freitext-Beschreibung |
 | `category_id` | string | Referenz auf Kategorie |
-| `portions` | int | Anzahl Portionen pro Packung |
-| `package_index` | int | Diese Packung (1-basiert) |
-| `package_total` | int | Gesamtanzahl gleichartiger Packungen |
+| `portions` | int | Anzahl Portionen je Eintrag |
+| `package_index` | int | Position des Eintrags (1-basiert) |
+| `package_total` | int | Gesamtanzahl gleichartiger Einträge |
 | `freezer_unit` | string | Referenz auf Gefriereinheit |
 | `frozen_date` | date | Einfrierdatum |
 | `mhd_min` | date | Berechnetes frühestes Verbrauchsdatum |
 | `mhd_max` | date | Berechnetes spätestes Verbrauchsdatum |
 | `status` | enum | `active` / `withdrawn` |
 | `created_at` | datetime | Erstellungszeitpunkt |
+| `updated_at` | datetime \| null | Zeitpunkt der letzten tatsächlichen Bearbeitung |
 | `withdrawn_at` | datetime \| null | Entnahmezeitpunkt |
 
 ### 4.2 Kategorie (FreezeCategory)
@@ -235,10 +236,10 @@ Beim ersten Start kopiert `__init__.py` beide Dateien automatisch nach `config/w
 
 | Attribut | Typ | Bedeutung |
 |----------|-----|-----------|
-| `green` | int | Anzahl noch haltbarer Packungen |
-| `orange` | int | Anzahl Packungen im Verbrauchsfenster |
-| `red` | int | Anzahl abgelaufener Packungen |
-| `total` | int | Gesamtanzahl aktiver Packungen |
+| `green` | int | Anzahl noch haltbarer Einträge |
+| `orange` | int | Anzahl Einträge im Verbrauchsfenster |
+| `red` | int | Anzahl abgelaufener Einträge |
+| `total` | int | Gesamtanzahl aktiver Einträge |
 
 Vollständige Bestands- und Konfigurationsdaten sind über die Services `get_entries` und `get_config` abrufbar.
 

@@ -32,7 +32,7 @@ update_entries:
 
 add_entries:
   name: Einträge hinzufügen
-  description: Friert Lebensmittel ein und legt Datensätze an (ein Eintrag pro Packung).
+  description: Legt Einträge für einzulagernde Lebensmittel an.
   fields:
     description:
       name: Beschreibung
@@ -50,7 +50,7 @@ add_entries:
         text:
     portions:
       name: Portionen
-      description: Anzahl Portionen pro Packung
+      description: Portionen je Eintrag
       required: true
       example: 4
       selector:
@@ -58,8 +58,8 @@ add_entries:
           min: 1
           max: 100
     package_total:
-      name: Anzahl Packungen
-      description: Wie viele gleichartige Packungen werden eingefroren
+      name: Anzahl Einträge
+      description: Wie viele gleichartige Einträge angelegt werden
       required: true
       example: 3
       selector:

@@ -4,7 +4,7 @@
 
 ### Bitmap/PNG
 
-Für jede Packung wird ein PNG-Etikett gespeichert. Die Vorschau und der normale Druckdialog des Browsers verwenden dieses gespeicherte Bild. Nach einer Änderung der Packung entsteht ein neues Etikett mit einem neuen Link; ältere Etiketten bleiben erreichbar.
+Für jeden Eintrag wird ein PNG-Etikett gespeichert. Die Vorschau und der normale Druckdialog des Browsers verwenden dieses gespeicherte Bild. Nach einer Änderung des Eintrags entsteht ein neues Etikett mit einem neuen Link; ältere Etiketten bleiben erreichbar.
 
 ### Pillow
 
@@ -28,11 +28,11 @@ Ein SVG-Template trennt Gestaltung und Daten. Die [Demo](labels.md#svg-etiketten
 
 ### Suche, Spalten und Auswahl
 
-Die Suche filtert beim Tippen nach der Beschreibung. Spaltenfilter und Sortierung wirken auf dieselbe Liste. Optionale Spalten lassen sich pro Benutzer ausblenden. Die Checkbox oben wählt nur die gerade sichtbaren Treffer aus oder ab. Die Fußleiste bezieht sich weiterhin auf alle *ausgewählten* Packungen, auch auf später ausgeblendete.
+Die Suche filtert beim Tippen nach der Beschreibung. Spaltenfilter und Sortierung wirken auf dieselbe Liste. Optionale Spalten lassen sich pro Benutzer ausblenden. Die Checkbox oben wählt nur die gerade sichtbaren Treffer aus oder ab. Die Fußleiste bezieht sich weiterhin auf alle *ausgewählten* Einträge, auch auf später ausgeblendete.
 
 ### Aktionen und Mehrfachbearbeitung
 
 Ein Werkzeug-Symbol am Zeilenende und ein Rechtsklick öffnen dieselben Aktionen.
 
-- Für mehrere ausgewählte Packungen bietet die Fußleiste gemeinsames Bearbeiten an. Nur ausgefüllte Felder werden geändert.
+- Für mehrere ausgewählte Einträge bietet die Fußleiste gemeinsames Bearbeiten an. Nur ausgefüllte Felder werden geändert.
 - Bei einer neuen Kategorie oder einem neuen Einfrierdatum werden die MHD-Daten neu berechnet. Die [Anleitung mit Screenshots](inventory.md) zeigt den Ablauf.

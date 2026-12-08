@@ -4,7 +4,7 @@ Diese Dokumentation beschreibt die Bedienung und die Erweiterungen des FreezeKee
 
 ## FreezeKeeper verwenden
 
-- [Bestand und Mehrfachbearbeitung](inventory.md): Einträge finden, Spalten auswählen, Packungen markieren und gemeinsam bearbeiten.
+- [Bestand und Mehrfachbearbeitung](inventory.md): Einträge finden, Spalten auswählen, markieren und gemeinsam bearbeiten.
 - [Etiketten und Drucken](labels.md): Etiketten ohne Drucker speichern, ansehen und später drucken.
 
 ## Projektstand

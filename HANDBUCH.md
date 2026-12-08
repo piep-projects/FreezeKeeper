@@ -23,7 +23,7 @@
 
 ## 1. Übersicht
 
-FreezeKeeper hilft dir dabei, den Überblick über deinen Gefriervorrat zu behalten. Du erfasst jede Packung beim Einfrieren, druckst automatisch ein Etikett mit QR-Code und buchst die Entnahme später per Scan oder direkt in Home Assistant.
+FreezeKeeper hilft dir dabei, den Überblick über deinen Gefriervorrat zu behalten. Du erfasst das Gefriergut als Einträge, druckst Etiketten mit QR-Code und buchst die Entnahme später per Scan oder direkt in Home Assistant.
 
 **Ablauf in Kürze:**
 
@@ -56,7 +56,7 @@ Das Widget zeigt dir auf einen Blick, wie es um deinen Gefriervorrat steht.
 | 🟢 Grün | Noch gut haltbar | Panel, gefiltert auf „haltbar" |
 | 🟠 Orange | Im Verbrauchsfenster — jetzt verbrauchen | Panel, gefiltert auf „bald ablaufend" |
 | 🔴 Rot | Haltbarkeit überschritten | Panel, gefiltert auf „abgelaufen" |
-| ⬛ Dunkel | Gesamtanzahl aller aktiven Packungen | Panel, vollständige Übersicht |
+| ⬛ Dunkel | Gesamtanzahl aller aktiven Einträge | Panel, vollständige Übersicht |
 
 ### Schaltflächen oben rechts
 
@@ -82,7 +82,7 @@ Mit **←** oben links kehrst du jederzeit zum HA-Dashboard zurück.
 
 ## 4. Neuaufnahme — Gefriergut einfrieren
 
-Tippe auf **＋** im Dashboard oder im Panel-Header, um eine neue Packung zu erfassen.
+Tippe auf **＋** im Dashboard oder im Panel-Header, um einen neuen Eintrag zu erfassen.
 
 ### Formularfelder
 
@@ -90,9 +90,9 @@ Tippe auf **＋** im Dashboard oder im Panel-Header, um eine neue Packung zu erf
 |------|---------|---------|
 | **Beschreibung** | Ja | Freitext, z. B. „Kichererbsen-Curry" |
 | **Kategorie** | Ja | Bestimmt die Haltbarkeitsdauer (min/max Tage) |
-| **Portionen** | Nein | Anzahl Portionen in dieser Packung |
-| **Packungen** | Nein | Wenn du mehrere identische Packungen einfrierst, hier die Gesamtzahl eintragen — für jede Packung wird ein eigenes Etikett gespeichert |
-| **Gefriereinheit** | Ja | Wo liegt die Packung? (z. B. „Gefriertruhe oben") |
+| **Portionen** | Nein | Anzahl Portionen je Eintrag |
+| **Einträge** | Nein | Anzahl gleichartiger Einträge — für jeden wird ein eigenes Etikett gespeichert |
+| **Gefriereinheit** | Ja | Lagerort, z. B. „Gefriertruhe oben" |
 | **Einfrierdatum** | Ja | Voreingestellt auf heute |
 
 ### MHD-Vorschau
@@ -103,11 +103,11 @@ Sobald Kategorie und Einfrierdatum ausgefüllt sind, erscheint automatisch eine 
 🟢 MHD: 01.03.2026 – 01.04.2026
 ```
 
-Das ist der Zeitraum, in dem die Packung verbraucht werden sollte.
+Das ist der Zeitraum, in dem der Inhalt verbraucht werden sollte.
 
 ### Speichern und Drucken
 
-Tippe auf **„Speichern"**, um die Packungen ohne Drucker zu erfassen. Für jede Packung wird ein Etikettenbild gespeichert und in der Bestandsliste als anklickbare Vorschau gezeigt. Dort kannst du das Bild auch öffnen und später drucken.
+Tippe auf **„Speichern"**, um die Einträge ohne Drucker zu erfassen. Für jeden Eintrag wird ein Etikettenbild gespeichert und in der Bestandsliste als anklickbare Vorschau gezeigt. Dort kannst du das Bild auch öffnen und später drucken.
 
 **„x Etikett(en) speichern & an Brother senden"** erhält den bisherigen direkten Brother-Druckablauf.
 „Direkt drucken“ zeigt ohne eingerichtete Druckeradresse einen Hinweis statt einen Druckfehler. **„Drucken"** öffnet den normalen Druckdialog des Browsers für das gespeicherte Etikett. **„Etikett öffnen"** zeigt das Bild und seinen Direktlink, ohne zu drucken.
@@ -132,7 +132,7 @@ Jedes Etikett wird als PNG gespeichert. Mit einem eingerichteten Brother QL-820N
 
 ### Was der QR-Code enthält
 
-Der QR-Code enthält die direkte Webhook-URL dieser Packung. Wenn du ihn mit der **normalen Kamera-App** deines Handys scannst, wird die Entnahme sofort gebucht — ohne dass du Home Assistant öffnen musst.
+Der QR-Code enthält die direkte Webhook-URL dieses Eintrags. Wenn du ihn mit der **normalen Kamera-App** deines Handys scannst, wird die Entnahme sofort gebucht — ohne dass du Home Assistant öffnen musst.
 
 ### Nachdruck
 
@@ -155,7 +155,7 @@ Klappt der Druck nicht, erscheint im Panel eine rote Meldung mit dem konkreten G
 
 ## 6. Entnahme
 
-Es gibt zwei Wege, eine Packung als entnommen zu buchen:
+Es gibt zwei Wege, einen Eintrag als entnommen zu buchen:
 
 ### Weg 1 — QR-Code scannen (empfohlen)
 
@@ -169,8 +169,8 @@ Es gibt zwei Wege, eine Packung als entnommen zu buchen:
 ### Weg 2 — Manuelle Eingabe im Panel
 
 1. Tippe auf **↑** im Dashboard oder im Panel-Header.
-2. Gib die ID ein (6-stellige Zahl auf dem Etikett, z. B. `000042`).
-3. Die Packungsdetails werden angezeigt — prüfe, ob es die richtige ist.
+2. Gib die ID vom Etikett ein, z. B. `000042`.
+3. Die Eintragsdetails werden angezeigt — prüfe, ob es der richtige ist.
 4. Tippe auf **„✓ Entnahme buchen"**.
 
 ### Fehlermeldungen
@@ -183,7 +183,7 @@ Es gibt zwei Wege, eine Packung als entnommen zu buchen:
 
 ## 7. Bestandsübersicht
 
-Tippe auf einen der vier Kreise im Dashboard, um das Panel mit der gefilterten Übersicht zu öffnen. Sie zeigt alle aktiven Packungen in einer Tabelle.
+Tippe auf einen der vier Kreise im Dashboard, um das Panel mit der gefilterten Übersicht zu öffnen. Sie zeigt alle aktiven Einträge in einer Tabelle.
 
 ### Spalten
 
@@ -191,13 +191,16 @@ Tippe auf einen der vier Kreise im Dashboard, um das Panel mit der gefilterten �
 |--------|--------|
 | (Checkbox) | Auswahl für gemeinsame Aktionen |
 | **Etikett** | Anklickbare Vorschau des gespeicherten Etiketts |
-| **ID** | 6-stellige Packungsnummer |
-| **Beschreibung** | Name und Packungsnummer (x/y) |
+| **ID** | Numerische Eintrags-ID |
+| **Beschreibung** | Name und Nummerierung (x/y) |
 | **Kategorie** | Lebensmittelkategorie |
 | **MHD** | Frühestes Verbrauchsdatum |
-| **St.** | Ampelstatus 🟢🟠🔴 |
+| **Status** | Tage bis zum frühesten oder spätesten MHD; danach negative Tageszahl. Symbol jeweils hinter der Zahl |
 | **Port.** | Anzahl Portionen |
 | **Einheit** | Gefriereinheit |
+| **Eingefroren** | Eingegebenes Einfrierdatum |
+| **Erstellt** | Datum der Erfassung |
+| **Geändert** | Datum der letzten Bearbeitung; bis dahin ein Strich |
 | **Aktionen** | Werkzeug-Symbol für die Aktionen dieser Zeile |
 
 ### Filtern
@@ -206,11 +209,11 @@ Das Suchfeld über der Tabelle filtert beim Tippen nach **Beschreibung**. Unter 
 
 - **ID, Beschreibung:** Freitextsuche
 - **Kategorie, Einheit:** Suche nach Name
-- **MHD:** Datum oder Teilstring, z. B. `2026`
-- **Status:** `green`, `orange` oder `red`
+- **MHD, Eingefroren, Erstellt, Geändert:** angezeigtes Datum oder Teil davon, z. B. `03.27`
+- **Status:** Auswahl zwischen Alle, Haltbar, Jetzt verbrauchen und Zeitraum vorbei
 - **Portionen:** Zahl
 
-Mit **„✕ Filter"** oben rechts werden alle Filter auf einmal zurückgesetzt.
+Mit **„Filter löschen"** oben rechts werden alle Filter auf einmal zurückgesetzt. Ohne aktive Filter ist der Button deaktiviert.
 
 ### Sortieren
 
@@ -222,7 +225,8 @@ Tippe auf das Werkzeug-Symbol am Ende einer Zeile, um die Aktionsleiste zu öffn
 
 | Schaltfläche | Aktion |
 |--------------|--------|
-| **Entnehmen** | Packung direkt aus der Übersicht entnehmen |
+| **Bearbeiten** | Angaben dieses Eintrags ändern |
+| **Entnehmen** | Eintrag direkt aus der Übersicht entnehmen |
 | **Direkt drucken** | Etikett an den eingerichteten Brother-Drucker senden; ohne Druckeradresse erscheint ein Hinweis |
 | **Drucken** | Normalen Druckdialog für das gespeicherte Etikett öffnen |
 | **Etikett öffnen** | Gespeichertes Etikett und Direktlink anzeigen |
@@ -235,14 +239,14 @@ Mit **Escape** schließt du die Aktionsleiste, das Kontextmenü oder die Etikett
 1. Suche bei Bedarf nach einer Beschreibung, zum Beispiel „Brötchen“.
 2. Wähle die gewünschten Einträge aus. Die Checkbox in der Kopfzeile wählt nur die gerade angezeigten Treffer aus und kann sie auch wieder abwählen.
 3. Klicke in der Fußleiste auf **Bearbeiten**. Der Dialog zeigt die Anzahl aller ausgewählten Einträge an.
-4. Trage nur die Angaben ein, die für alle ausgewählten Einträge geändert werden sollen: Gefriereinheit, Beschreibung, Kategorie, Portionen oder Einfrierdatum. Leere Felder bleiben unverändert.
+4. Trage nur die Angaben ein, die für alle ausgewählten Einträge geändert werden sollen: Gefriereinheit, Beschreibung, Kategorie, Portionen oder Einfrierdatum (`TT.MM.JJJJ`). Leere Felder bleiben unverändert.
 5. Klicke auf **Änderungen speichern**. Bei einer geänderten Kategorie oder einem geänderten Einfrierdatum wird das MHD neu berechnet. Die Etikettvorschau erhält danach eine neue URL.
 
-Die Änderung wird nur gespeichert, wenn **alle** ausgewählten Einträge gültig und noch aktiv sind. Die Packungsnummer und die Angabe „x/y“ bleiben erhalten. Mit **Escape** oder **Abbrechen** schließt du den Dialog ohne Änderung.
+Die Änderung wird nur gespeichert, wenn **alle** ausgewählten Einträge gültig und noch aktiv sind. Die Eintrags-ID und die Angabe „x/y“ bleiben erhalten. Mit **Escape** oder **Abbrechen** schließt du den Dialog ohne Änderung.
 
 ### Gemeinsame Aktionen
 
-1. Setze Häkchen bei den gewünschten Packungen (oder nutze die Checkbox in der Kopfzeile für alle sichtbaren Einträge).
+1. Setze Häkchen bei den gewünschten Einträgen (oder nutze die Checkbox in der Kopfzeile für alle sichtbaren Einträge).
 2. In der Leiste am unteren Rand erscheinen die Optionen:
    - **Bearbeiten** — Angaben für alle ausgewählten Einträge ändern
    - **Entnehmen** — nach einer Bestätigung alle ausgewählten Einträge entnehmen
@@ -273,17 +277,17 @@ Kategorien legen fest, wie lange ein Lebensmittel im Tiefkühler haltbar ist. Be
 
 ### Gefriereinheiten
 
-Gefriereinheiten beschreiben den Lagerort oder das Behältnis (z. B. „Gefriertruhe", „Kühlschrank Eisfach"). Sie helfen dir, die Packungen räumlich zuzuordnen.
+Gefriereinheiten beschreiben den Lagerort oder das Behältnis (z. B. „Gefriertruhe", „Kühlschrank Eisfach"). Sie helfen dir, die Einträge räumlich zuzuordnen.
 
 **Neue Einheit anlegen:** Tippe auf **„＋ Gefriereinheit"**.
 
 ### Zähler
 
-Am unteren Ende der Einstellungsseite befindet sich der Abschnitt **Zähler**. Hier kannst du festlegen, welche ID die nächste neu angelegte Packung erhalten soll.
+Am unteren Ende der Einstellungsseite befindet sich der Abschnitt **Zähler**. Hier kannst du festlegen, welche ID der nächste neue Eintrag erhalten soll.
 
 | Feld | Bedeutung |
 |------|-----------|
-| **Nächste ID** | Startwert für den ID-Zähler — die nächste Packung bekommt diese Nummer |
+| **Nächste ID** | Startwert für den ID-Zähler — der nächste Eintrag bekommt diese Nummer |
 
 **Anwendungsfall:** Wenn du z. B. nach einem Neustart mit ID 1000 weiterzählen möchtest, trage dort `1000` ein und tippe auf **„✓ Setzen"**.
 
@@ -295,7 +299,7 @@ Am unteren Ende der Einstellungsseite befindet sich der Abschnitt **Zähler**. H
 
 ## 9. Ampellogik
 
-Der Status jeder Packung wird täglich neu berechnet:
+Der Status jedes Eintrags wird täglich neu berechnet:
 
 | Symbol | Status | Bedingung |
 |--------|--------|-----------|
@@ -311,4 +315,4 @@ Der Status jeder Packung wird täglich neu berechnet:
 | 01.03. – 01.04.2026 | 🟠 Jetzt verbrauchen |
 | ab 02.04.2026 | 🔴 Abgelaufen |
 
-> Abgelaufene Packungen bleiben im Bestand sichtbar, bis du sie aktiv entnimmst — so geht nichts verloren und du siehst genau, was aufgebraucht werden muss.
+> Abgelaufene Einträge bleiben im Bestand sichtbar, bis du sie aktiv entnimmst — so geht nichts verloren und du siehst genau, was aufgebraucht werden muss.

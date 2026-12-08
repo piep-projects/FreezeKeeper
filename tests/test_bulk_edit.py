@@ -35,7 +35,20 @@ class BulkEditTest(unittest.IsolatedAsyncioTestCase):
         result = await self.store.async_update_entries([1, 2], {"freezer_unit": "bottom"})
         self.assertEqual([entry.freezer_unit for entry in result], ["bottom", "bottom"])
         self.assertEqual(self.store._entries[3].freezer_unit, "top")
+        self.assertIsNotNone(result[0].updated_at)
+        self.assertEqual(result[0].updated_at, result[1].updated_at)
+        self.assertEqual(FreezeEntry.from_dict(result[0].to_dict()).updated_at, result[0].updated_at)
+        self.assertIsNone(self.store._entries[3].updated_at)
         self.store._async_save.assert_awaited_once()
+
+    async def test_unchanged_entry_keeps_its_update_date(self):
+        result = await self.store.async_update_entries([1], {"freezer_unit": "top"})
+        self.assertIsNone(result[0].updated_at)
+
+    def test_old_entry_without_update_date_loads(self):
+        data = self.store._entries[1].to_dict()
+        del data["updated_at"]
+        self.assertIsNone(FreezeEntry.from_dict(data).updated_at)
 
     async def test_invalid_selection_changes_nothing(self):
         with self.assertRaises(ValueError):
