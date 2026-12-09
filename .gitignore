@@ -16,3 +16,9 @@ dist/
 
 # Deploy credentials (never commit)
 scripts/deploy.local.env
+
+# Extension concepts, roadmaps, external input (local only, not versioned)
+Erweiterungen/
+
+# Local test output
+_test/
