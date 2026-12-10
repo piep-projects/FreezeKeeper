@@ -52,7 +52,7 @@ Ein Eintrag ist eine physische Einheit im Bestand.
 | `id: UUID` | Unveränderlicher interner Schlüssel. |
 | `product_id: UUID` | Produkt; beim Erfassen eines neuen Namens kann zugleich ein Produkt angelegt werden. |
 | `intake_id?: UUID`, `intake_position?: Integer` | Gemeinsame Einlagerung und Position innerhalb dieser Gruppe. |
-| `legacy_package_index?: Integer`, `legacy_package_total?: Integer` | Bisherige Gruppierungsangaben und Anzeige `x/y`, solange ein alter Eintrag keiner Einlagerung zugeordnet ist. |
+| `package_index?: Integer`, `package_total?: Integer` | Bisherige Gruppierungsangaben und Anzeige `x/y` für alte Einträge ohne `intake_id`. |
 | `location_id?: UUID` | Aktueller Lagerort. |
 | `description?: Text`, `quantity?: Zahl`, `unit?: Text` | Abweichende Beschreibung und Menge dieser Einheit. |
 | `category_id?: UUID`, `frozen_on?: Datum`, `mhd_min?: Datum`, `mhd_max?: Datum` | Kategorie und konkrete Haltbarkeitsdaten dieses Eintrags. |
@@ -75,7 +75,7 @@ Die Beschreibung eines Eintrags kann vom Produktnamen abweichen. Menge und Einhe
 
 Die interne `Eintrag.id` ist unveränderlich und erscheint nicht auf dem Etikett. Jeder zugewiesene Etikettcode verweist auf genau einen Eintrag und wird nach einer Entnahme nicht neu vergeben. Beim Scannen einer EAN kann ein weiterer Eintrag angelegt oder einer der vorhandenen ausgewählt werden.
 
-Der Bestand und der Haltbarkeitsstatus sind Auswertungen: Der Bestand zählt aktive Einträge, der Status vergleicht das heutige Datum mit den MHD-Grenzen.
+Der Bestand und der Haltbarkeitsstatus sind Auswertungen: Der Bestand zählt aktive Einträge. `shelf_life_status` und die angezeigte Tageszahl ergeben sich aus dem heutigen Datum und den MHD-Grenzen. Ohne MHD ist der Haltbarkeitsstatus unbekannt; die Farbe ist nur Darstellung.
 
 Der Status eines Gefriergeräts/Tiefkühltruhe kann aus Home Assistant angezeigt werden (sofern es eine Integration gibt ;))
 
@@ -93,10 +93,10 @@ Ein Produkt „Pizza Margherita“ hat einen EAN-Code. Zwei Packungen davon sind
 | `description` | Produktname. Zunächst entsteht pro bisherigem Eintrag ein Produkt; gleiche Namen werden nicht ungeprüft zusammengelegt. |
 | `category_id`, `freezer_unit` | Verweise auf die zugeordneten Kategorie- und Lagerort-UUIDs. |
 | `portions` | `quantity` mit der Einheit `Portionen`. |
-| `package_index`, `package_total` | Unverändert als `legacy_package_index` und `legacy_package_total` am Eintrag erhalten. `intake_id` bleibt für alte Einträge zunächst leer. |
+| `package_index`, `package_total` | Unverändert am Eintrag erhalten. `intake_id` bleibt für alte Einträge zunächst leer. |
 | `frozen_date`, `mhd_min`, `mhd_max` | Als konkrete Daten auf dem Eintrag erhalten. |
 | `status` | `active` → `state=1`; `withdrawn` → `state=2`. |
 | `created_at`, `updated_at`, `withdrawn_at` | Erhalten; Zeitpunkte ohne Zeitzone werden mit der bisherigen Home-Assistant-Zeitzone interpretiert. |
-| `traffic_light` | Aus aktuellem Datum und MHD neu berechnet. |
+| `traffic_light` | Wird nicht übernommen. `shelf_life_status` wird aus aktuellem Datum und MHD neu berechnet. |
 | `next_id` | Zähler für neue Etikettnummern; mindestens eins höher als jede bereits vergebene Nummer. |
 | Vorhandene PNG-Etiketten | Dateien und Links bleiben erhalten. |
