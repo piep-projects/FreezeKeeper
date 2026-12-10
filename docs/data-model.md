@@ -29,7 +29,7 @@ FreezeKeeper speichert die folgenden Daten als JSON über Home Assistant:
 
 ## Zielmodell
 
-Dieses Zielmodell beschreibt die fachlichen Daten von FreezeKeeper, unabhängig davon, ob sie später in JSON oder einer Datenbank gespeichert werden. Ein **Produkt** beschreibt eine Sorte; ein **Eintrag** beschreibt genau eine eingelagerte Einheit. Mehrere Einträge können dasselbe Produkt haben, aber unterschiedliche Orte, Mengen, Daten und Etiketten.
+Vorschlag für flexibleres Modell: Ein **Produkt** beschreibt eine Sorte; ein **Eintrag** beschreibt genau eine eingelagerte Einheit.
 
 `?` kennzeichnet optionale Felder. Alle internen `id`-Felder sind UUID4. Ein Datum enthält keine Uhrzeit; Zeitpunkte werden mit Zeitzone gespeichert.
 
@@ -45,7 +45,7 @@ Dieses Zielmodell beschreibt die fachlichen Daten von FreezeKeeper, unabhängig 
 
 #### Eintrag
 
-Ein Eintrag ist eine physische Einheit im Bestand. Seine Angaben können unabhängig von anderen Einträgen derselben Einlagerung geändert werden.
+Ein Eintrag ist eine physische Einheit im Bestand.
 
 | Feld | Inhalt |
 | --- | --- |
@@ -67,13 +67,13 @@ Die Beschreibung eines Eintrags kann vom Produktnamen abweichen. Menge und Einhe
 
 | Datensatz | Felder | Beziehung |
 | --- | --- | --- |
-| **Eintragcode** | `kind: Text`, `value: Text`, `entry_id?: UUID`, `reserved_at: Zeitpunkt`, `assigned_at?: Zeitpunkt` | Ein Etikettcode verweist auf genau einen Eintrag. Vorgedruckte Codes können zunächst ohne `entry_id` vorliegen und beim Erfassen zugeordnet werden. Ein Eintrag kann mehrere Codes haben. |
+| **Eintragcode** | `kind: Text`, `value: Text` (eindeutig), `entry_id?: UUID` (eindeutig), `reserved_at: Zeitpunkt`, `assigned_at?: Zeitpunkt` | Ein Eintrag hat höchstens einen Etikettcode. Vorgedruckte Codes können zunächst ohne `entry_id` vorliegen und beim Erfassen zugeordnet werden. |
 | **Etikettvorlage** | `id: UUID`, `version: Integer`, `name: Text`, `svg: Datei`, `fonts: Dateien` | Legt das Layout fest; die Daten stammen aus Eintrag, Produkt und Code. |
 | **Etikettdatei** | `id: UUID`, `entry_id: UUID`, `code: Text`, `template_id: UUID`, `template_version: Integer`, `image: Datei`, `created_at: Zeitpunkt` | Speichert die tatsächlich erzeugte Fassung für Vorschau, späteren Druck und Nachdruck. |
 | **Druckauftrag** | `id: UUID`, `output: Text`, `state: Integer` (`1` vorgemerkt, `2` gesendet, `3` fehlgeschlagen), `created_at: Zeitpunkt`, `updated_at?: Zeitpunkt` | Verweist auf eine oder mehrere Etikettdateien. |
 | **Druckposition** | `print_job_id: UUID`, `label_id: UUID`, `copies: Integer` | Ordnet einem Druckauftrag die auszugebenden Etikettdateien zu. |
 
-Die interne `Eintrag.id` ist unveränderlich und erscheint nicht auf dem Etikett. Der lesbare Etikettcode bleibt ebenfalls eindeutig und wird nach einer Entnahme nicht einem anderen Eintrag zugewiesen. Neue Etikettcodes erhalten ein eigenes Präfix, damit sie sich von Produktbarcodes unterscheiden. Beim Scannen einer EAN kann ein weiterer Eintrag angelegt oder einer der vorhandenen ausgewählt werden.
+Die interne `Eintrag.id` ist unveränderlich und erscheint nicht auf dem Etikett. Jeder zugewiesene Etikettcode verweist auf genau einen Eintrag und wird nach einer Entnahme nicht neu vergeben. Neue Etikettcodes erhalten ein eigenes Präfix, damit sie sich von Produktbarcodes unterscheiden. Beim Scannen einer EAN kann ein weiterer Eintrag angelegt oder einer der vorhandenen ausgewählt werden.
 
 Der Bestand und der Haltbarkeitsstatus sind Auswertungen: Der Bestand zählt aktive Einträge, der Status vergleicht das heutige Datum mit den MHD-Grenzen.
 
