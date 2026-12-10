@@ -30,7 +30,7 @@ Lange Texte werden innerhalb der Felder auf dem gespeicherten Etikett abgeschnit
 
 Eine SVG-Vorlage legt Aussehen und Größe des Etiketts fest. Ein Python-Skript oder Home Assistant könnte die Vorlage mit Eintragsdaten befüllen und mit `resvg-py` in der benötigten PNG-Größe rendern. Derselbe Renderer würde Vorschau und Druckbild erzeugen; ein Browser wäre dafür nicht nötig. Vorlagen und Daten könnten auch über eine CLI übergeben werden.
 
-Das PNG ließe sich speichern, im Browser drucken oder über `brother-ql` direkt an einen Brother-Drucker senden. Für Etikettenbögen müssten mehrere Etiketten zusätzlich auf einer PDF-Seite angeordnet werden; `resvg-py` erstellt den Bogen nicht selbst. Andere Druckwege, etwa IPP, sind noch offen.
+Das PNG ließe sich speichern, im Browser drucken oder über `brother-ql` direkt an einen Brother-Drucker senden. Für Etikettenbögen müssten mehrere Etiketten zusätzlich auf einer PDF-Seite platziert werden. Andere Druckwege, etwa IPP, sind noch offen.
 
 Eigene Schriften, etwa von Google Fonts, könnten als lokale TTF- oder OTF-Dateien über `font_files` an `resvg-py` übergeben werden.
 
