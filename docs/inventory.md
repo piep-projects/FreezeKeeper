@@ -1,8 +1,4 @@
-# Bestand und Mehrfachbearbeitung
-
-Öffne das **FreezeKeeper**-Panel in Home Assistant und wähle **Gesamtbestand**. Hier siehst du alle aktiven Einträge.
-
-## Komponenten
+# Komponenten
 
 ### Gesamtbestand
 
@@ -20,13 +16,13 @@ Unter **Status** wählst du **Alle**, **Haltbar**, **Jetzt verbrauchen** oder **
 
 ### Suchfeld
 
-Das Suchfeld **Beschreibung suchen…** bietet dieselbe Suche wie der Filter in der Spalte **Beschreibung**. Es ist besser sichtbar und deshalb leichter zu finden.
+Ich persönlich würde ein Suchfeld (hier: **Beschreibung suchen…**) bevorzugen (oder zusätzlich anzeigen). Es bietet dieselbe Suche wie der Filter in der Spalte **Beschreibung**, ist m.E. benutzerfreundlicher und besser sichtbar. Der Spaltenfilter kann parallel benutzt werden.
 
 ### Auswahl und Fußleiste
 
 Die Checkbox einer Zeile wählt einen Eintrag aus. Die Checkbox in der Kopfzeile wählt alle gerade sichtbaren Treffer aus oder hebt deren Auswahl wieder auf. Sie ist leer, zeigt einen Haken oder einen Strich, je nachdem, ob keiner, alle oder einige der sichtbaren Einträge ausgewählt sind.
 
-Ausgewählte Einträge bleiben ausgewählt, wenn du den Suchbegriff oder einen Filter änderst. Die Fußleiste zeigt die Gesamtzahl und die Aktionen für **alle** ausgewählten Einträge, auch für gerade ausgeblendete. Mit **✕ Aufheben** löschst du die gesamte Auswahl.
+Ausgewählte Einträge bleiben auch ausgewählt, wenn du den Suchbegriff oder einen Filter änderst. Die Fußleiste zeigt die Gesamtzahl und die Aktionen für **alle** ausgewählten Einträge, auch für gerade ausgeblendete. Mit **✕ Aufheben** löschst du die gesamte Auswahl.
 
 ## Einträge finden und auswählen
 
@@ -36,9 +32,9 @@ Gib zum Beispiel **Brötchen** in das Suchfeld ein. Die Liste zeigt sofort nur E
 
 ## Einträge ändern
 
-Wähle die Einträge aus und klicke in der Fußleiste auf **Bearbeiten**. Der Dialog zeigt, wie viele Einträge geändert werden. Trage nur die Werte ein, die für alle ausgewählten Einträge gelten sollen: **Gefriereinheit**, **Beschreibung**, **Kategorie**, **Portionen** oder **Einfrierdatum** im Format `TT.MM.JJJJ`. Leere Felder und die Auswahl **Unverändert** lassen den bisherigen Wert stehen.
+Man kann einen oder mehrere Einträge bearbeiten, indem man in der Fußleiste auf **Bearbeiten** klickt. Der Dialog zeigt, wie viele Einträge geändert werden. Hier werden die Werte eingetragen, die bei allen ausgewählten Einträgen geändert werden sollen. Die Auswahl **Unverändert** läßt den bisherigen Wert stehen.
 
-Bei einer Änderung der Kategorie oder des Einfrierdatums werden beide MHD-Daten neu berechnet. Die Eintrags-IDs und die Nummerierung `x/y` bleiben erhalten.
+> Bei einer Änderung der Kategorie oder des Einfrierdatums werden beide MHD-Daten neu berechnet. Die Eintrags-IDs und die Nummerierung `x/y` bleiben erhalten.
 
 ### Beispiel: Einträge in ein anderes Fach verschieben
 
