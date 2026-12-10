@@ -73,7 +73,7 @@ Die Beschreibung eines Eintrags kann vom Produktnamen abweichen. Menge und Einhe
 | **Druckauftrag** | `id: UUID`, `output: Text`, `state: Integer` (`1` vorgemerkt, `2` gesendet, `3` fehlgeschlagen), `created_at: Zeitpunkt`, `updated_at?: Zeitpunkt` | Verweist auf eine oder mehrere Etikettdateien. |
 | **Druckposition** | `print_job_id: UUID`, `label_id: UUID`, `copies: Integer` | Ordnet einem Druckauftrag die auszugebenden Etikettdateien zu. |
 
-Die interne `Eintrag.id` ist unveränderlich und erscheint nicht auf dem Etikett. Jeder zugewiesene Etikettcode verweist auf genau einen Eintrag und wird nach einer Entnahme nicht neu vergeben. Neue Etikettcodes erhalten ein eigenes Präfix, damit sie sich von Produktbarcodes unterscheiden. Beim Scannen einer EAN kann ein weiterer Eintrag angelegt oder einer der vorhandenen ausgewählt werden.
+Die interne `Eintrag.id` ist unveränderlich und erscheint nicht auf dem Etikett. Jeder zugewiesene Etikettcode verweist auf genau einen Eintrag und wird nach einer Entnahme nicht neu vergeben. Beim Scannen einer EAN kann ein weiterer Eintrag angelegt oder einer der vorhandenen ausgewählt werden.
 
 Der Bestand und der Haltbarkeitsstatus sind Auswertungen: Der Bestand zählt aktive Einträge, der Status vergleicht das heutige Datum mit den MHD-Grenzen.
 
