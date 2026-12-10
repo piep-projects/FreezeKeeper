@@ -57,6 +57,7 @@ Ein Eintrag ist eine physische Einheit im Bestand.
 | `description?: Text`, `quantity?: Zahl`, `unit?: Text` | Abweichende Beschreibung und Menge dieser Einheit. |
 | `category_id?: UUID`, `frozen_on?: Datum`, `mhd_min?: Datum`, `mhd_max?: Datum` | Kategorie und konkrete Haltbarkeitsdaten dieses Eintrags. |
 | `state: Integer` | `1` = aktiv, `2` = entnommen; weitere Zustände können eigene Zahlencodes erhalten. |
+| `shelf_life_status: Text` (berechnet) | Haltbarkeitsstatus aus dem heutigen Datum und den MHD-Grenzen; ohne MHD unbekannt. |
 | `created_at: Zeitpunkt`, `updated_at?: Zeitpunkt`, `withdrawn_at?: Zeitpunkt` | Erfassung, letzte Änderung und Entnahme. |
 
 Die Beschreibung eines Eintrags kann vom Produktnamen abweichen. Menge und Einheit beschreiben den Inhalt dieser Einheit, zum Beispiel `500 g`, `2 Portionen` oder `1 Stück`. Ein Eintrag kann ohne Kategorie, Ort oder Haltbarkeitsdaten erfasst und/oder später ergänzt werden.
@@ -69,13 +70,14 @@ Die Beschreibung eines Eintrags kann vom Produktnamen abweichen. Menge und Einhe
 | --- | --- | --- |
 | **Eintragcode** | `kind: Text`, `value: Text` (eindeutig), `entry_id?: UUID` (eindeutig), `reserved_at: Zeitpunkt`, `assigned_at?: Zeitpunkt` | Ein Eintrag hat höchstens einen Etikettcode. Vorgedruckte Codes können zunächst ohne `entry_id` vorliegen und beim Erfassen zugeordnet werden. |
 | **Etikettvorlage** | `id: UUID`, `version: Integer`, `name: Text`, `svg: Datei`, `fonts: Dateien` | Legt das Layout fest; die Daten stammen aus Eintrag, Produkt und Code. |
-| **Etikettdatei** | `id: UUID`, `entry_id: UUID`, `code: Text`, `template_id: UUID`, `template_version: Integer`, `image: Datei`, `created_at: Zeitpunkt` | Speichert die tatsächlich erzeugte Fassung für Vorschau, späteren Druck und Nachdruck. |
+| **Etikettdatei** | `id: UUID`, `entry_id: UUID`, `code_value: Text`, `template_id: UUID`, `template_version: Integer`, `image: Datei`, `created_at: Zeitpunkt` | Speichert die tatsächlich erzeugte Fassung für Vorschau, späteren Druck und Nachdruck. |
 | **Druckauftrag** | `id: UUID`, `output: Text`, `state: Integer` (`1` vorgemerkt, `2` gesendet, `3` fehlgeschlagen), `created_at: Zeitpunkt`, `updated_at?: Zeitpunkt` | Verweist auf eine oder mehrere Etikettdateien. |
 | **Druckposition** | `print_job_id: UUID`, `label_id: UUID`, `copies: Integer` | Ordnet einem Druckauftrag die auszugebenden Etikettdateien zu. |
+| **Nummernzähler** | `next_label_number: Integer` | Vergibt fortlaufende Etikettnummern unabhängig von der Eintrag-ID. |
 
 Die interne `Eintrag.id` ist unveränderlich und erscheint nicht auf dem Etikett. Jeder zugewiesene Etikettcode verweist auf genau einen Eintrag und wird nach einer Entnahme nicht neu vergeben. Beim Scannen einer EAN kann ein weiterer Eintrag angelegt oder einer der vorhandenen ausgewählt werden.
 
-Der Bestand und der Haltbarkeitsstatus sind Auswertungen: Der Bestand zählt aktive Einträge. `shelf_life_status` und die angezeigte Tageszahl ergeben sich aus dem heutigen Datum und den MHD-Grenzen. Ohne MHD ist der Haltbarkeitsstatus unbekannt; die Farbe ist nur Darstellung.
+Der Bestand zählt aktive Einträge. Die angezeigte Tageszahl ergibt sich aus dem heutigen Datum und den MHD-Grenzen; die Farbe ist nur Darstellung.
 
 Der Status eines Gefriergeräts/Tiefkühltruhe kann aus Home Assistant angezeigt werden (sofern es eine Integration gibt ;))
 
@@ -91,12 +93,12 @@ Ein Produkt „Pizza Margherita“ hat einen EAN-Code. Zwei Packungen davon sind
 | `freezer_units`: `id`, `name` | Lagerorte mit neuer UUID und gleichem Namen. Gefriergerät und Fach werden nicht automatisch aus dem Namen abgeleitet. |
 | `entries[].id` | Neue Eintrag-UUID und Eintragcode `kind=legacy_fk` mit der bisherigen Nummer. Alte QR-Links mit `?id=` lösen weiterhin diese Nummer auf. |
 | `description` | Produktname. Zunächst entsteht pro bisherigem Eintrag ein Produkt; gleiche Namen werden nicht ungeprüft zusammengelegt. |
-| `category_id`, `freezer_unit` | Verweise auf die zugeordneten Kategorie- und Lagerort-UUIDs. |
+| `category_id`, `freezer_unit` | `category_id` und `location_id` mit den zugeordneten UUIDs. |
 | `portions` | `quantity` mit der Einheit `Portionen`. |
 | `package_index`, `package_total` | Unverändert am Eintrag erhalten. `intake_id` bleibt für alte Einträge zunächst leer. |
-| `frozen_date`, `mhd_min`, `mhd_max` | Als konkrete Daten auf dem Eintrag erhalten. |
+| `frozen_date`, `mhd_min`, `mhd_max` | `frozen_date` → `frozen_on`; `mhd_min` und `mhd_max` bleiben erhalten. |
 | `status` | `active` → `state=1`; `withdrawn` → `state=2`. |
 | `created_at`, `updated_at`, `withdrawn_at` | Erhalten; Zeitpunkte ohne Zeitzone werden mit der bisherigen Home-Assistant-Zeitzone interpretiert. |
 | `traffic_light` | Wird nicht übernommen. `shelf_life_status` wird aus aktuellem Datum und MHD neu berechnet. |
-| `next_id` | Zähler für neue Etikettnummern; mindestens eins höher als jede bereits vergebene Nummer. |
+| `next_id` | `next_label_number`; mindestens eins höher als jede bereits vergebene Nummer. |
 | Vorhandene PNG-Etiketten | Dateien und Links bleiben erhalten. |
