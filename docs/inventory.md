@@ -20,7 +20,7 @@ Unter **Status** wählst du **Alle**, **Haltbar**, **Jetzt verbrauchen** oder **
 
 ### Suchfeld
 
-Das Suchfeld **Beschreibung suchen…** filtert beim Tippen nach der Beschreibung. Groß- und Kleinschreibung spielen keine Rolle. Die Liste wird sofort aktualisiert, ohne an den Anfang zu springen. Suchfeld und Spaltenfilter wirken zusammen.
+Das Suchfeld **Beschreibung suchen…** bietet dieselbe Suche wie der Filter in der Spalte **Beschreibung**. Es ist besser sichtbar und deshalb leichter zu finden.
 
 ### Auswahl und Fußleiste
 
