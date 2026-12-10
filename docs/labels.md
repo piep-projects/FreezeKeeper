@@ -26,5 +26,11 @@ Lange Texte werden innerhalb der Felder auf dem gespeicherten Etikett abgeschnit
 
 <a href="../demo/" target="_blank" rel="noopener">Demo in einem eigenen Tab öffnen</a>
 
+## Möglicher Ablauf mit SVG-Vorlagen
+
+Eine SVG-Vorlage könnte zusammen mit den Daten eines Eintrags an ein Python-Skript oder Home Assistant übergeben werden, auch über eine CLI. Python befüllt die Vorlage und rendert sie mit `resvg-py` in der benötigten PNG-Größe. Anschließend könnte das Etikett gespeichert, direkt gedruckt oder für einen Etikettenbogen in ein PDF gesetzt werden. Dafür wäre kein Browser erforderlich.
+
+Eigene Schriften, etwa von Google Fonts, könnten als lokale TTF- oder OTF-Dateien über `font_files` an `resvg-py` übergeben werden. Einen Font-Upload gibt es bisher nur auf der Testseite. FreezeKeeper bietet noch keinen Upload für Vorlagen oder Schriften.
+
 > Aktuelles QR-Verhalten
 > Der QR-Code auf gespeicherten FreezeKeeper-Etiketten enthält derzeit eine Webhook-URL, die beim Öffnen sofort eine Entnahme bucht.
