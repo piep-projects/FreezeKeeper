@@ -85,6 +85,29 @@ Der Status eines Gefriergeräts/Tiefkühltruhe kann aus Home Assistant angezeigt
 
 Ein Produkt „Pizza Margherita“ hat einen EAN-Code. Zwei Packungen davon sind zwei Einträge mit verschiedenen UUIDs und Etikettcodes. Sie können in unterschiedlichen Fächern liegen und verschiedene Einfrierdaten haben. Ein Scan der EAN findet das Produkt und beide Einträge; ein Scan eines Etikettcodes findet genau einen Eintrag.
 
+## Feldnamen im Vergleich
+
+| Bereich | Bisher | Ziel | Zusätzlich (bisher nicht vorhanden) |
+| --- | --- | --- | --- |
+| Eintrag und Etikettcode | `entries[].id` | `Eintrag.id` (UUID), `Eintragcode.value` (bisherige Nummer) | `Eintragcode.kind`, `entry_id`, `reserved_at`, `assigned_at` |
+| Beschreibung | `description` | `Produkt.name` | `Produkt.id`, `Eintrag.product_id`, `Eintrag.description?` |
+| Kategorie | `category_id` | `Eintrag.category_id` (UUID) | `Produkt.category_id?` |
+| Menge | `portions` | `quantity` | `unit` |
+| Gemeinsame Erfassung | `package_index`, `package_total` | unverändert für bisherige Einträge | `Einlagerung.id`, `Einlagerung.created_at`, `Eintrag.intake_id?`, `intake_position?` |
+| Lagerort | `freezer_unit` | `location_id` (UUID) | `Lagerort.kind`, `parent_id?`, `ha_device_ref?` |
+| Einfrierdatum | `frozen_date` | `frozen_on` | — |
+| Haltbarkeit | `mhd_min`, `mhd_max`, `traffic_light` | `mhd_min`, `mhd_max`, `shelf_life_status` (berechnet) | — |
+| Zustand | `status` | `state` | — |
+| Zeitpunkte | `created_at`, `updated_at?`, `withdrawn_at?` | unverändert | — |
+| Nummernvergabe | `next_id` | `next_label_number` | — |
+| Kategorien | `categories[].id`, `name`, `min_days`, `max_days` | gleiche Namen; `id` wird UUID | — |
+| Lagerorte | `freezer_units[].id`, `name` | `Lagerort.id`, `name`; `id` wird UUID | — |
+| Produktbarcodes | — | — | `Produktcode.kind`, `value`, `product_id` |
+| Etikettvorlage | — | — | `id`, `version`, `name`, `svg`, `fonts` |
+| Etikettdatei | — | — | `id`, `entry_id`, `code_value`, `template_id`, `template_version`, `image`, `created_at` |
+| Druckauftrag | — | — | `id`, `output`, `state`, `created_at`, `updated_at?` |
+| Druckposition | — | — | `print_job_id`, `label_id`, `copies` |
+
 ## Migration vom heutigen Modell
 
 | Bisher | Ziel |
