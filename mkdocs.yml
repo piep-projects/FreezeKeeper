@@ -12,5 +12,6 @@ nav:
   - Etiketten: labels.md
   - Projekt:
       - Überblick: README.md
+      - Datenmodell: data-model.md
       - Entwicklung: development.md
       - Änderungen und offene Fragen: changes.md

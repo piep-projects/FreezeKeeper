@@ -6,7 +6,7 @@ FreezeKeeper speichert für jeden Eintrag ein PNG-Etikett und zeigt im Bestand e
 
 | Aktion | Ergebnis |
 | --- | --- |
-| **Direkt drucken** | Sendet das Etikett an den eingerichteten (Brother)-Drucker. |
+| **Direkt drucken** | Sendet das Etikett an den eingerichteten Brother-Drucker. Ohne eingerichteten Drucker erscheint ein Hinweis. |
 | **Drucken** | Öffnet den normalen Druckdialog des Browsers für das gespeicherte Etikett. Mehrere ausgewählte Etiketten werden auf getrennten Druckseiten vorbereitet. |
 | **Etikett öffnen** | Öffnet die Vorschau des gespeicherten PNGs. |
 
@@ -26,11 +26,15 @@ Lange Texte werden innerhalb der Felder auf dem gespeicherten Etikett abgeschnit
 
 <a href="../demo/" target="_blank" rel="noopener">Demo in einem eigenen Tab öffnen</a>
 
-## Möglicher Ablauf mit SVG-Vorlagen
+## SVG-Vorlagen als nächster Schritt
 
-Eine SVG-Vorlage könnte zusammen mit den Daten eines Eintrags an ein Python-Skript oder Home Assistant übergeben werden, auch über eine CLI. Python befüllt die Vorlage und rendert sie mit `resvg-py` in der benötigten PNG-Größe. Anschließend könnte das Etikett gespeichert, direkt gedruckt oder für einen Etikettenbogen in ein PDF gesetzt werden. Dafür wäre kein Browser erforderlich.
+Eine SVG-Vorlage legt Aussehen und Größe des Etiketts fest. Ein Python-Skript oder Home Assistant könnte die Vorlage mit Eintragsdaten befüllen und mit `resvg-py` in der benötigten PNG-Größe rendern. Derselbe Renderer würde Vorschau und Druckbild erzeugen; ein Browser wäre dafür nicht nötig. Vorlagen und Daten könnten auch über eine CLI übergeben werden.
 
-Eigene Schriften, etwa von Google Fonts, könnten als lokale TTF- oder OTF-Dateien über `font_files` an `resvg-py` übergeben werden. Einen Font-Upload gibt es bisher nur auf der Testseite. FreezeKeeper bietet noch keinen Upload für Vorlagen oder Schriften.
+Das PNG ließe sich speichern, im Browser drucken oder über `brother-ql` direkt an einen Brother-Drucker senden. Für Etikettenbögen müssten mehrere Etiketten zusätzlich auf einer PDF-Seite angeordnet werden; `resvg-py` erstellt den Bogen nicht selbst. Andere Druckwege, etwa IPP, sind noch offen.
+
+Eigene Schriften, etwa von Google Fonts, könnten als lokale TTF- oder OTF-Dateien über `font_files` an `resvg-py` übergeben werden. Einen Font-Upload gibt es bisher nur auf der Testseite. FreezeKeeper bietet noch keinen Upload für Vorlagen oder Schriften. Der SVG-Druckweg ist noch ein Entwurf; die gespeicherten Etiketten werden derzeit mit Pillow erzeugt.
 
 > Aktuelles QR-Verhalten
 > Der QR-Code auf gespeicherten FreezeKeeper-Etiketten enthält derzeit eine Webhook-URL, die beim Öffnen sofort eine Entnahme bucht.
+
+Die geplante Trennung von interner ID und Etikettcode steht im [Datenmodell](data-model.md).
