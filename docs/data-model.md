@@ -41,7 +41,7 @@ Dieses Zielmodell beschreibt die fachlichen Daten von FreezeKeeper, unabhängig 
 | **Produktcode** | `kind: Text`, `value: Text`, `product_id: UUID` | EAN/GTIN oder ein anderer Barcode verweist auf ein Produkt. Der Code führt damit zu allen Einträgen dieses Produkts. |
 | **Kategorie** | `id: UUID`, `name: Text`, `min_days: Integer`, `max_days: Integer` | Liefert Standardwerte für neue Einträge. |
 | **Lagerort** | `id: UUID`, `name: Text`, `kind: Gefriergerät/Fach`, `parent_id?: UUID`, `ha_device_ref?: Text` | Gefriergerät und darunter Fächer oder Schubladen. Ein Eintrag kann auf seinen aktuellen Ort verweisen. |
-| **Einlagerung** | `id: UUID`, `created_at: Zeitpunkt` | Fasst gemeinsam erfasste Einträge zusammen. `1/3` ergibt sich aus den Einträgen dieser Gruppe. |
+| **Einlagerung** | `id: UUID`, `created_at: Zeitpunkt` | Fasst künftig gemeinsam erfasste Einträge zusammen. `1/3` ergibt sich aus den Einträgen dieser Gruppe. |
 
 #### Eintrag
 
@@ -52,6 +52,7 @@ Ein Eintrag ist eine physische Einheit im Bestand. Seine Angaben können unabhä
 | `id: UUID` | Unveränderlicher interner Schlüssel. |
 | `product_id: UUID` | Produkt; beim Erfassen eines neuen Namens kann zugleich ein Produkt angelegt werden. |
 | `intake_id?: UUID`, `intake_position?: Integer` | Gemeinsame Einlagerung und Position innerhalb dieser Gruppe. |
+| `legacy_package_index?: Integer`, `legacy_package_total?: Integer` | Bisherige Gruppierungsangaben und Anzeige `x/y`, solange ein alter Eintrag keiner Einlagerung zugeordnet ist. |
 | `location_id?: UUID` | Aktueller Lagerort. |
 | `description?: Text`, `quantity?: Zahl`, `unit?: Text` | Abweichende Beschreibung und Menge dieser Einheit. |
 | `category_id?: UUID`, `frozen_on?: Datum`, `mhd_min?: Datum`, `mhd_max?: Datum` | Kategorie und konkrete Haltbarkeitsdaten dieses Eintrags. |
@@ -92,11 +93,10 @@ Ein Produkt „Pizza Margherita“ hat einen EAN-Code. Zwei Packungen davon sind
 | `description` | Produktname. Zunächst entsteht pro bisherigem Eintrag ein Produkt; gleiche Namen werden nicht ungeprüft zusammengelegt. |
 | `category_id`, `freezer_unit` | Verweise auf die zugeordneten Kategorie- und Lagerort-UUIDs. |
 | `portions` | `quantity` mit der Einheit `Portionen`. |
-| `package_index`, `package_total` | Einlagerungsgruppe und Position, wenn die Gruppe anhand der alten Daten vollständig und eindeutig rekonstruierbar ist. |
+| `package_index`, `package_total` | Unverändert als `legacy_package_index` und `legacy_package_total` am Eintrag erhalten. `intake_id` bleibt für alte Einträge zunächst leer. |
 | `frozen_date`, `mhd_min`, `mhd_max` | Als konkrete Daten auf dem Eintrag erhalten. |
 | `status` | `active` → `state=1`; `withdrawn` → `state=2`. |
 | `created_at`, `updated_at`, `withdrawn_at` | Erhalten; Zeitpunkte ohne Zeitzone werden mit der bisherigen Home-Assistant-Zeitzone interpretiert. |
 | `traffic_light` | Aus aktuellem Datum und MHD neu berechnet. |
 | `next_id` | Zähler für neue Etikettnummern; mindestens eins höher als jede bereits vergebene Nummer. |
-
-Eine nicht eindeutig rekonstruierbare Einlagerungsgruppe stoppt die Migration zur Klärung; ihre `package_index`- und `package_total`-Werte werden nicht verworfen. Vor der Umstellung wird der bisherige Speicher gesichert. Vorhandene PNGs und bereits gedruckte Links bleiben erreichbar.
+| Vorhandene PNG-Etiketten | Dateien und Links bleiben erhalten. |
