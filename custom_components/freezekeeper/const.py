@@ -10,6 +10,10 @@ CONF_PRINTER_URL = "printer_url"
 CONF_LABEL_TYPE = "label_type"
 CONF_PRINT_1D_BARCODE = "print_1d_barcode"
 CONF_HA_URL = "ha_url"
+CONF_LABEL_OUTPUT = "label_output"
+
+# Where "Drucken & Speichern" sends labels. Unset: "brother" if a printer URL exists, else "browser".
+LABEL_OUTPUTS = ["browser", "brother"]
 
 DEFAULT_LABEL_TYPE = "62"
 DEFAULT_PRINT_1D_BARCODE = False

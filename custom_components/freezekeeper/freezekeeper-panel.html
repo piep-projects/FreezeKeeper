@@ -81,6 +81,15 @@ input:focus,select:focus{outline:2px solid #0ea5e9;border-color:transparent}
   background:#0ea5e918;color:#0ea5e9;cursor:pointer;font-size:12px}
 .abtn:hover{background:#0ea5e935}
 .abtn.sm{padding:2px 8px;font-size:11px}
+.btnrow{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+.fbtn{font:inherit;font-size:14px;font-weight:600;line-height:1.2;padding:9px 18px;border:1px solid #0ea5e9;
+  border-radius:7px;background:#0ea5e918;color:#0ea5e9;cursor:pointer}
+.fbtn:hover{background:#0ea5e935}
+.fbtn.sec{border-color:#334155;color:#94a3b8;background:transparent}
+.fbtn.sec:hover{background:#334155}
+.fbtn.pri{background:#0ea5e9;color:#fff}
+.fbtn.pri:hover{background:#0284c7;border-color:#0284c7}
+.fbtn:disabled{opacity:.55;cursor:default}
 .abtn.sec{border-color:#334155;color:#94a3b8;background:none}
 .abtn.sec:hover{background:#334155}
 .abtn:disabled{opacity:.5;cursor:default}
@@ -246,7 +255,7 @@ async function _init(){
 async function _load(){
   try{
     const[ed,cd]=await Promise.all([_callSvcData('get_entries'),_callSvcData('get_config')]);
-    _d={entries:ed?.entries||[],...(ed?.counts||{}),today:ed?.today||new Date().toISOString().slice(0,10),categories:cd?.categories||[],freezer_units:cd?.freezer_units||[],next_id:cd?.next_id??1,printer_configured:!!cd?.printer_configured};
+    _d={entries:ed?.entries||[],...(ed?.counts||{}),today:ed?.today||new Date().toISOString().slice(0,10),categories:cd?.categories||[],freezer_units:cd?.freezer_units||[],next_id:cd?.next_id??1,printer_configured:!!cd?.printer_configured,label_output:cd?.label_output||'browser'};
   }catch(e){
     document.getElementById('app').innerHTML=
       `<div class="errpage"><div>⚠ Ladefehler: ${_esc(e.message)}</div>
@@ -411,6 +420,7 @@ function _vAdd(){
   }
   const err=_s.error?`<div class="err">${_esc(_s.error)}</div>`:'';
   const pkg=parseInt(f.package_total)||1;
+  const dis=_s.loading?' disabled':'';
   const fl=k=>_s.filled.includes(k)?' class="filled"':'';
   const gi=_s.gtinInfo;
   const src=gi?`<div class="src${gi.ok?'':' none'}">${_esc(gi.text)}</div>`:'';
@@ -445,8 +455,11 @@ function _vAdd(){
         <input name="frozen_date" type="date" value="${_esc(f.frozen_date)}">
       </label>
       ${mhd}
-      <button class="sbtn" type="submit"${_s.loading?' disabled':''}>${_s.loading?'Wird gespeichert…':'Speichern'}</button>
-      ${_d.printer_configured?`<button class="abtn" type="submit" value="print"${_s.loading?' disabled':''}>${pkg} Etikett(en) speichern &amp; an Brother senden</button>`:''}
+      <div class="btnrow">
+        <button class="fbtn sec" type="button" data-a="to-inv"${dis}>Abbrechen</button>
+        <button class="fbtn" type="submit" value="save"${dis}>Speichern</button>
+        <button class="fbtn pri" type="submit" value="print"${dis}>${_s.loading?'Wird gespeichert…':'Drucken &amp; Speichern'}</button>
+      </div>
     </form></div>`;
 }
 
@@ -723,11 +736,13 @@ function _syncSelectAll(){
   box.disabled=entries.length===0;
 }
 async function _showLabels(ids,print=false){
-  const entries=ids.map(id=>(_d.entries||[]).find(e=>e.id===id));
-  if(!entries.length||entries.some(e=>!e?.label_url)){
+  await _showLabelUrls(ids.map(id=>(_d.entries||[]).find(e=>e.id===id)?.label_url),print);
+}
+async function _showLabelUrls(urls,print=false){
+  if(!urls.length||urls.some(u=>!u)){
     _s.printMsg={text:'Für mindestens einen Eintrag fehlt das Etikett.',ok:false};_render();return;
   }
-  _s.labelUrls=entries.map(e=>e.label_url);
+  _s.labelUrls=urls;
   _render();
   if(!print)return;
   const images=[...document.querySelectorAll('.label-preview img')];
@@ -796,15 +811,31 @@ async function _submitAdd(printNow=false){
       freezer_unit:f.freezer_unit,frozen_date:f.frozen_date,
       ...(f.gtin.replace(/\D/g,'')?{gtin:f.gtin.replace(/\D/g,'')}:{}),
     });
-    const ids=(res?.entries||[]).map(e=>e.id).filter(Number.isInteger);
+    const created=(res?.entries||[]).filter(e=>Number.isInteger(e.id));
     _s.filter='all';
+    _s.loading=false;
     _nav('inventory');
+    // Print before reloading so a re-render can't swap the preview images mid-print.
+    if(printNow&&created.length)await _printLabels(created);
+    else _flash(`✓ ${created.length} ${created.length===1?'Eintrag':'Einträge'} gespeichert`);
     _reload();
-    // Print via the same proven REST path as the reprint button
-    if(printNow&&ids.length)await _callPrint(ids);
+    return;
   }catch(err){_s.error=String(err.message||err);}
   _s.loading=false;_render();
 }
+// Sends freshly saved entries to the configured label output (get_config.label_output).
+// New outputs (e.g. "ipp") get their own case here.
+async function _printLabels(entries){
+  const ids=entries.map(e=>e.id),urls=entries.map(e=>e.label_url);
+  switch(_d.label_output){
+    case 'brother':
+      if(await _callPrint(ids))return;
+      // fall through: direct print failed, show the browser preview instead
+    default:
+      await _showLabelUrls(urls,true);
+  }
+}
+function _flash(text){_s.printMsg={text,ok:true};_render();setTimeout(()=>{_s.printMsg=null;_render()},4000)}
 
 async function _submitEdit(){
   const ef=_s.editForm;if(!ef)return;
@@ -1044,7 +1075,7 @@ function _errText(err){
 async function _callPrint(ids){
   if(!_d.printer_configured){
     _s.printMsg={text:'Kein Drucker für den Direktdruck eingerichtet. Nutze „Drucken“ für den normalen Druckdialog.',ok:false};
-    _render();return;
+    _render();return false;
   }
   _s.printMsg={text:'🖨 Drucke …',ok:true};
   _render();
@@ -1053,9 +1084,11 @@ async function _callPrint(ids){
     _s.printMsg={text:`✓ ${ids.length} Etikett(en) an Drucker gesendet`,ok:true};
     _render();
     setTimeout(()=>{_s.printMsg=null;_render();},4000);
+    return true;
   }catch(err){
     _s.printMsg={text:'⚠ Druckfehler: '+_errText(err),ok:false};
     _render();
+    return false;
   }
 }
 

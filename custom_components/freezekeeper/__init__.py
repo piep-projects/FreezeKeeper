@@ -17,6 +17,7 @@ import homeassistant.helpers.config_validation as cv
 
 from .const import (
     CONF_HA_URL,
+    CONF_LABEL_OUTPUT,
     CONF_LABEL_TYPE,
     CONF_PRINT_1D_BARCODE,
     CONF_PRINTER_URL,
@@ -74,7 +75,7 @@ _VERSION    = json.loads((Path(__file__).parent / "manifest.json").read_text()).
 _CARD_JS    = "freezekeeper-card.js"
 _PANEL_HTML = "freezekeeper-panel.html"
 _CARD_URL   = f"/local/{_CARD_JS}?v={_VERSION}"
-_PANEL_URL  = f"/local/{_PANEL_HTML}?v={_VERSION}-barcode4"
+_PANEL_URL  = f"/local/{_PANEL_HTML}?v={_VERSION}-label2"
 
 
 def _deploy_file(src: Path, dst: Path) -> bool:
@@ -299,11 +300,14 @@ def _register_services(hass: HomeAssistant, store: FreezeKeeperStore) -> None:
     async def get_config(_call: ServiceCall) -> dict:
         cfg = hass.config_entries.async_entries(DOMAIN)
         entry_data = {**cfg[0].data, **cfg[0].options} if cfg else {}
+        printer_configured = bool(entry_data.get(CONF_PRINTER_URL, "").strip())
         return {
             "categories": [c.to_dict() for c in store.get_categories()],
             "freezer_units": [u.to_dict() for u in store.get_freezer_units()],
             "next_id": store.get_next_id(),
-            "printer_configured": bool(entry_data.get(CONF_PRINTER_URL, "").strip()),
+            "printer_configured": printer_configured,
+            "label_output": entry_data.get(CONF_LABEL_OUTPUT)
+                or ("brother" if printer_configured else "browser"),
         }
 
     async def upsert_category(call: ServiceCall) -> None:
