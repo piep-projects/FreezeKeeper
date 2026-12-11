@@ -1,0 +1,81 @@
+# Etiketten auf Vorrat
+
+Etiketten mit Code können gedruckt werden, bevor es einen Eintrag dazu gibt. Beim ersten Scan eines solchen Codes entsteht der Eintrag.
+
+## Ablauf
+
+1. Der Benutzer startet **Etiketten auf Vorrat drucken**, z. B. für 20 Etiketten.
+2. FreezeKeeper vergibt die Nummern `code_sequence + 1` bis `code_sequence + 20` und erhöht `code_sequence` sofort um 20.
+3. Die Etiketten werden ohne Eintragsdaten erzeugt, nur mit Code und QR-Code.
+4. Ausgabe an den Etikettendrucker oder als Datei zum Drucken im Browser.
+5. Später wird ein Etikett gescannt. Der QR-Code öffnet FreezeKeeper mit dem Code, z. B. `?code=000143`.
+
+## Auflösung beim Scannen
+
+| Code | Ergebnis |
+| --- | --- |
+| Einem Eintrag zugeordnet | Der Eintrag wird angezeigt. Eine Entnahme muss bestätigt werden. |
+| Höchstens `code_sequence` und keinem Eintrag zugeordnet | Das Formular „Neuer Eintrag“ öffnet sich mit diesem Code. |
+| Größer als `code_sequence` oder fremdes Format | Meldung „Unbekannter Code“. |
+
+## Aktion `freezekeeper.print_codes`
+
+```yaml
+action: freezekeeper.print_codes
+data:
+  count: 20
+  output: printer
+  template: blank_62
+```
+
+| Parameter | Beschreibung |
+| --- | --- |
+| `count` | Anzahl der Etiketten. |
+| `output` | `printer` (Etikettendrucker) oder `file` (Datei zum Drucken im Browser). |
+| `template?` | Etikettvorlage; ohne Angabe die Standardvorlage. |
+| `first?` | Erste Nummer für einen Nachdruck. Nur bereits vergebene Nummern; `code_sequence` bleibt unverändert. |
+
+Rückgabe:
+
+```json
+{ "first": "000143", "last": "000162", "file_url": "/local/freezekeeper-labels/000143-000162.png" }
+```
+
+`file_url` ist nur bei `output: file` gesetzt.
+
+## Auslösen
+
+Die Aktion lässt sich überall aufrufen, wo Home Assistant Aktionen anbietet:
+
+- Schaltfläche im FreezeKeeper-Panel
+- Schaltfläche im Dashboard
+- Skript oder Automatisierung
+- **Entwicklerwerkzeuge → Aktionen**
+
+## Kommandozeile
+
+Mit einem langlebigen Zugriffstoken über die REST-API von Home Assistant; `?return_response` liefert die gedruckten Nummern zurück:
+
+```sh
+curl -X POST \
+  -H "Authorization: Bearer $HA_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"count": 20, "output": "printer"}' \
+  "http://homeassistant.local:8123/api/services/freezekeeper/print_codes?return_response"
+```
+
+Mit [hass-cli](https://github.com/home-assistant-ecosystem/home-assistant-cli) nach Setzen von `HASS_SERVER` und `HASS_TOKEN`:
+
+```sh
+hass-cli service call freezekeeper.print_codes --arguments count=20,output=printer
+```
+
+## Daten
+
+Es gibt keine Liste reservierter Codes. `code_sequence` in `settings` genügt:
+
+- Ein Code gehört zu FreezeKeeper, wenn er höchstens `code_sequence` ist.
+- Er ist frei, wenn kein Eintrag ihn in `codes[]` führt.
+- Nummern aus einem fehlgeschlagenen Druck bleiben ungenutzt und werden nicht erneut vergeben.
+
+Das Datenformat steht im [Datenmodell](data-model.md).

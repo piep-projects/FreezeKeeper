@@ -13,5 +13,7 @@ nav:
   - Projekt:
       - Überblick: README.md
       - Datenmodell: data-model.md
+      - Etiketten auf Vorrat: print-codes.md
+      - Barcode-Abfrage: barcode-lookup.md
       - Entwicklung: development.md
       - Änderungen und offene Fragen: changes.md

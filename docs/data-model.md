@@ -23,105 +23,234 @@ FreezeKeeper speichert die folgenden Daten als JSON über Home Assistant:
 | `frozen_date: Datum`, `mhd_min: Datum`, `mhd_max: Datum` | Einfrierdatum und berechnete Haltbarkeitsgrenzen. |
 | `status: active/withdrawn` | Aktiv oder entnommen. |
 | `created_at: Zeitpunkt`, `updated_at?: Zeitpunkt`, `withdrawn_at?: Zeitpunkt` | Erfassung, letzte Bearbeitung und Entnahme. |
-| `traffic_light: green/orange/red` | Beim Speichern aus Datum und MHD berechnet; beim Laden wird der gespeicherte Wert nicht verwendet. |
+| `traffic_light: green/orange/red` | Aus Datum und MHD berechnet. |
 
-`next_id` vergibt neue Eintrag-IDs und kann derzeit auf einen bereits vergebenen Wert gesetzt werden.
+## Neues Datenformat
 
-## Zielmodell
+Zwei Dateien: `items` enthält alle Einträge mit ihren Codes und ihrem Verlauf; `settings` enthält Zähler und Auswahllisten.
 
-Vorschlag für flexibleres Modell: Ein **Produkt** beschreibt eine Sorte; ein **Eintrag** beschreibt genau eine eingelagerte Einheit.
+**Regeln:** Englisch, `snake_case`, keine Abkürzungen. Verweise auf eine Auswahlliste enden auf `_id`. Datumsangaben stehen ohne Uhrzeit als `JJJJ-MM-TT` im Objekt `dates`; Zeitpunkte mit Zeitzone. Feste Wertelisten sind kleingeschriebene Texte. Berechnete Werte werden nicht gespeichert. `?` = optional.
 
-`?` kennzeichnet optionale Felder. Alle internen `id`-Felder sind UUID4. Ein Datum enthält keine Uhrzeit; Zeitpunkte werden mit Zeitzone gespeichert.
+### items
 
-### Bestand
+```json
+{
+  "schema_version": 2,
+  "items": [
+    {
+      "id": "6f1c2a9e-3b7d-4e1a-9c55-2d8e4f0a7b13",
+      "name": "Gulasch",
+      "category_id": "beef_raw",
+      "location_id": "chest_freezer",
+      "quantity": 2,
+      "unit_id": "portion",
+      "dates": {
+        "stored": "2026-12-01",
+        "due_soon": "2027-03-01",
+        "best_before": "2027-06-01"
+      },
+      "status": "active",
+      "note": "scharf",
+      "gtin": "4008400404127",
+      "codes": ["000142"],
+      "log": [
+        { "action": "added", "at": "2026-12-01T18:04:00+01:00", "user_id": "a1b2c3", "source": "panel" }
+      ]
+    }
+  ]
+}
+```
 
-| Datensatz | Felder | Beziehung |
-| --- | --- | --- |
-| **Produkt** | `id: UUID`, `name: Text`, `category_id?: UUID` | Wiederverwendbare Beschreibung, auch für Selbstgekochtes ohne Barcode. Ein Produkt kann viele Einträge haben. |
-| **Produktcode** | `kind: Text`, `value: Text`, `product_id: UUID` | EAN/GTIN oder ein anderer Barcode verweist auf ein Produkt. Der Code führt damit zu allen Einträgen dieses Produkts. |
-| **Kategorie** | `id: UUID`, `name: Text`, `min_days: Integer`, `max_days: Integer` | Liefert Standardwerte für neue Einträge. |
-| **Lagerort** | `id: UUID`, `name: Text`, `kind: Gefriergerät/Fach`, `parent_id?: UUID`, `ha_device_ref?: Text` | Gefriergerät und darunter Fächer oder Schubladen. Ein Eintrag kann auf seinen aktuellen Ort verweisen. |
-| **Einlagerung** | `id: UUID`, `created_at: Zeitpunkt` | Fasst künftig gemeinsam erfasste Einträge zusammen. `1/3` ergibt sich aus den Einträgen dieser Gruppe. |
-
-#### Eintrag
-
-Ein Eintrag ist eine physische Einheit im Bestand.
-
-| Feld | Inhalt |
+| Feld | Beschreibung |
 | --- | --- |
-| `id: UUID` | Unveränderlicher interner Schlüssel. |
-| `product_id: UUID` | Produkt; beim Erfassen eines neuen Namens kann zugleich ein Produkt angelegt werden. |
-| `intake_id?: UUID`, `intake_position?: Integer` | Gemeinsame Einlagerung und Position innerhalb dieser Gruppe. |
-| `package_index?: Integer`, `package_total?: Integer` | Bisherige Gruppierungsangaben und Anzeige `x/y` für alte Einträge ohne `intake_id`. |
-| `location_id?: UUID` | Aktueller Lagerort. |
-| `description?: Text`, `quantity?: Zahl`, `unit?: Text` | Abweichende Beschreibung und Menge dieser Einheit. |
-| `category_id?: UUID`, `frozen_on?: Datum`, `mhd_min?: Datum`, `mhd_max?: Datum` | Kategorie und konkrete Haltbarkeitsdaten dieses Eintrags. |
-| `state: Integer` | `1` = aktiv, `2` = entnommen; weitere Zustände können eigene Zahlencodes erhalten. |
-| `shelf_life_status: Text` (berechnet) | Haltbarkeitsstatus aus dem heutigen Datum und den MHD-Grenzen; ohne MHD unbekannt. |
-| `created_at: Zeitpunkt`, `updated_at?: Zeitpunkt`, `withdrawn_at?: Zeitpunkt` | Erfassung, letzte Änderung und Entnahme. |
+| `schema_version` | Version des Datenformats für Migrationen. |
+| `items[]` | Liste aller Einträge, auch entnommener. |
+| `id` | UUID des Eintrags; unveränderlich, steht nicht auf dem Etikett. |
+| `name` | Bezeichnung, z. B. „Gulasch“. |
+| `category_id?` | Verweis auf `settings.categories`. |
+| `location_id?` | Verweis auf `settings.locations`. |
+| `quantity` | Menge als Zahl, auch mit Dezimalstellen, z. B. `2` oder `1.5`. |
+| `unit_id` | Verweis auf `settings.units`. |
+| `dates` | Daten dieses Eintrags, jeweils `JJJJ-MM-TT`. |
+| `dates.stored?` | Tag der Einlagerung: eingefroren, in den Kühlschrank oder ins Regal gestellt. |
+| `dates.due_soon?` | Ab diesem Tag „bald fällig“. |
+| `dates.best_before?` | Danach „überfällig“. |
+| `status` | `active`, `consumed` oder `discarded`. |
+| `note?` | Hinweis. |
+| `gtin?` | Produktnummer (GTIN: EAN-13, EAN-8, UPC) als Text; in der Oberfläche „EAN / Barcode“. |
+| `group_position?` | Position in einer gemeinsam erfassten Gruppe, z. B. 1 in „1/3“. |
+| `group_size?` | Größe dieser Gruppe, z. B. 3 in „1/3“. |
+| `codes[]` | Etikettcodes dieses Eintrags; jeder Code ist über alle Einträge eindeutig. |
+| `log[]` | Verlauf dieses Eintrags, älteste Aktion zuerst. |
+| `log[].action` | `added`, `moved`, `edited`, `consumed`, `discarded` oder `undone`. |
+| `log[].at` | Zeitpunkt der Aktion. |
+| `log[].user_id?` | Home-Assistant-Benutzer. |
+| `log[].source?` | Auslöser: `panel`, `scan` oder `service`. |
 
-Die Beschreibung eines Eintrags kann vom Produktnamen abweichen. Menge und Einheit beschreiben den Inhalt dieser Einheit, zum Beispiel `500 g`, `2 Portionen` oder `1 Stück`. Ein Eintrag kann ohne Kategorie, Ort oder Haltbarkeitsdaten erfasst und/oder später ergänzt werden.
+Nicht gespeichert, sondern abgeleitet: Erfassung und letzte Änderung aus `log`, `expiry_status` (`ok`, `due_soon`, `overdue`, `unknown`) aus heutigem Datum, `dates.due_soon` und `dates.best_before`.
 
-`created_at` hält den Zeitpunkt der Erfassung fest, das **Einfrierdatum** den tatsächlichen Tag des Einfrierens. `updated_at` und `withdrawn_at` beschreiben spätere Änderungen am Datensatz. Die MHD-Grenzen werden beim Erfassen aus Kategorie und Einfrierdatum vorgeschlagen, können pro Eintrag angepasst werden.
+### settings
 
-### Codes und Etiketten
+```json
+{
+  "schema_version": 2,
+  "code_sequence": 142,
+  "categories": [
+    { "id": "beef_raw", "due_soon_days": 300, "best_before_days": 365 },
+    { "id": "wild_roh", "names": { "de": "Wild (roh)", "en": "Game (raw)" }, "due_soon_days": 180, "best_before_days": 270 }
+  ],
+  "locations": [
+    { "id": "chest_freezer", "parent_id": null },
+    { "id": "basket_1", "names": { "de": "Korb 1" }, "parent_id": "chest_freezer" }
+  ],
+  "units": [
+    { "id": "portion", "kind": "counted" },
+    { "id": "jar", "kind": "counted", "names": { "de": "Glas" }, "names_plural": { "de": "Gläser" } },
+    { "id": "kg", "kind": "measured", "symbol": "kg" }
+  ]
+}
+```
 
-| Datensatz | Felder | Beziehung |
-| --- | --- | --- |
-| **Eintragcode** | `kind: Text`, `value: Text` (eindeutig), `entry_id?: UUID` (eindeutig), `reserved_at: Zeitpunkt`, `assigned_at?: Zeitpunkt` | Ein Eintrag hat höchstens einen Etikettcode. Vorgedruckte Codes können zunächst ohne `entry_id` vorliegen und beim Erfassen zugeordnet werden. |
-| **Etikettvorlage** | `id: UUID`, `version: Integer`, `name: Text`, `svg: Datei`, `fonts: Dateien` | Legt das Layout fest; die Daten stammen aus Eintrag, Produkt und Code. |
-| **Etikettdatei** | `id: UUID`, `entry_id: UUID`, `code_value: Text`, `template_id: UUID`, `template_version: Integer`, `image: Datei`, `created_at: Zeitpunkt` | Speichert die tatsächlich erzeugte Fassung für Vorschau, späteren Druck und Nachdruck. |
-| **Druckauftrag** | `id: UUID`, `output: Text`, `state: Integer` (`1` vorgemerkt, `2` gesendet, `3` fehlgeschlagen), `created_at: Zeitpunkt`, `updated_at?: Zeitpunkt` | Verweist auf eine oder mehrere Etikettdateien. |
-| **Druckposition** | `print_job_id: UUID`, `label_id: UUID`, `copies: Integer` | Ordnet einem Druckauftrag die auszugebenden Etikettdateien zu. |
-| **Nummernzähler** | `next_label_number: Integer` | Vergibt fortlaufende Etikettnummern unabhängig von der Eintrag-ID. |
+| Feld | Beschreibung |
+| --- | --- |
+| `schema_version` | Version des Datenformats für Migrationen. |
+| `code_sequence` | Zuletzt vergebene Etikettnummer; die nächste ist `code_sequence + 1`. |
+| `categories[].id` | Fester Textschlüssel, z. B. `beef_raw`; zugleich Übersetzungsschlüssel. |
+| `categories[].names?` | Nur eigene Kategorien: Anzeigename je Sprache. |
+| `categories[].due_soon_days` | Tage ab Einlagerung bis „bald fällig“. |
+| `categories[].best_before_days` | Tage ab Einlagerung bis „überfällig“. |
+| `locations[].id` | Fester Textschlüssel, z. B. `chest_freezer`. |
+| `locations[].names?` | Nur eigene Orte: Anzeigename je Sprache. |
+| `locations[].parent_id?` | Übergeordneter Ort (Gerät → Fach). |
+| `units[].id` | Fester Textschlüssel, z. B. `portion` oder `kg`. |
+| `units[].kind` | `counted` (gezählt: Portion, Beutel, Glas) oder `measured` (gemessen: kg, g, l). |
+| `units[].names?` | Nur eigene gezählte Einheiten: Anzeige im Singular je Sprache. |
+| `units[].names_plural?` | Nur eigene gezählte Einheiten: Anzeige im Plural je Sprache. |
+| `units[].symbol?` | Nur gemessene Einheiten: internationales Zeichen, z. B. `kg`; ohne Übersetzung und Mehrzahl. |
 
-Die interne `Eintrag.id` ist unveränderlich und erscheint nicht auf dem Etikett. Jeder zugewiesene Etikettcode verweist auf genau einen Eintrag und wird nach einer Entnahme nicht neu vergeben. Beim Scannen einer EAN kann ein weiterer Eintrag angelegt oder einer der vorhandenen ausgewählt werden.
+### Übersetzungen
 
-Der Bestand zählt aktive Einträge. Die angezeigte Tageszahl ergibt sich aus dem heutigen Datum und den MHD-Grenzen; die Farbe ist nur Darstellung.
+Die Textschlüssel dienen als feste Werteliste und als Übersetzungsschlüssel, wie in Home Assistant üblich. Mitgelieferte Einträge speichern nur den Schlüssel; ihre Namen stehen in `translations/de.json` und `translations/en.json`:
 
-Der Status eines Gefriergeräts/Tiefkühltruhe kann aus Home Assistant angezeigt werden (sofern es eine Integration gibt ;))
+```json
+{
+  "category": { "beef_raw": "Rindfleisch (roh)" },
+  "location": { "chest_freezer": "Gefriertruhe" },
+  "unit": { "portion": { "one": "Portion", "other": "Portionen" } }
+}
+```
 
-### Beispiel
+Eigene Einträge haben keine Übersetzungsdatei und tragen ihren Namen in `names`. Ein Schlüssel bleibt nach dem Anlegen unverändert; umbenannt wird nur der Anzeigename.
 
-Ein Produkt „Pizza Margherita“ hat einen EAN-Code. Zwei Packungen davon sind zwei Einträge mit verschiedenen UUIDs und Etikettcodes. Sie können in unterschiedlichen Fächern liegen und verschiedene Einfrierdaten haben. Ein Scan der EAN findet das Produkt und beide Einträge; ein Scan eines Etikettcodes findet genau einen Eintrag.
+### Einheiten: Beispiel
 
-## Feldnamen im Vergleich
+Die Menge steht immer in `quantity`; die Einheit sagt nur, was gezählt oder gemessen wird.
 
-| Bereich | Bisher | Ziel | Zusätzlich (bisher nicht vorhanden) |
+```json
+"units": [
+  { "id": "portion", "kind": "counted" },
+  { "id": "kg", "kind": "measured", "symbol": "kg" }
+]
+```
+
+```json
+"items": [
+  { "name": "Gulasch", "quantity": 2, "unit_id": "portion" },
+  { "name": "Rinderbraten", "quantity": 1.5, "unit_id": "kg" }
+]
+```
+
+| Eintrag | Anzeige Deutsch | Anzeige Englisch | Woher |
 | --- | --- | --- | --- |
-| Eintrag und Etikettcode | `entries[].id` | `Eintrag.id` (UUID), `Eintragcode.value` (bisherige Nummer) | `Eintragcode.kind`, `entry_id`, `reserved_at`, `assigned_at` |
-| Beschreibung | `description` | `Produkt.name` | `Produkt.id`, `Eintrag.product_id`, `Eintrag.description?` |
-| Kategorie | `category_id` | `Eintrag.category_id` (UUID) | `Produkt.category_id?` |
-| Menge | `portions` | `quantity` | `unit` |
-| Gemeinsame Erfassung | `package_index`, `package_total` | unverändert für bisherige Einträge | `Einlagerung.id`, `Einlagerung.created_at`, `Eintrag.intake_id?`, `intake_position?` |
-| Lagerort | `freezer_unit` | `location_id` (UUID) | `Lagerort.kind`, `parent_id?`, `ha_device_ref?` |
-| Einfrierdatum | `frozen_date` | `frozen_on` | — |
-| Haltbarkeit | `mhd_min`, `mhd_max`, `traffic_light` | `mhd_min`, `mhd_max`, `shelf_life_status` (berechnet) | — |
-| Zustand | `status` | `state` | — |
-| Zeitpunkte | `created_at`, `updated_at?`, `withdrawn_at?` | unverändert | — |
-| Nummernvergabe | `next_id` | `next_label_number` | — |
-| Kategorien | `categories[].id`, `name`, `min_days`, `max_days` | gleiche Namen; `id` wird UUID | — |
-| Lagerorte | `freezer_units[].id`, `name` | `Lagerort.id`, `name`; `id` wird UUID | — |
-| Produktbarcodes | — | — | `Produktcode.kind`, `value`, `product_id` |
-| Etikettvorlage | — | — | `id`, `version`, `name`, `svg`, `fonts` |
-| Etikettdatei | — | — | `id`, `entry_id`, `code_value`, `template_id`, `template_version`, `image`, `created_at` |
-| Druckauftrag | — | — | `id`, `output`, `state`, `created_at`, `updated_at?` |
-| Druckposition | — | — | `print_job_id`, `label_id`, `copies` |
+| Gulasch | 2 Portionen | 2 portions | Gezählt: Name aus `translations/*.json`, Mehrzahl ab 2. |
+| Gulasch mit `quantity: 1` | 1 Portion | 1 portion | Einzahl. |
+| Rinderbraten | 1,5 kg | 1.5 kg | Gemessen: Zahl im Format der Sprache, dahinter `symbol`. |
 
-## Migration vom heutigen Modell
+## Migration
 
-| Bisher | Ziel |
+### Feldzuordnung
+
+| Bisher | Neu |
 | --- | --- |
-| `categories`: `id`, `name`, `min_days`, `max_days` | Kategorie mit neuer UUID; Name und Haltbarkeit bleiben erhalten. Die bisherigen Text-IDs werden auf die neuen UUIDs abgebildet. |
-| `freezer_units`: `id`, `name` | Lagerorte mit neuer UUID und gleichem Namen. Gefriergerät und Fach werden nicht automatisch aus dem Namen abgeleitet. |
-| `entries[].id` | Neue Eintrag-UUID und Eintragcode `kind=legacy_fk` mit der bisherigen Nummer. Alte QR-Links mit `?id=` lösen weiterhin diese Nummer auf. |
-| `description` | Produktname. Zunächst entsteht pro bisherigem Eintrag ein Produkt; gleiche Namen werden nicht ungeprüft zusammengelegt. |
-| `category_id`, `freezer_unit` | `category_id` und `location_id` mit den zugeordneten UUIDs. |
-| `portions` | `quantity` mit der Einheit `Portionen`. |
-| `package_index`, `package_total` | Unverändert am Eintrag erhalten. `intake_id` bleibt für alte Einträge zunächst leer. |
-| `frozen_date`, `mhd_min`, `mhd_max` | `frozen_date` → `frozen_on`; `mhd_min` und `mhd_max` bleiben erhalten. |
-| `status` | `active` → `state=1`; `withdrawn` → `state=2`. |
-| `created_at`, `updated_at`, `withdrawn_at` | Erhalten; Zeitpunkte ohne Zeitzone werden mit der bisherigen Home-Assistant-Zeitzone interpretiert. |
-| `traffic_light` | Wird nicht übernommen. `shelf_life_status` wird aus aktuellem Datum und MHD neu berechnet. |
-| `next_id` | `next_label_number`; mindestens eins höher als jede bereits vergebene Nummer. |
-| Vorhandene PNG-Etiketten | Dateien und Links bleiben erhalten. |
+| `entries` | `items` |
+| `entries[].id` | `id` (neue UUID) |
+| `entries[].id` | `codes[]` (bisherige Nummer, sechsstellig) |
+| `description` | `name` |
+| `category_id` | `category_id` |
+| `portions` | `quantity` |
+| — | `unit_id` = `portion` |
+| `package_index` | `group_position` |
+| `package_total` | `group_size` |
+| `freezer_unit` | `location_id` |
+| `freezer_units` | `settings.locations` |
+| `categories` | `settings.categories` |
+| `categories[].min_days` | `due_soon_days` |
+| `categories[].max_days` | `best_before_days` |
+| `frozen_date` | `dates.stored` |
+| `mhd_min` | `dates.due_soon` |
+| `mhd_max` | `dates.best_before` |
+| `traffic_light` | entfällt; `expiry_status` wird berechnet |
+| `status` | `status` (`withdrawn` → `consumed`) |
+| `created_at` | `log[]` mit `action` = `added` |
+| `updated_at` | `log[]` mit `action` = `edited` |
+| `withdrawn_at` | `log[]` mit `action` = `consumed` |
+| `next_id` | `code_sequence` (Wert = `next_id - 1`) |
+
+## Überlegungen
+
+| Entscheidung | Begründung |
+| --- | --- |
+| Ein Eintrag enthält seine Codes und seinen Verlauf | Alle Angaben zu einer Packung stehen an einer Stelle; das Format bleibt eine einfache JSON-Datei. |
+| Interne UUID, getrennt vom Etikettcode | Ein Eintrag bleibt eindeutig, auch wenn sein Etikett fehlt, wechselt oder mehrere Codes trägt. |
+| Allgemeine Begriffe (`dates.stored`, `locations`) | Das Format passt für Gefriergerät, Kühlschrank, Vorratsregal oder Keller. |
+| `best_before`, `due_soon`, `expiry_status` | Konsolidierte Begriffe. |
+| Zwei Haltbarkeitsdaten | Empfehlungen für Gefriergut sind Spannen: `due_soon` markiert den Beginn, `best_before` das Ende. |
+| `gtin` für die Produktnummer | GS1-Oberbegriff für EAN und UPC; klar getrennt von den Etikettcodes in `codes[]`. |
+| `status` als Text | Der Wert ist in der Datei ohne Nachschlagen lesbar. |
+| Zeitpunkte im `log` | Erfassung, Änderung und Entnahme sind Aktionen mit Zeitpunkt und Benutzer; ein versehentlicher Scan lässt sich nachvollziehen und zurücknehmen. |
+| `code_sequence` wird gespeichert | Gelöschte oder vorgedruckte Nummern werden nie erneut vergeben, wie bei `AUTO_INCREMENT` in Datenbanken. |
+| Textschlüssel für Auswahllisten | Ein Schlüssel wie `beef_raw` ist lesbar, feste Werteliste und Übersetzungsschlüssel wie in Home Assistant (Man könnte auch eine ID/Nummer nehmen). |
+| Gezählte und gemessene Einheiten | Gezählte Einheiten brauchen Übersetzung und Mehrzahl, gemessene nur ein internationales Zeichen. |
+
+## Offene Punkte
+
+### Fremde Aufkleber
+
+Vorgedruckte FreezeKeeper-Etiketten sind unter [Etiketten auf Vorrat](print-codes.md) beschrieben. Aufkleber aus anderer Quelle haben ein fremdes Format und gelten beim Scannen als unbekannt. Sollen sie angenommen werden, braucht jede Quelle ein festes Präfix, z. B. `S-000731`, das FreezeKeeper als gültig kennt.
+
+### Herkunft eines Codes
+
+Ein Code kann eine übernommene alte Nummer, ein selbst gedrucktes Etikett oder ein vorgedruckter Aufkleber sein. Wird die Herkunft gespeichert?
+
+- **Nein:** Die Herkunft ergibt sich aus dem Aufbau des Codes, z. B. sechs Ziffern = alte Nummer. Dazu braucht jede Herkunft ein festes Format.
+- **Ja:** Jeder Code wird mit seiner Herkunft gespeichert. Eindeutig, aber `codes[]` enthält dann Objekte statt Texte.
+
+### Beginn von „bald fällig“
+
+Ein Eintrag gilt ab einem bestimmten Tag als „bald fällig“. Wird dieser Tag am Eintrag gespeichert?
+
+- **Ja** (`dates.due_soon`): Der Tag lässt sich für jeden Eintrag einzeln ändern.
+- **Nein:** Der Tag wird aus Einlagerungstag und Kategorie berechnet. Ändert sich die Kategorie, verschiebt er sich für alle Einträge dieser Kategorie.
+
+### Schlüssel für eigene Auswahlwerte
+
+Legt ein Benutzer eine eigene Kategorie, einen Ort oder eine Einheit an, braucht dieser Wert einen festen Schlüssel. Vorschlag: Der Schlüssel wird aus dem ersten Namen gebildet, z. B. „Wild (roh)“ → `wild_roh`.
+
+### Gemeinsam erfasste Packungen
+
+Werden mehrere Packungen zusammen erfasst, zeigt „1/3“, „2/3“, „3/3“, dass sie zusammengehören. Wird das auch für neue Einträge gespeichert?
+
+- **Ja:** `group_position` und `group_size` werden bei jeder gemeinsamen Erfassung gesetzt.
+- **Nein:** Nur übernommene Einträge behalten diese Angabe.
+
+## Später
+
+| Erweiterung | Wann |
+| --- | --- |
+| Produkte (Sorten wie „Pizza Margherita“) | Wenn Einträge mit derselben `gtin` als eine Sorte geführt werden sollen. Der Name bleibt zusätzlich am Eintrag. |
+| Teilentnahme (`log[].quantity`) | Wenn aus einem Eintrag nur ein Teil entnommen wird, z. B. 1 von 4 Portionen. |
+| Rücknahme markieren (`log[].undone_at`) | Wenn eine versehentliche Aktion als zurückgenommen markiert werden soll. |
+| Etikettvorlagen | Wenn Etiketten aus SVG-Vorlagen erzeugt werden; die Vorlage legt Layout und Größe fest. |
+| Druckaufträge | Wenn Etiketten gesammelt oder an verschiedene Drucker geschickt werden. |
+| Gerät am Lagerort (`locations[].ha_device_id`) | Um z. B. die Temperatur der Gefriertruhe aus Home Assistant beim Ort anzuzeigen. |
+| Import | Beim Umzug auf eine neue Home-Assistant-Instanz. Option „Alte Codes übernehmen“: **Ja** – Codes bleiben unverändert, `code_sequence` steigt mindestens auf die höchste übernommene Nummer; enthält das Ziel schon Einträge, warnt FreezeKeeper, dass Codes überschrieben werden können. **Nein** – jeder Eintrag erhält den nächsten freien Code, die Etiketten werden neu gedruckt. |
