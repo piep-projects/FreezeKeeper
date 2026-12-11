@@ -16,27 +16,45 @@ body{background:#111827;color:#f1f5f9;font-family:system-ui,sans-serif;font-size
   font-size:18px;padding:3px 6px;border-radius:5px;line-height:1}
 .ibtn:hover{background:#334155;color:#f1f5f9}
 .ibtn.sm{font-size:11px}.ibtn.lg{font-size:21px}
+.row-tool{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;padding:4px}
+.row-tool svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.columns{position:relative}
+.columns-menu{position:absolute;right:0;top:100%;z-index:3;min-width:170px;padding:8px;
+  background:#1e293b;border:1px solid #334155;border-radius:6px;box-shadow:0 6px 16px #0006}
+.columns-menu label{display:flex;flex-direction:row;align-items:center;gap:8px;padding:5px;color:#f1f5f9;white-space:nowrap}
+.searchbar{padding:8px 16px;background:#111827;flex-shrink:0}
+.searchbar input{width:100%}
 /* table */
 .tw{flex:1;overflow:auto}
 table{width:100%;border-collapse:collapse;font-size:12px}
-th{background:#0f172a;position:sticky;top:0;z-index:1;padding:0}
-.sh{background:none;border:none;cursor:pointer;text-align:left;padding:5px 8px 1px;
+th{background:#0f172a;position:sticky;top:0;z-index:1;padding:0;vertical-align:top}
+.tw thead th:first-child,.tw tr.dr td:first-child{text-align:center;vertical-align:middle}
+.tw #ca,.tw .rc{display:block;margin:auto}
+.sh{display:block;height:22px;line-height:16px;background:none;border:none;cursor:pointer;text-align:left;padding:3px 8px;
   font-size:11px;font-weight:600;color:#94a3b8;width:100%;white-space:nowrap}
 .sh:hover{color:#0ea5e9}
 .sf{width:100%;border:none;border-top:1px solid #334155;
   background:#0f172a;color:#f1f5f9;padding:3px 8px;font-size:11px}
 .sf:focus{outline:none;background:#1e3a5f}
 td{padding:6px 8px;border-bottom:1px solid #33415530;vertical-align:middle}
-tr.dr:hover td{background:#0f172a40;cursor:pointer}
+tr.dr:hover td{background:#0f172a40}
 tr.exp td{background:#0f172a60!important}
 tr.ar td{padding:3px 8px 8px;background:#0f172a40}
 .mo{font-family:monospace}.trsm{font-size:11px}.cc{text-align:center}
+.status{white-space:nowrap}.status.green{color:#4ade80}.status.orange{color:#fbbf24}.status.red{color:#f87171}
+.label-thumb{display:block;width:42px;height:30px;object-fit:contain;background:#fff;border-radius:3px}
 small{color:#94a3b8}
 .empty{text-align:center;color:#94a3b8;padding:24px}
 /* bulk */
 .bulk{display:flex;align-items:center;gap:8px;padding:8px 16px;
   background:#0f172a;border-top:1px solid #334155;font-size:12px;flex-wrap:wrap;flex-shrink:0}
 .bulk span{color:#94a3b8}
+.bulk-actions,.row-actions{display:flex;gap:8px;flex-wrap:wrap}
+.bulk-actions{margin-left:auto;justify-content:flex-end}
+.context-menu{position:fixed;z-index:9;display:flex;flex-direction:column;min-width:170px;padding:5px;
+  background:#1e293b;border:1px solid #475569;border-radius:7px;box-shadow:0 8px 24px #0009}
+.context-menu .abtn{border:0;background:none;text-align:left;color:#f1f5f9;padding:7px 10px}
+.context-menu .abtn:hover{background:#334155}
 /* form */
 .scrl{flex:1;overflow-y:auto}
 .form{padding:16px;display:flex;flex-direction:column;gap:12px;max-width:520px;margin:0 auto}
@@ -46,6 +64,9 @@ input,select{padding:8px 10px;border-radius:6px;border:1px solid #334155;
 input:focus,select:focus{outline:2px solid #0ea5e9;border-color:transparent}
 .r2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .ir{display:flex;gap:8px}.ir input{flex:1}
+.filled{border-color:#22c55e!important;box-shadow:0 0 0 1px #22c55e55}
+.src{margin-top:-6px;padding:6px 10px;border-radius:6px;font-size:12px;background:#22c55e1a;border:1px solid #22c55e35;color:#4ade80}
+.src.none{color:#94a3b8;background:#33415540;border-color:#334155}
 .mhd{padding:8px 12px;border-radius:6px;background:#22c55e1a;border:1px solid #22c55e35;color:#4ade80;font-size:13px}
 .err{padding:8px 12px;border-radius:6px;background:#ef44441a;border:1px solid #ef444435;color:#f87171;font-size:13px}
 .pmsg{padding:8px 12px;border-radius:6px;font-size:13px;margin:6px 16px 0;
@@ -56,12 +77,40 @@ input:focus,select:focus{outline:2px solid #0ea5e9;border-color:transparent}
   color:#fff;font-size:14px;font-weight:600;cursor:pointer;margin-top:4px}
 .sbtn:hover{background:#0284c7}.sbtn:disabled{opacity:.55;cursor:default}
 /* action buttons */
-.abtn{padding:4px 12px;border-radius:5px;border:1px solid #0ea5e9;
+.abtn{display:inline-block;text-decoration:none;padding:4px 12px;border-radius:5px;border:1px solid #0ea5e9;
   background:#0ea5e918;color:#0ea5e9;cursor:pointer;font-size:12px}
 .abtn:hover{background:#0ea5e935}
 .abtn.sm{padding:2px 8px;font-size:11px}
+.btnrow{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+.fbtn{font:inherit;font-size:14px;font-weight:600;line-height:1.2;padding:9px 18px;border:1px solid #0ea5e9;
+  border-radius:7px;background:#0ea5e918;color:#0ea5e9;cursor:pointer}
+.fbtn:hover{background:#0ea5e935}
+.fbtn.sec{border-color:#334155;color:#94a3b8;background:transparent}
+.fbtn.sec:hover{background:#334155}
+.fbtn.pri{background:#0ea5e9;color:#fff}
+.fbtn.pri:hover{background:#0284c7;border-color:#0284c7}
+.fbtn:disabled{opacity:.55;cursor:default}
 .abtn.sec{border-color:#334155;color:#94a3b8;background:none}
 .abtn.sec:hover{background:#334155}
+.abtn:disabled{opacity:.5;cursor:default}
+.label-preview{position:fixed;inset:0;z-index:10;background:#000b;display:grid;place-items:center;padding:16px}
+.label-preview>div{background:#1e293b;padding:16px;border-radius:8px;max-width:min(500px,100%);width:100%;display:grid;gap:12px}
+.label-preview>div{max-height:90vh;overflow:auto}
+.label-preview img{max-width:100%;max-height:60vh;object-fit:contain;background:white;margin:auto}
+.bulk-edit{position:fixed;inset:0;z-index:11;background:#000b;display:grid;place-items:center;padding:16px}
+.bulk-edit>form{width:min(440px,100%);max-height:90vh;overflow:auto;background:#1e293b;border-radius:8px;padding:20px;display:grid;gap:12px}
+.bulk-edit h2{font-size:17px}.bulk-edit p{font-size:12px;color:#94a3b8}
+.bulk-edit .actions{display:flex;justify-content:flex-end;gap:8px}
+@media print{
+  @page{margin:0}
+  html,body,#app{height:auto;overflow:visible;background:white}
+  #app>*:not(.label-preview){display:none!important}
+  .label-preview{position:static;display:block;padding:0;background:white}
+  .label-preview>div{display:block;width:62mm;max-width:none;max-height:none;overflow:visible;padding:0;background:white}
+  .label-preview img{display:block;width:62mm;max-width:none;max-height:none}
+  .label-preview img:not(:last-of-type){break-after:page}
+  .label-preview label,.label-preview button{display:none}
+}
 /* withdraw */
 .wd{padding:16px}.wdt{font-size:15px;font-weight:600;margin-bottom:10px}
 .wdr{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid #33415528;font-size:13px}
@@ -92,10 +141,25 @@ input:focus,select:focus{outline:2px solid #0ea5e9;border-color:transparent}
 // ── Helpers ───────────────────────────────────────────────────────────────
 function _esc(s){return String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
 function _fmtS(iso){if(!iso)return'';const d=new Date(iso);return`${String(d.getUTCDate()).padStart(2,'0')}.${String(d.getUTCMonth()+1).padStart(2,'0')}.${String(d.getUTCFullYear()).slice(2)}`}
+function _parseGermanDate(value){
+  const parts=/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/.exec(value);
+  if(!parts)return null;
+  const iso=`${parts[3]}-${parts[2].padStart(2,'0')}-${parts[1].padStart(2,'0')}`;
+  const date=new Date(iso);
+  return !Number.isNaN(date.getTime())&&date.toISOString().slice(0,10)===iso?iso:null;
+}
+function _daysUntil(iso){return Math.round((Date.parse(iso)-Date.parse(_d.today))/86400000)}
+function _statusCell(e){
+  const first=_daysUntil(e.mhd_min),last=_daysUntil(e.mhd_max);
+  if(e.traffic_light==='green')return`<span class="status green" title="Bis zum frühesten MHD" aria-label="${first} ${first===1?'Tag':'Tage'} bis zum frühesten MHD"><strong>${first} ${first===1?'Tag':'Tage'} <span aria-hidden="true">✓</span></strong></span>`;
+  if(e.traffic_light==='orange')return`<span class="status orange" title="Bis zum spätesten MHD" aria-label="${last} ${last===1?'Tag':'Tage'} bis zum spätesten MHD"><strong>${last} ${last===1?'Tag':'Tage'} <span aria-hidden="true">✓</span></strong></span>`;
+  if(e.traffic_light==='red')return`<span class="status red" title="Seit dem spätesten MHD" aria-label="${-last} ${last===-1?'Tag':'Tage'} seit dem spätesten MHD"><strong>${last} ${last===-1?'Tag':'Tage'} <span aria-hidden="true">?</span></strong></span>`;
+  return'–';
+}
 function _fmtD(d){return`${String(d.getDate()).padStart(2,'0')}.${String(d.getMonth()+1).padStart(2,'0')}.${d.getFullYear()}`}
 function _addDays(d,n){const r=new Date(d);r.setDate(r.getDate()+n);return r}
 function _wdRow(l,v){return`<div class="wdr"><span>${l}</span><span>${_esc(String(v))}</span></div>`}
-function _emptyForm(){return{description:'',category_id:'',portions:1,package_total:1,freezer_unit:'',frozen_date:new Date().toISOString().slice(0,10)}}
+function _emptyForm(){return{gtin:'',description:'',category_id:'',portions:1,package_total:1,freezer_unit:'',frozen_date:new Date().toISOString().slice(0,10)}}
 function _toId(name){return name.toLowerCase().replace(/[äöüß]/g,c=>({ä:'ae',ö:'oe',ü:'ue',ß:'ss'}[c]||c)).replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'').slice(0,40)||'item_'+Date.now()}
 
 // ── Auth / API ────────────────────────────────────────────────────────────
@@ -154,17 +218,33 @@ function _authErr(){
 
 // ── State ─────────────────────────────────────────────────────────────────
 let _d=null;
+const INVENTORY_COLS=[
+  {k:'label',l:'Etikett',w:'58px'},{k:'id',l:'ID',w:'68px'},
+  {k:'description',l:'Beschreibung',w:'auto'},{k:'category_id',l:'Kategorie',w:'150px'},
+  {k:'mhd_min',l:'MHD',w:'90px'},{k:'traffic_light',l:'Status',w:'105px'},
+  {k:'portions',l:'Port.',w:'50px'},{k:'freezer_unit',l:'Einheit',w:'110px'},
+  {k:'frozen_date',l:'Eingefroren',w:'100px'},{k:'created_at',l:'Erstellt',w:'90px'},
+  {k:'updated_at',l:'Geändert',w:'90px'},
+];
+let columnsKey;
+function _visible(k){return k==='description'||!_s.hiddenCols.includes(k)}
+function _hasFilters(){return !!(_s.search.trim()||Object.values(_s.colFilters).some(Boolean)||_s.filter!=='all')}
 const _s={
   view:'inventory',filter:'all',
   sortCol:'mhd_min',sortDir:'asc',
-  colFilters:{},expandedId:null,selectedIds:new Set(),
-  form:_emptyForm(),withdrawInput:'',withdrawEntry:null,
-  loading:false,error:null,printMsg:null,
+  colFilters:{},search:'',expandedId:null,selectedIds:new Set(),hiddenCols:[],columnsOpen:false,
+  form:_emptyForm(),gtinInfo:null,gtinLooked:'',filled:[],focus:null,withdrawInput:'',withdrawEntry:null,
+  loading:false,error:null,printMsg:null,labelUrls:[],bulkEditOpen:false,editRowId:null,
   settingsTab:'categories',editForm:null,
 };
 
 // ── Init / Load ───────────────────────────────────────────────────────────
 async function _init(){
+  columnsKey='fk_columns_'+(_ha()?.user?.id||'local');
+  try{
+    const saved=JSON.parse(localStorage.getItem(columnsKey)||'[]');
+    if(Array.isArray(saved))_s.hiddenCols=saved.filter(k=>INVENTORY_COLS.some(c=>c.k===k&&k!=='description'));
+  }catch{}
   const iv=sessionStorage.getItem('fk_view');
   const fi=sessionStorage.getItem('fk_filter');
   if(iv){_s.view=iv;sessionStorage.removeItem('fk_view')}
@@ -175,7 +255,7 @@ async function _init(){
 async function _load(){
   try{
     const[ed,cd]=await Promise.all([_callSvcData('get_entries'),_callSvcData('get_config')]);
-    _d={entries:ed?.entries||[],...(ed?.counts||{}),categories:cd?.categories||[],freezer_units:cd?.freezer_units||[],next_id:cd?.next_id??1};
+    _d={entries:ed?.entries||[],...(ed?.counts||{}),today:ed?.today||new Date().toISOString().slice(0,10),categories:cd?.categories||[],freezer_units:cd?.freezer_units||[],next_id:cd?.next_id??1,printer_configured:!!cd?.printer_configured,label_output:cd?.label_output||'browser'};
   }catch(e){
     document.getElementById('app').innerHTML=
       `<div class="errpage"><div>⚠ Ladefehler: ${_esc(e.message)}</div>
@@ -192,6 +272,7 @@ async function _reload(ms=600){
 
 // ── Render ────────────────────────────────────────────────────────────────
 function _render(){
+  _closeContextMenu();
   const app=document.getElementById('app');
   if(!_d){
     app.innerHTML='<div class="loading">Sensor <code>sensor.freezekeeper</code> nicht gefunden</div>';
@@ -203,79 +284,124 @@ function _render(){
     v==='add'      ?_vAdd():
     v==='withdraw' ?_vWithdraw():
     v==='settings' ?_vSettings():'';
+  if(v==='inventory')_syncSelectAll();
+  if(_s.focus){const el=app.querySelector(`[name="${_s.focus}"]`);_s.focus=null;el?.focus()}
 }
 
 // ── Inventory ─────────────────────────────────────────────────────────────
 function _vInventory(){
   const{sortCol,sortDir,colFilters,selectedIds,filter}=_s;
   const lb={all:'Gesamtbestand',green:'haltbar 🟢',orange:'bald ablaufend 🟠',red:'abgelaufen 🔴'}[filter];
-  const COLS=[
-    {k:'id',l:'ID',w:'68px'},{k:'description',l:'Beschreibung',w:'auto'},
-    {k:'category_id',l:'Kategorie',w:'150px'},{k:'mhd_min',l:'MHD',w:'90px'},
-    {k:'traffic_light',l:'St.',w:'40px'},{k:'portions',l:'Port.',w:'50px'},
-    {k:'freezer_unit',l:'Einheit',w:'110px'},
-  ];
-  const thead=COLS.map(c=>{
+  const thead=INVENTORY_COLS.filter(c=>_visible(c.k)).map(c=>{
+    if(c.k==='label')return`<th style="width:${c.w}"><span class="sh">${c.l}</span></th>`;
     const active=sortCol===c.k,arr=active?(sortDir==='asc'?'▲':'▼'):'⇅',fv=_esc(colFilters[c.k]||'');
+    const field=c.k==='traffic_light'
+      ?`<select class="sf" data-col="${c.k}" aria-label="Status filtern"><option value="">Alle</option>${[['green','Haltbar'],['orange','Jetzt verbrauchen'],['red','Zeitraum vorbei']].map(([value,label])=>`<option value="${value}"${colFilters[c.k]===value?' selected':''}>${label}</option>`).join('')}</select>`
+      :`<input class="sf" data-col="${c.k}" value="${fv}" placeholder="…">`;
     return`<th style="width:${c.w}">
       <button class="sh" data-a="sort" data-col="${c.k}">${c.l} <span>${arr}</span></button>
-      <input class="sf" data-col="${c.k}" value="${fv}" placeholder="…">
+      ${field}
     </th>`;
   }).join('');
   const rows=_inventoryRows();
+  const editCount=_s.editRowId===null?selectedIds.size:1;
+  const allLabelled=[...selectedIds].every(id=>(_d.entries||[]).some(e=>e.id===id&&e.label_url));
+  const busy=_s.loading?' disabled':'';
+  const labelDisabled=allLabelled?busy:' disabled title="Ein Etikett fehlt"';
   const bulk=selectedIds.size?`<div class="bulk">
     <span>${selectedIds.size} ausgewählt</span>
-    <button class="abtn" data-a="bulk-print">🖨 Etiketten drucken</button>
-    <button class="abtn sec" data-a="clear-sel">Aufheben</button>
+    <div class="bulk-actions">
+      <button class="abtn" data-a="bulk-edit"${busy}>Bearbeiten</button>
+      <button class="abtn" data-a="bulk-withdraw"${busy}>Entnehmen</button>
+      <button class="abtn" data-a="bulk-print"${busy}>Direkt drucken</button>
+      <button class="abtn" data-a="bulk-print-os"${labelDisabled}>Drucken</button>
+      <button class="abtn" data-a="bulk-label"${labelDisabled}>Etikett öffnen</button>
+      <button class="abtn sec" data-a="clear-sel"${busy}>✕ Aufheben</button>
+    </div>
   </div>`:'';
   const pm=_s.printMsg?`<div class="pmsg ${_s.printMsg.ok?'ok':'er'}">${_esc(_s.printMsg.text)}</div>`:'';
   return`
     <div class="hdr">
-      <button class="ibtn" data-a="to-ha" title="Dashboard">←</button>
+      <button class="ibtn" data-a="to-ha" title="FreezeKeeper">←</button>
       <span class="htitle">${lb}</span>
       <button class="ibtn" data-a="to-add"      title="Neu einfrieren">＋</button>
       <button class="ibtn" data-a="to-withdraw" title="Entnehmen">↑</button>
       <button class="ibtn" data-a="to-settings" title="Einstellungen">⚙</button>
-      <button class="ibtn sm" data-a="clear-filters">✕ Filter</button>
+      <div class="columns"><button class="ibtn sm" data-a="columns" aria-expanded="${_s.columnsOpen}">Spalten</button>
+      ${_s.columnsOpen?`<div class="columns-menu">${INVENTORY_COLS.filter(c=>c.k!=='description').map(c=>`<label><input type="checkbox" class="column-toggle" data-col="${c.k}"${_visible(c.k)?' checked':''}>${c.l}</label>`).join('')}</div>`:''}</div>
+      <button class="abtn sm" data-a="clear-filters"${_hasFilters()?'':' disabled'}>Filter löschen</button>
     </div>
+    <div class="searchbar"><input id="inventory-search" type="search" aria-label="Beschreibung suchen" placeholder="Beschreibung suchen…" value="${_esc(_s.search)}"></div>
     ${pm}
     <div class="tw">
       <table>
         <thead><tr>
           <th style="width:32px"><input type="checkbox" id="ca"></th>
           ${thead}
+          <th style="width:44px" aria-label="Aktionen"></th>
         </tr></thead>
         <tbody id="tbody">${rows}</tbody>
       </table>
     </div>
-    ${bulk}`;
+    ${bulk}
+    ${_s.bulkEditOpen?`<div class="bulk-edit" role="dialog" aria-modal="true" aria-labelledby="bulk-edit-title">
+      <form id="bulk-edit-form">
+        <h2 id="bulk-edit-title">${editCount} ${editCount===1?'Eintrag':'Einträge'} bearbeiten</h2>
+        <p>Nur ausgefüllte Felder werden geändert.</p>
+        <label>Gefriereinheit<select name="freezer_unit"><option value="">Unverändert</option>${(_d.freezer_units||[]).map(u=>`<option value="${_esc(u.id)}">${_esc(u.name)}</option>`).join('')}</select></label>
+        <label>Beschreibung<input name="description" placeholder="Unverändert"></label>
+        <label>Kategorie<select name="category_id"><option value="">Unverändert</option>${(_d.categories||[]).map(c=>`<option value="${_esc(c.id)}">${_esc(c.name)}</option>`).join('')}</select></label>
+        <label>Portionen<input name="portions" type="number" min="1" max="100" placeholder="Unverändert"></label>
+        <label>Einfrierdatum<input name="frozen_date" type="text" inputmode="numeric" placeholder="TT.MM.JJJJ" autocomplete="off"></label>
+        <div class="err" id="bulk-edit-error" hidden></div>
+        <div class="actions"><button class="abtn sec" type="button" data-a="cancel-bulk-edit">Abbrechen</button><button class="abtn" type="submit">Änderungen speichern</button></div>
+      </form>
+    </div>`:''}
+    ${_s.labelUrls.length?`<div class="label-preview" role="dialog" aria-label="Etikett"><div>
+      ${_s.labelUrls.map((url,i)=>`<img src="${_esc(url)}" alt="Etikett ${i+1}">`).join('')}
+      ${_s.labelUrls.length===1?`<label>Direktlink<input readonly value="${_esc(location.origin+_s.labelUrls[0])}"></label>`:''}
+      <button class="abtn" data-a="close-label">Schließen</button>
+    </div></div>`:''}`;
+}
+
+function _rowActionItems(e,closeAction){
+  return`<button class="abtn" data-a="edit-row" data-id="${e.id}">Bearbeiten</button>
+    <button class="abtn" data-a="withdraw-row" data-id="${e.id}">Entnehmen</button>
+    <button class="abtn" data-a="print-row" data-id="${e.id}">Direkt drucken</button>
+    ${e.label_url?`<button class="abtn" data-a="print-os" data-id="${e.id}">Drucken</button>
+    <a class="abtn" data-a="label" data-id="${e.id}" href="${_esc(e.label_url)}">Etikett öffnen</a>`:''}
+    <button class="abtn sec" data-a="${closeAction}">✕ Schließen</button>`;
 }
 
 function _inventoryRows(){
-  if(!_d)return`<tr><td colspan="9" class="empty">Keine Einträge</td></tr>`;
+  const span=2+INVENTORY_COLS.filter(c=>_visible(c.k)).length;
+  if(!_d)return`<tr><td colspan="${span}" class="empty">Keine Einträge</td></tr>`;
   const cats=_d.categories||[],units=_d.freezer_units||[];
   const{expandedId,selectedIds}=_s;
   const entries=_filtered();
-  if(!entries.length)return`<tr><td colspan="9" class="empty">Keine Einträge</td></tr>`;
+  if(!entries.length)return`<tr><td colspan="${span}" class="empty">${_hasFilters()?'Keine Treffer':'Keine Einträge'}</td></tr>`;
   return entries.map(e=>{
     const cat=(cats.find(c=>c.id===e.category_id)||{}).name||e.category_id;
     const unit=(units.find(u=>u.id===e.freezer_unit)||{}).name||e.freezer_unit;
-    const tl={green:'🟢',orange:'🟠',red:'🔴'}[e.traffic_light]||'⚪';
     const exp=expandedId===e.id,chk=selectedIds.has(e.id);
-    const ar=exp?`<tr class="ar"><td colspan="9">
-      <button class="abtn" data-a="withdraw-row" data-id="${e.id}">Entnehmen</button>
-      <button class="abtn" data-a="print-row" data-id="${e.id}">🖨 Etikett</button>
-      <button class="abtn sec" data-a="collapse">✕ Schließen</button>
-    </td></tr>`:'';
+    const ar=exp?`<tr class="ar"><td colspan="${span}"><div class="row-actions">${_rowActionItems(e,'collapse')}</div></td></tr>`:'';
+    const cells={
+      label:`<td>${e.label_url?`<a data-a="label" data-id="${e.id}" href="${_esc(e.label_url)}" title="Etikett öffnen"><img class="label-thumb" src="${_esc(e.label_url)}" alt="Etikett ${e.id}" loading="lazy"></a>`:'–'}</td>`,
+      id:`<td class="mo">${String(e.id).padStart(6,'0')}</td>`,
+      description:`<td>${_esc(e.description)}<br><small>${e.package_index}/${e.package_total}</small></td>`,
+      category_id:`<td class="trsm">${_esc(cat)}</td>`,
+      mhd_min:`<td class="trsm mo">${_fmtS(e.mhd_min)}</td>`,
+      traffic_light:`<td>${_statusCell(e)}</td>`,
+      portions:`<td class="cc">${e.portions}</td>`,
+      freezer_unit:`<td class="trsm">${_esc(unit)}</td>`,
+      frozen_date:`<td class="trsm mo">${_fmtS(e.frozen_date)}</td>`,
+      created_at:`<td class="trsm mo">${_fmtS(e.created_at?.slice(0,10))}</td>`,
+      updated_at:`<td class="trsm mo">${_fmtS(e.updated_at?.slice(0,10))||'–'}</td>`,
+    };
     return`<tr class="dr${exp?' exp':''}" data-id="${e.id}">
       <td><input type="checkbox" class="rc" data-id="${e.id}"${chk?' checked':''}></td>
-      <td class="mo">${String(e.id).padStart(6,'0')}</td>
-      <td>${_esc(e.description)}<br><small>${e.package_index}/${e.package_total}</small></td>
-      <td class="trsm">${_esc(cat)}</td>
-      <td class="trsm mo">${_fmtS(e.mhd_min)}</td>
-      <td class="cc">${tl}</td>
-      <td class="cc">${e.portions}</td>
-      <td class="trsm">${_esc(unit)}</td>
+      ${INVENTORY_COLS.filter(c=>_visible(c.k)).map(c=>cells[c.k]).join('')}
+      <td><button class="ibtn row-tool" data-a="toggle-row" data-id="${e.id}" aria-label="Aktionen für ${_esc(e.description)}" title="Aktionen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 6.5a5 5 0 0 1-6.5 6.5L7 20.5a2.1 2.1 0 0 1-3-3l7.5-7.5A5 5 0 0 1 18 3.5L15 7l2 2 4-2.5Z"/></svg></button></td>
     </tr>${ar}`;
   }).join('');
 }
@@ -294,6 +420,10 @@ function _vAdd(){
   }
   const err=_s.error?`<div class="err">${_esc(_s.error)}</div>`:'';
   const pkg=parseInt(f.package_total)||1;
+  const dis=_s.loading?' disabled':'';
+  const fl=k=>_s.filled.includes(k)?' class="filled"':'';
+  const gi=_s.gtinInfo;
+  const src=gi?`<div class="src${gi.ok?'':' none'}">${_esc(gi.text)}</div>`:'';
   return`
     <div class="hdr">
       <button class="ibtn" data-a="to-inv">←</button>
@@ -301,26 +431,35 @@ function _vAdd(){
     </div>
     <div class="scrl"><form class="form" id="add-form">
       ${err}
+      <label>EAN / Barcode
+        <div class="ir">
+          <input name="gtin" inputmode="numeric" autocomplete="off" value="${_esc(f.gtin)}" placeholder="Scannen oder eintippen">
+          <button class="ibtn lg" type="button" data-a="scan-gtin" title="Mit Kamera scannen">📷</button>
+        </div>
+      </label>
+      ${src}
       <label>Beschreibung
-        <input name="description" value="${_esc(f.description)}" required placeholder="z. B. Kichererbsen-Curry">
+        <input name="description"${fl('description')} value="${_esc(f.description)}" required placeholder="z. B. Kichererbsen-Curry">
       </label>
       <label>Kategorie
-        <select name="category_id" required><option value="">– bitte wählen –</option>${catOpts}</select>
+        <select name="category_id"${fl('category_id')} required><option value="">– bitte wählen –</option>${catOpts}</select>
       </label>
       <div class="r2">
-        <label>Portionen<input name="portions" type="number" min="1" value="${f.portions}"></label>
-        <label>Packungen<input name="package_total" type="number" min="1" value="${pkg}"></label>
+        <label>Portionen<input name="portions"${fl('portions')} type="number" min="1" value="${f.portions}"></label>
+        <label>Einträge<input name="package_total" type="number" min="1" value="${pkg}"></label>
       </div>
       <label>Gefriereinheit
-        <select name="freezer_unit" required><option value="">– bitte wählen –</option>${unitOpts}</select>
+        <select name="freezer_unit"${fl('freezer_unit')} required><option value="">– bitte wählen –</option>${unitOpts}</select>
       </label>
       <label>Einfrierdatum
         <input name="frozen_date" type="date" value="${_esc(f.frozen_date)}">
       </label>
       ${mhd}
-      <button class="sbtn" type="submit"${_s.loading?' disabled':''}>
-        ${_s.loading?'Wird gespeichert…':`🖨 ${pkg} Etikett(en) drucken &amp; speichern`}
-      </button>
+      <div class="btnrow">
+        <button class="fbtn sec" type="button" data-a="to-inv"${dis}>Abbrechen</button>
+        <button class="fbtn" type="submit" value="save"${dis}>Speichern</button>
+        <button class="fbtn pri" type="submit" value="print"${dis}>${_s.loading?'Wird gespeichert…':'Drucken &amp; Speichern'}</button>
+      </div>
     </form></div>`;
 }
 
@@ -336,6 +475,7 @@ function _vWithdraw(){
       ${_wdRow('Kategorie',cat)}${_wdRow('Einheit',e.freezer_unit)}
       ${_wdRow('Portionen',e.portions)}${_wdRow('Eingefroren',_fmtS(e.frozen_date))}
       ${_wdRow('MHD',_fmtS(e.mhd_min)+' – '+_fmtS(e.mhd_max))}${_wdRow('Status',tl)}
+      ${e.gtin?_wdRow('EAN',e.gtin):''}
     </div>
     <div class="fa">
       <button class="sbtn" data-a="confirm-wd" data-id="${e.id}">✓ Entnahme buchen</button>
@@ -420,7 +560,43 @@ function _vSettings(){
 }
 
 // ── Events ────────────────────────────────────────────────────────────────
+function _closeContextMenu(){document.querySelector('.context-menu')?.remove()}
+function _onKeyDown(e){
+  if(e.key!=='Escape')return;
+  if(_scan){_closeScanner();e.preventDefault();return}
+  if(_s.bulkEditOpen&&_s.loading){e.preventDefault();return}
+  if(_s.labelUrls.length){_s.labelUrls=[];_render()}
+  else if(_s.bulkEditOpen){_s.bulkEditOpen=false;_s.editRowId=null;_render()}
+  else if(document.querySelector('.context-menu'))_closeContextMenu();
+  else if(_s.expandedId!==null){_s.expandedId=null;_render()}
+  else if(_s.columnsOpen){_s.columnsOpen=false;_render()}
+  else return;
+  e.preventDefault();
+  e.stopPropagation();
+}
+function _onContextMenu(e){
+  const row=e.target.closest('.tw tr.dr');
+  if(!row)return;
+  const entry=(_d.entries||[]).find(x=>x.id===Number(row.dataset.id));
+  if(!entry)return;
+  e.preventDefault();
+  _closeContextMenu();
+  const menu=document.createElement('div');
+  menu.className='context-menu';
+  menu.innerHTML=_rowActionItems(entry,'close-context');
+  document.body.append(menu);
+  const {width,height}=menu.getBoundingClientRect();
+  menu.style.left=`${Math.max(4,Math.min(e.clientX,innerWidth-width-4))}px`;
+  menu.style.top=`${Math.max(4,Math.min(e.clientY,innerHeight-height-4))}px`;
+}
 function _onClick(e){
+  const contextAction=e.target.closest('.context-menu [data-a]');
+  _closeContextMenu();
+  if(_s.columnsOpen&&!e.target.closest('.columns')){
+    _s.columnsOpen=false;
+    document.querySelector('.columns-menu')?.remove();
+    document.querySelector('[data-a="columns"]')?.setAttribute('aria-expanded','false');
+  }
   if(e.target.id==='ca'){_toggleAll(e.target.checked);return}
   if(e.target.classList.contains('rc')){
     const id=parseInt(e.target.dataset.id);
@@ -428,12 +604,8 @@ function _onClick(e){
     _render();
     return;
   }
-  const btn=e.target.closest('[data-a]');
-  if(!btn){
-    const row=e.target.closest('tr.dr');
-    if(row)_toggleExpand(parseInt(row.dataset.id));
-    return;
-  }
+  const btn=contextAction||e.target.closest('[data-a]');
+  if(!btn)return;
   const a=btn.dataset.a,id=btn.dataset.id??null;
   switch(a){
     case 'to-ha':        _toHA();break;
@@ -441,6 +613,7 @@ function _onClick(e){
     case 'to-add':       _nav('add');break;
     case 'to-withdraw':  _nav('withdraw');break;
     case 'to-settings':  _nav('settings');break;
+    case 'columns':      _s.columnsOpen=!_s.columnsOpen;_render();break;
     case 'settings-tab': _s.settingsTab=btn.dataset.tab;_render();break;
     case 'new-cat':      _s.editForm={type:'cat',id:null,data:{name:'',min_days:90,max_days:180}};_render();break;
     case 'new-unit':     _s.editForm={type:'unit',id:null,data:{name:''}};_render();break;
@@ -451,22 +624,44 @@ function _onClick(e){
     case 'save-next-id': _submitNextId();break;
     case 'cancel-edit':  _s.editForm=null;_s.error=null;_render();break;
     case 'sort':         _sort(btn.dataset.col);break;
-    case 'clear-filters':_s.colFilters={};_render();break;
+    case 'clear-filters':_s.colFilters={};_s.search='';_s.filter='all';_render();break;
     case 'clear-sel':    _s.selectedIds.clear();_render();break;
+    case 'bulk-edit':    _openBulkEdit();break;
+    case 'edit-row':     _openBulkEdit(parseInt(id));break;
+    case 'cancel-bulk-edit':if(!_s.loading){_s.bulkEditOpen=false;_s.editRowId=null;_render()}break;
+    case 'toggle-row':   _toggleExpand(parseInt(id));break;
     case 'collapse':     _s.expandedId=null;_render();break;
+    case 'close-context':break;
     case 'withdraw-row': _openWithdrawById(parseInt(id));break;
     case 'confirm-wd':   _confirmWithdraw(parseInt(id));break;
     case 'cancel-wd':    _s.withdrawEntry=null;_render();break;
     case 'print-row':    _callPrint([parseInt(id)]);break;
+    case 'print-os':     _showLabels([parseInt(id)],true);break;
+    case 'bulk-withdraw':_withdrawSelected();break;
     case 'bulk-print':   _callPrint([..._s.selectedIds]);break;
+    case 'bulk-print-os':_showLabels([..._s.selectedIds],true);break;
+    case 'bulk-label':   _showLabels([..._s.selectedIds]);break;
+    case 'label':        e.preventDefault();_showLabels([parseInt(id)]);break;
+    case 'close-label':  _s.labelUrls=[];_render();break;
+    case 'scan-gtin':    _openScanner();break;
+    case 'close-scan':   _closeScanner();break;
     case 'scan-hint':    _s.printMsg={text:'Direktscan: Nutze die native Kamera-App, um den QR-Code zu scannen — die Entnahme wird automatisch gebucht.',ok:true};_render();setTimeout(()=>{_s.printMsg=null;_render();},5000);break;
   }
 }
 
 function _onChange(e){
   const el=e.target;
+  if(el.classList.contains('column-toggle')){
+    const col=el.dataset.col;
+    _s.hiddenCols=el.checked?_s.hiddenCols.filter(k=>k!==col):[..._s.hiddenCols,col];
+    if(!el.checked){delete _s.colFilters[col];if(_s.sortCol===col)_s.sortCol='description'}
+    try{localStorage.setItem(columnsKey,JSON.stringify(_s.hiddenCols))}catch{}
+    _render();return;
+  }
+  if(_s.view==='add'&&el.name==='gtin'){_s.form.gtin=el.value;_lookupGtin();return}
   if(_s.view==='add'&&el.name){
     _s.form[el.name]=el.value;
+    _unfill(el);
     if(['category_id','frozen_date','package_total'].includes(el.name))_render();
   }
   if(_s.view==='settings'&&_s.editForm&&el.name)_s.editForm.data[el.name]=el.value;
@@ -474,37 +669,53 @@ function _onChange(e){
 
 function _onInput(e){
   const el=e.target;
+  if(el.id==='inventory-search'){
+    _s.search=el.value;
+    const tbody=document.getElementById('tbody');
+    if(tbody)tbody.innerHTML=_inventoryRows();
+    _syncSelectAll();
+    document.querySelector('[data-a="clear-filters"]').disabled=!_hasFilters();
+    return;
+  }
   if(el.classList.contains('sf')){
     _s.colFilters[el.dataset.col]=el.value;
     const tbody=document.getElementById('tbody');
     if(tbody)tbody.innerHTML=_inventoryRows();
+    _syncSelectAll();
+    document.querySelector('[data-a="clear-filters"]').disabled=!_hasFilters();
     return;
   }
-  if(_s.view==='add'&&el.name)_s.form[el.name]=el.value;
+  if(_s.view==='add'&&el.name){_s.form[el.name]=el.value;_unfill(el)}
   if(_s.view==='settings'&&_s.editForm&&el.name)_s.editForm.data[el.name]=el.value;
 }
 
 function _onSubmit(e){
-  if(e.target.id==='add-form') _submitAdd();
+  if(e.target.id==='add-form'){
+    // Enter in the EAN field (hand scanners send it) looks the product up instead of saving.
+    if(document.activeElement?.name==='gtin'){_s.form.gtin=document.activeElement.value;_lookupGtin();return}
+    _submitAdd(e.submitter?.value==='print');
+  }
   if(e.target.id==='wd-form')  _lookupWithdraw();
   if(e.target.id==='edit-form')_submitEdit();
+  if(e.target.id==='bulk-edit-form')_submitBulkEdit(e.target);
 }
 
 // ── Navigation ────────────────────────────────────────────────────────────
 function _toHA(){
   try{
-    parent.history.pushState(null,'','/lovelace');
+    parent.history.pushState(null,'','/freezekeeper');
     parent.dispatchEvent(new CustomEvent('location-changed',{bubbles:true,detail:{replace:false}}));
   }catch{
-    try{parent.location.href='/lovelace'}catch{location.href='/lovelace'}
+    try{parent.location.href='/freezekeeper'}catch{location.href='/freezekeeper'}
   }
 }
 
 function _nav(view,filter){
+  _closeScanner();
   _s.view=view;_s.error=null;
   if(filter)_s.filter=filter;
   if(view==='withdraw'){_s.withdrawEntry=null;_s.withdrawInput='';}
-  if(view==='add')_s.form=_emptyForm();
+  if(view==='add'){_s.form=_emptyForm();_s.gtinInfo=null;_s.gtinLooked='';_s.filled=[];_s.focus='gtin'}
   if(view==='settings')_s.editForm=null;
   _render();
 }
@@ -516,11 +727,79 @@ function _sort(col){
 }
 
 function _toggleExpand(id){_s.expandedId=_s.expandedId===id?null:id;_render()}
-function _toggleAll(checked){const e=_filtered();if(checked)e.forEach(e=>_s.selectedIds.add(e.id));else _s.selectedIds.clear();_render()}
+function _toggleAll(checked){for(const e of _filtered())checked?_s.selectedIds.add(e.id):_s.selectedIds.delete(e.id);_render()}
+function _syncSelectAll(){
+  const box=document.getElementById('ca');if(!box)return;
+  const entries=_filtered(),selected=entries.filter(e=>_s.selectedIds.has(e.id)).length;
+  box.checked=entries.length>0&&selected===entries.length;
+  box.indeterminate=selected>0&&selected<entries.length;
+  box.disabled=entries.length===0;
+}
+async function _showLabels(ids,print=false){
+  await _showLabelUrls(ids.map(id=>(_d.entries||[]).find(e=>e.id===id)?.label_url),print);
+}
+async function _showLabelUrls(urls,print=false){
+  if(!urls.length||urls.some(u=>!u)){
+    _s.printMsg={text:'Für mindestens einen Eintrag fehlt das Etikett.',ok:false};_render();return;
+  }
+  _s.labelUrls=urls;
+  _render();
+  if(!print)return;
+  const images=[...document.querySelectorAll('.label-preview img')];
+  await Promise.all(images.map(img=>img.complete?Promise.resolve():new Promise(resolve=>{img.onload=resolve;img.onerror=resolve})));
+  if(images.some(img=>!img.naturalWidth)){
+    _s.printMsg={text:'Ein Etikett konnte nicht geladen werden.',ok:false};_render();return;
+  }
+  window.print();
+}
+async function _withdrawSelected(){
+  const ids=[..._s.selectedIds];
+  if(!ids.length||_s.loading||!confirm(`${ids.length} ausgewählte Einträge wirklich entnehmen?`))return;
+  _s.loading=true;_render();
+  const errors=[];
+  for(const id of ids){
+    try{await _callSvc('withdraw',{id});_s.selectedIds.delete(id)}
+    catch(err){errors.push(`${id}: ${_errText(err)}`)}
+  }
+  await _load();
+  _s.loading=false;
+  _s.printMsg={text:errors.length?`Entnahme fehlgeschlagen: ${errors.join('; ')}`:`${ids.length} Einträge entnommen`,ok:!errors.length};
+  _render();
+}
 function _openWithdrawById(id){const e=(_d.entries||[]).find(e=>e.id===id);if(e){_s.withdrawEntry=e;_s.view='withdraw';_s.error=null;_render();}}
 
 // ── Actions ───────────────────────────────────────────────────────────────
-async function _submitAdd(){
+function _openBulkEdit(rowId=null){
+  _s.editRowId=rowId;_s.bulkEditOpen=true;_render();
+  document.querySelector('#bulk-edit-form [name="freezer_unit"]')?.focus();
+}
+async function _submitBulkEdit(form){
+  if(_s.loading)return;
+  const editingRow=_s.editRowId!==null;
+  const ids=editingRow?[_s.editRowId]:[..._s.selectedIds];
+  const changes={};
+  const error=form.querySelector('#bulk-edit-error');
+  for(const [key,value] of new FormData(form))if(value.trim()){
+    if(key==='frozen_date'){
+      changes[key]=_parseGermanDate(value.trim());
+      if(!changes[key]){error.textContent='Bitte ein gültiges Datum im Format TT.MM.JJJJ eingeben.';error.hidden=false;return}
+    }else changes[key]=key==='portions'?Number(value):value.trim();
+  }
+  if(!ids.length||!Object.keys(changes).length){error.textContent='Bitte mindestens ein Feld ausfüllen.';error.hidden=false;return}
+  const buttons=[...form.querySelectorAll('button')];
+  _s.loading=true;buttons.forEach(button=>button.disabled=true);
+  try{
+    const response=await _callSvcData('update_entries',{ids,...changes});
+    if(response?.entries?.length!==ids.length)throw new Error('Änderung konnte nicht bestätigt werden.');
+    _s.bulkEditOpen=false;_s.editRowId=null;if(!editingRow)_s.selectedIds.clear();_s.loading=false;
+    await _load();
+    _s.printMsg={text:`${ids.length} ${ids.length===1?'Eintrag':'Einträge'} geändert`,ok:true};_render();
+  }catch(err){
+    _s.loading=false;buttons.forEach(button=>button.disabled=false);
+    error.textContent=_errText(err);error.hidden=false;
+  }
+}
+async function _submitAdd(printNow=false){
   const f=_s.form;
   if(!f.description||!f.category_id||!f.freezer_unit){_s.error='Bitte alle Pflichtfelder ausfüllen.';_render();return}
   _s.loading=true;_s.error=null;_render();
@@ -530,16 +809,33 @@ async function _submitAdd(){
       description:f.description,category_id:f.category_id,
       portions:parseInt(f.portions),package_total:parseInt(f.package_total),
       freezer_unit:f.freezer_unit,frozen_date:f.frozen_date,
+      ...(f.gtin.replace(/\D/g,'')?{gtin:f.gtin.replace(/\D/g,'')}:{}),
     });
-    const ids=(res?.entries||[]).map(e=>e.id).filter(Number.isInteger);
+    const created=(res?.entries||[]).filter(e=>Number.isInteger(e.id));
     _s.filter='all';
+    _s.loading=false;
     _nav('inventory');
+    // Print before reloading so a re-render can't swap the preview images mid-print.
+    if(printNow&&created.length)await _printLabels(created);
+    else _flash(`✓ ${created.length} ${created.length===1?'Eintrag':'Einträge'} gespeichert`);
     _reload();
-    // Print via the same proven REST path as the reprint button
-    if(ids.length)await _callPrint(ids);
+    return;
   }catch(err){_s.error=String(err.message||err);}
   _s.loading=false;_render();
 }
+// Sends freshly saved entries to the configured label output (get_config.label_output).
+// New outputs (e.g. "ipp") get their own case here.
+async function _printLabels(entries){
+  const ids=entries.map(e=>e.id),urls=entries.map(e=>e.label_url);
+  switch(_d.label_output){
+    case 'brother':
+      if(await _callPrint(ids))return;
+      // fall through: direct print failed, show the browser preview instead
+    default:
+      await _showLabelUrls(urls,true);
+  }
+}
+function _flash(text){_s.printMsg={text,ok:true};_render();setTimeout(()=>{_s.printMsg=null;_render()},4000)}
 
 async function _submitEdit(){
   const ef=_s.editForm;if(!ef)return;
@@ -579,6 +875,157 @@ async function _deleteUnit(id){
   if(!confirm(`Gefriereinheit „${unit?unit.name:id}" löschen?`))return;
   try{await _callSvc('delete_freezer_unit',{id});_reload();}
   catch(err){_s.error=String(err.message||err);_render();}
+}
+
+// ── EAN / Barcode ─────────────────────────────────────────────────────────
+const GTIN_FIELDS=['description','category_id','portions','freezer_unit'];
+function _unfill(el){
+  if(!_s.filled.includes(el.name))return;
+  _s.filled=_s.filled.filter(k=>k!==el.name);
+  el.classList.remove('filled');
+}
+async function _lookupGtin(){
+  const f=_s.form,gtin=(f.gtin||'').replace(/\D/g,'');
+  if(gtin===_s.gtinLooked)return;
+  // A new EAN replaces whatever the previous lookup filled in.
+  const blank=_emptyForm();
+  for(const k of _s.filled)f[k]=blank[k];
+  _s.filled=[];_s.gtinLooked=gtin;
+  if(!gtin){_s.gtinInfo=null;_render();return}
+  if(gtin.length<8||gtin.length>14){_s.gtinInfo={ok:false,text:'EAN: 8 bis 14 Ziffern'};_s.focus='gtin';_render();return}
+  f.gtin=gtin;
+  _s.gtinInfo={ok:false,text:'Suche …'};_render();
+  let res;
+  try{res=await _callSvcData('lookup_gtin',{gtin})}
+  catch(err){res={source:'error',error:String(err.message||err)}}
+  if(_s.view!=='add'||_s.form!==f||f.gtin!==gtin)return;
+  const set=(k,v)=>{
+    if(v==null||v==='')return;
+    if(k==='category_id'&&!(_d.categories||[]).some(c=>c.id===v))return;
+    if(k==='freezer_unit'&&!(_d.freezer_units||[]).some(u=>u.id===v))return;
+    const empty=k==='portions'?String(f.portions)===String(blank.portions):!f[k];
+    if(!empty)return;
+    f[k]=v;_s.filled.push(k);
+  };
+  const src=res?.source;
+  if(src==='entry'){
+    for(const k of GTIN_FIELDS)set(k,res[k]);
+    _s.gtinInfo={ok:true,text:`✓ Aus eigenem Eintrag vom ${String(res.entry_date||'').split('-').reverse().join('.')}`};
+  }else if(src==='openfoodfacts'){
+    set('description',res.description);
+    _s.gtinInfo={ok:true,text:'✓ Open Food Facts'};
+  }else if(src==='error'){
+    _s.gtinInfo={ok:false,text:'Open Food Facts nicht erreichbar'};
+  }else{
+    _s.gtinInfo={ok:false,text:'Kein Produkt gefunden'};
+  }
+  _s.focus=['description','category_id','freezer_unit'].find(k=>!f[k])||null;
+  _render();
+}
+
+let _scan=null;
+function _scanMsg(text){_s.gtinInfo={ok:false,text};_render()}
+// The panel runs in HA's sandboxed iframe, where the camera is blocked. Run the
+// scanner in the (same-origin) HA window instead, falling back to this window.
+function _scanWin(){try{return window.parent.document?window.parent:window}catch{return window}}
+async function _openScanner(){
+  if(_scan)return;
+  const W=_scanWin(),D=W.document;
+  if(!('BarcodeDetector' in W))return _scanMsg('Kamera-Scan wird von diesem Browser nicht unterstützt. Hand-Scanner oder Nummer eintippen.');
+  if(!W.navigator.mediaDevices?.getUserMedia)return _scanMsg('Kamera nur über HTTPS oder localhost verfügbar.');
+  let formats=[];
+  try{const sup=await W.BarcodeDetector.getSupportedFormats();formats=['ean_13','ean_8','upc_a','upc_e'].filter(x=>sup.includes(x))}catch{}
+  if(!formats.length)return _scanMsg('Dieser Browser erkennt keine EAN-Barcodes.');
+  const box=D.createElement('div');
+  box.style.cssText='position:fixed;inset:0;z-index:10000;background:#000d;display:grid;place-items:center;padding:16px;font-family:system-ui,sans-serif';
+  box.innerHTML=`<div style="width:min(480px,100%);display:grid;gap:10px;background:#1e293b;padding:12px;border-radius:8px">
+    <video playsinline muted style="width:100%;max-height:60vh;object-fit:cover;border-radius:6px;background:#000"></video>
+    <p style="margin:0;font-size:12px;color:#94a3b8;text-align:center">Warte auf Kamera-Freigabe … (ggf. in der Adressleiste erlauben)</p>
+    <button type="button" style="padding:6px 12px;border-radius:5px;border:1px solid #334155;background:none;color:#94a3b8;cursor:pointer;font-size:12px">✕ Abbrechen</button></div>`;
+  const onKey=e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();_closeScanner()}};
+  box.querySelector('button').addEventListener('click',_closeScanner);
+  D.addEventListener('keydown',onKey,true);
+  D.body.appendChild(box);
+  const scan=_scan={box,stream:null,timer:null,off:()=>D.removeEventListener('keydown',onKey,true)};
+  const msg=box.querySelector('p');
+  const status=(text,error)=>{msg.textContent=text;msg.style.color=error?'#f87171':'#94a3b8'};
+  try{
+    scan.stream=await W.navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});
+  }catch(err){
+    if(_scan!==scan)return;
+    // Keep the overlay open so the user sees why the camera stays black.
+    const hint={
+      NotAllowedError:'Kamera blockiert: im Schloss-Symbol der Adressleiste erlauben (macOS: Systemeinstellungen > Datenschutz & Sicherheit > Kamera > Chrome).',
+      NotFoundError:'Keine Kamera gefunden.',
+      NotReadableError:'Kamera wird von einer anderen App benutzt.',
+      OverconstrainedError:'Keine passende Kamera gefunden.',
+    }[err.name]||'Kamera nicht verfügbar.';
+    status(`${hint} (${err.name}: ${err.message})`,true);
+    return;
+  }
+  if(_scan!==scan){scan.stream.getTracks().forEach(t=>t.stop());return}
+  const video=box.querySelector('video');
+  const stop=()=>{scan.stream?.getTracks().forEach(t=>t.stop());scan.stream=null};
+  const useCam=async id=>{
+    stop();
+    let s;
+    try{s=await W.navigator.mediaDevices.getUserMedia({video:{deviceId:{exact:id}},audio:false})}
+    catch(err){status(`Kamera startet nicht (${err.name}: ${err.message})`,true);return false}
+    if(_scan!==scan){s.getTracks().forEach(t=>t.stop());return false}
+    stop();scan.stream=s;return true;
+  };
+  const play=async()=>{
+    video.srcObject=scan.stream;
+    try{await video.play();status('Barcode in die Kamera halten')}
+    catch(err){status(`Video startet nicht (${err.name}: ${err.message})`,true)}
+  };
+  // Chrome may default to a virtual camera without a feed (Insta360, OBS …); labels are only readable after permission.
+  let cams=[];
+  try{cams=(await W.navigator.mediaDevices.enumerateDevices()).filter(d=>d.kind==='videoinput')}catch{}
+  if(_scan!==scan)return;
+  const cur=scan.stream.getVideoTracks()[0]?.getSettings().deviceId;
+  let saved=null;try{saved=localStorage.getItem('fk_camera')}catch{}
+  const real=cams.filter(c=>!/virtual|obs|elgato|insta360|camo|snap|ndi/i.test(c.label));
+  const pick=(cams.find(c=>c.deviceId===saved)||real.find(c=>/facetime|built-in|integrated|back|rück|environment/i.test(c.label))||real[0])?.deviceId||cur;
+  if(pick&&pick!==cur)await useCam(pick);
+  if(_scan!==scan)return;
+  if(cams.length>1){
+    const sel=D.createElement('select');
+    sel.setAttribute('aria-label','Kamera');
+    sel.style.cssText='width:100%;padding:6px 8px;border-radius:5px;border:1px solid #334155;background:#0f172a;color:#f1f5f9;font-size:13px';
+    for(const c of cams)sel.add(new Option(c.label||`Kamera ${sel.length+1}`,c.deviceId));
+    sel.value=pick||cur||'';
+    sel.addEventListener('change',async()=>{
+      try{localStorage.setItem('fk_camera',sel.value)}catch{}
+      status('Kamera wird gewechselt …');
+      if(await useCam(sel.value))await play();
+    });
+    msg.before(sel);
+  }
+  if(scan.stream)await play();
+  const detector=new W.BarcodeDetector({formats});
+  const tick=async()=>{
+    if(_scan!==scan)return;
+    try{
+      const hit=(await detector.detect(video)).find(c=>/^\d{8,14}$/.test(c.rawValue));
+      if(hit&&_scan===scan){
+        _closeScanner();
+        _s.form.gtin=hit.rawValue;
+        _lookupGtin();
+        return;
+      }
+    }catch{}
+    scan.timer=setTimeout(tick,150);
+  };
+  tick();
+}
+function _closeScanner(){
+  if(!_scan)return;
+  clearTimeout(_scan.timer);
+  _scan.stream?.getTracks().forEach(t=>t.stop());
+  _scan.off();
+  _scan.box.remove();
+  _scan=null;
 }
 
 function _lookupWithdraw(){
@@ -626,6 +1073,10 @@ function _errText(err){
 }
 
 async function _callPrint(ids){
+  if(!_d.printer_configured){
+    _s.printMsg={text:'Kein Drucker für den Direktdruck eingerichtet. Nutze „Drucken“ für den normalen Druckdialog.',ok:false};
+    _render();return false;
+  }
   _s.printMsg={text:'🖨 Drucke …',ok:true};
   _render();
   try{
@@ -633,9 +1084,11 @@ async function _callPrint(ids){
     _s.printMsg={text:`✓ ${ids.length} Etikett(en) an Drucker gesendet`,ok:true};
     _render();
     setTimeout(()=>{_s.printMsg=null;_render();},4000);
+    return true;
   }catch(err){
     _s.printMsg={text:'⚠ Druckfehler: '+_errText(err),ok:false};
     _render();
+    return false;
   }
 }
 
@@ -644,6 +1097,8 @@ function _filtered(){
   const{filter,sortCol,sortDir,colFilters}=_s;
   const cats=_d.categories||[],units=_d.freezer_units||[];
   if(filter!=='all')list=list.filter(e=>e.traffic_light===filter);
+  const search=_s.search.trim().toLocaleLowerCase('de');
+  if(search)list=list.filter(e=>e.description.toLocaleLowerCase('de').includes(search));
   for(const[col,val]of Object.entries(colFilters)){
     if(!val)continue;const q=val.toLowerCase();
     list=list.filter(e=>{
@@ -651,8 +1106,9 @@ function _filtered(){
       if(col==='description') return e.description.toLowerCase().includes(q);
       if(col==='category_id') return((cats.find(c=>c.id===e.category_id)||{}).name||'').toLowerCase().includes(q);
       if(col==='freezer_unit')return((units.find(u=>u.id===e.freezer_unit)||{}).name||'').toLowerCase().includes(q);
-      if(col==='mhd_min')     return(e.mhd_min+e.mhd_max).includes(q);
-      if(col==='traffic_light')return e.traffic_light.startsWith(q);
+      if(col==='mhd_min')     return _fmtS(e.mhd_min).includes(q);
+      if(['frozen_date','created_at','updated_at'].includes(col))return _fmtS(e[col]?.slice(0,10)).includes(q);
+      if(col==='traffic_light')return e.traffic_light===q;
       if(col==='portions')    return String(e.portions).includes(q);
       return true;
     });
@@ -668,8 +1124,14 @@ function _filtered(){
 // ── Start ─────────────────────────────────────────────────────────────────
 document.addEventListener('DOMContentLoaded',_init);
 document.addEventListener('click',_onClick);
+document.addEventListener('contextmenu',_onContextMenu);
+document.addEventListener('keydown',_onKeyDown);
+document.addEventListener('scroll',_closeContextMenu,true);
+window.addEventListener('blur',()=>{if(_s.columnsOpen){_s.columnsOpen=false;_render()}});
 document.addEventListener('change',_onChange);
 document.addEventListener('input',_onInput);
+// Select the EAN on focus so the next scan replaces it instead of appending.
+document.addEventListener('focusin',e=>{if(e.target.name==='gtin')e.target.select()});
 document.addEventListener('submit',e=>{e.preventDefault();_onSubmit(e)});
 </script>
 </body>

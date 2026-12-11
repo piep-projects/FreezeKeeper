@@ -7,7 +7,8 @@
           "printer_url": "Drucker-URL",
           "label_type": "Etikettenbreite",
           "print_1d_barcode": "1D-Barcode drucken (für Handscanner)",
-          "ha_url": "Home Assistant Basis-URL (optional)"
+          "ha_url": "Home Assistant Basis-URL (optional)",
+          "label_output": "Etiketten-Ausgabe"
         }
       },
       "user": {
@@ -17,7 +18,8 @@
           "printer_url": "Drucker-URL",
           "label_type": "Etikettenbreite",
           "print_1d_barcode": "1D-Barcode drucken (für Handscanner)",
-          "ha_url": "Home Assistant Basis-URL (optional)"
+          "ha_url": "Home Assistant Basis-URL (optional)",
+          "label_output": "Etiketten-Ausgabe"
         },
         "data_description": {
           "printer_url": "z. B. tcp://192.168.1.100 oder usb://0x04f9:0x209b/000M6Z401370",
@@ -38,7 +40,8 @@
           "printer_url": "Drucker-URL",
           "label_type": "Etikettenbreite",
           "print_1d_barcode": "1D-Barcode drucken (für Handscanner)",
-          "ha_url": "Home Assistant Basis-URL (optional)"
+          "ha_url": "Home Assistant Basis-URL (optional)",
+          "label_output": "Etiketten-Ausgabe"
         }
       }
     }

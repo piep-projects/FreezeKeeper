@@ -1,6 +1,38 @@
+update_entries:
+  name: Einträge bearbeiten
+  description: Ändert angegebene Felder für mehrere aktive Einträge gemeinsam.
+  fields:
+    ids:
+      name: Eintrags-IDs
+      required: true
+      selector:
+        object:
+    description:
+      name: Beschreibung
+      selector:
+        text:
+    category_id:
+      name: Kategorie-ID
+      selector:
+        text:
+    portions:
+      name: Portionen
+      selector:
+        number:
+          min: 1
+          max: 100
+    freezer_unit:
+      name: Gefriereinheit-ID
+      selector:
+        text:
+    frozen_date:
+      name: Einfrierdatum
+      selector:
+        date:
+
 add_entries:
   name: Einträge hinzufügen
-  description: Friert Lebensmittel ein und legt Datensätze an (ein Eintrag pro Packung).
+  description: Legt Einträge für einzulagernde Lebensmittel an.
   fields:
     description:
       name: Beschreibung
@@ -18,7 +50,7 @@ add_entries:
         text:
     portions:
       name: Portionen
-      description: Anzahl Portionen pro Packung
+      description: Portionen je Eintrag
       required: true
       example: 4
       selector:
@@ -26,8 +58,8 @@ add_entries:
           min: 1
           max: 100
     package_total:
-      name: Anzahl Packungen
-      description: Wie viele gleichartige Packungen werden eingefroren
+      name: Anzahl Einträge
+      description: Wie viele gleichartige Einträge angelegt werden
       required: true
       example: 3
       selector:
@@ -46,6 +78,25 @@ add_entries:
       description: ISO-Datum (JJJJ-MM-TT), Standard ist heute
       required: false
       example: "2026-05-11"
+      selector:
+        text:
+    gtin:
+      name: EAN / Barcode
+      description: Produktnummer (EAN-13, EAN-8, UPC), wird mit jedem Eintrag gespeichert
+      required: false
+      example: "4008400404127"
+      selector:
+        text:
+
+lookup_gtin:
+  name: EAN abfragen
+  description: Sucht zuerst den letzten eigenen Eintrag mit dieser EAN, dann bei Open Food Facts.
+  fields:
+    gtin:
+      name: EAN / Barcode
+      description: Produktnummer (EAN-13, EAN-8, UPC)
+      required: true
+      example: "4008400404127"
       selector:
         text:
 

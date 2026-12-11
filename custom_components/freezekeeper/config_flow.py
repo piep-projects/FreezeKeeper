@@ -9,18 +9,23 @@ from homeassistant.core import callback
 
 from .const import (
     CONF_HA_URL,
+    CONF_LABEL_OUTPUT,
     CONF_LABEL_TYPE,
     CONF_PRINT_1D_BARCODE,
     CONF_PRINTER_URL,
     DEFAULT_LABEL_TYPE,
     DEFAULT_PRINT_1D_BARCODE,
     DOMAIN,
+    LABEL_OUTPUTS,
 )
 
 LABEL_TYPES = {"62": "62 mm – DK-22205 (Endlos)", "62red": "62 mm – DK-22251 (Endlos, 2-farbig)"}
+LABEL_OUTPUT_NAMES = dict(zip(LABEL_OUTPUTS, ["Browser", "Brother QL"]))
 
 _SCHEMA = vol.Schema({
-    vol.Required(CONF_PRINTER_URL): str,
+    # No default: unset resolves in get_config (brother if printer URL, else browser).
+    vol.Optional(CONF_LABEL_OUTPUT): vol.In(LABEL_OUTPUT_NAMES),
+    vol.Optional(CONF_PRINTER_URL, default=""): str,
     vol.Optional(CONF_LABEL_TYPE, default=DEFAULT_LABEL_TYPE): vol.In(LABEL_TYPES),
     vol.Optional(CONF_PRINT_1D_BARCODE, default=DEFAULT_PRINT_1D_BARCODE): bool,
     vol.Optional(CONF_HA_URL, default=""): str,

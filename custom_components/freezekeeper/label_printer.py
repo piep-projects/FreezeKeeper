@@ -1,9 +1,13 @@
 from __future__ import annotations
 
 import io
+import hmac
 import logging
 import os
+import tempfile
 from datetime import date
+from hashlib import sha256
+from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
@@ -159,7 +163,10 @@ def build_label_image(
 
     draw.text((26,  table_y + 44), entry.frozen_date.strftime("%d/%m/%y"), fill="black", font=font_val)
     draw.text((198, table_y + 44), str(entry.portions),                    fill="black", font=font_val)
-    draw.text((288, table_y + 44), category_name,                          fill="black", font=font_val)
+    cat_x, cat_y = 288, table_y + 44
+    cat_cell = Image.new("RGB", (W - PADDING - 2 - cat_x, table_bot - 2 - cat_y), "white")
+    ImageDraw.Draw(cat_cell).text((0, 0), category_name, fill="black", font=font_val)
+    img.paste(cat_cell, (cat_x, cat_y))
 
     # ── Separator (Rahmenbreite) ─────────────────────────────
     draw.line([(4, sep_y), (W - 4, sep_y)], fill="black", width=2)
@@ -177,6 +184,52 @@ def build_label_image(
     img.paste(qr_img, (W - PADDING - qr_size, sep_y + 9))
 
     return img
+
+
+def ensure_label_images(
+    entries: list[FreezeEntry],
+    categories: dict[str, FreezeCategory],
+    freezer_units: dict[str, object],
+    label_dir: Path,
+    webhook_base_url: str,
+    webhook_id: str,
+) -> dict[int, str]:
+    """Keep one printable PNG per package and return its direct URL."""
+    if not webhook_id:
+        raise ValueError("FreezeKeeper webhook ID fehlt")
+    label_dir.mkdir(parents=True, exist_ok=True)
+    urls: dict[int, str] = {}
+    for entry in entries:
+        category = categories.get(entry.category_id)
+        unit = freezer_units.get(entry.freezer_unit)
+        qr_url = f"{webhook_base_url}?id={entry.id}" if webhook_base_url else f"/api/webhook/{webhook_id}?id={entry.id}"
+        label_data = "\0".join(str(value) for value in (
+            entry.id, entry.description, category.name if category else entry.category_id,
+            unit.name if unit else entry.freezer_unit, entry.portions, entry.frozen_date,
+            entry.mhd_min, entry.mhd_max, qr_url,
+        ))
+        # A content-based URL keeps older labels printable after an entry changes.
+        name_hash = hmac.new(webhook_id.encode(), label_data.encode(), sha256).hexdigest()[:24]
+        name = f"{entry.id:06d}-{name_hash}-v3.png"
+        path = label_dir / name
+        if not path.exists():
+            image = build_label_image(
+                entry,
+                category.name if category else entry.category_id,
+                unit.name if unit else entry.freezer_unit,
+                qr_url,
+            )
+            temp_name = None
+            try:
+                with tempfile.NamedTemporaryFile(dir=label_dir, prefix=".label-", suffix=".png", delete=False) as temp:
+                    temp_name = temp.name
+                    image.save(temp, format="PNG")
+                os.replace(temp_name, path)
+            finally:
+                if temp_name and os.path.exists(temp_name):
+                    os.unlink(temp_name)
+        urls[entry.id] = f"/local/freezekeeper-labels/{name}"
+    return urls
 
 
 def _build_barcode(entry_id: int) -> Image.Image:

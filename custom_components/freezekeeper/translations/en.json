@@ -7,7 +7,8 @@
           "printer_url": "Printer URL",
           "label_type": "Label width",
           "print_1d_barcode": "Print 1D barcode (for handheld scanner)",
-          "ha_url": "Home Assistant base URL (optional)"
+          "ha_url": "Home Assistant base URL (optional)",
+          "label_output": "Label output"
         }
       },
       "user": {
@@ -17,7 +18,8 @@
           "printer_url": "Printer URL",
           "label_type": "Label width",
           "print_1d_barcode": "Print 1D barcode (for handheld scanner)",
-          "ha_url": "Home Assistant base URL (optional)"
+          "ha_url": "Home Assistant base URL (optional)",
+          "label_output": "Label output"
         },
         "data_description": {
           "printer_url": "e.g. tcp://192.168.1.100 or usb://0x04f9:0x209b/000M6Z401370",
@@ -38,7 +40,8 @@
           "printer_url": "Printer URL",
           "label_type": "Label width",
           "print_1d_barcode": "Print 1D barcode (for handheld scanner)",
-          "ha_url": "Home Assistant base URL (optional)"
+          "ha_url": "Home Assistant base URL (optional)",
+          "label_output": "Label output"
         }
       }
     }
