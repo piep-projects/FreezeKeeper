@@ -80,6 +80,25 @@ add_entries:
       example: "2026-05-11"
       selector:
         text:
+    gtin:
+      name: EAN / Barcode
+      description: Produktnummer (EAN-13, EAN-8, UPC), wird mit jedem Eintrag gespeichert
+      required: false
+      example: "4008400404127"
+      selector:
+        text:
+
+lookup_gtin:
+  name: EAN abfragen
+  description: Sucht zuerst den letzten eigenen Eintrag mit dieser EAN, dann bei Open Food Facts.
+  fields:
+    gtin:
+      name: EAN / Barcode
+      description: Produktnummer (EAN-13, EAN-8, UPC)
+      required: true
+      example: "4008400404127"
+      selector:
+        text:
 
 withdraw:
   name: Entnahme buchen

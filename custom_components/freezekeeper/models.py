@@ -67,6 +67,8 @@ class FreezeEntry:
     created_at: datetime
     updated_at: datetime | None = None
     withdrawn_at: datetime | None = None
+    # Product number (EAN-13, EAN-8, UPC) as text; shown as "EAN / Barcode".
+    gtin: str | None = None
 
     def traffic_light(self) -> TrafficLight:
         today = date.today()
@@ -93,6 +95,7 @@ class FreezeEntry:
             "created_at": self.created_at.isoformat(),
             "updated_at": self.updated_at.isoformat() if self.updated_at else None,
             "withdrawn_at": self.withdrawn_at.isoformat() if self.withdrawn_at else None,
+            "gtin": self.gtin,
         }
 
     @classmethod
@@ -112,4 +115,5 @@ class FreezeEntry:
             created_at=datetime.fromisoformat(data["created_at"]),
             updated_at=datetime.fromisoformat(data["updated_at"]) if data.get("updated_at") else None,
             withdrawn_at=datetime.fromisoformat(data["withdrawn_at"]) if data.get("withdrawn_at") else None,
+            gtin=data.get("gtin") or None,
         )

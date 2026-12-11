@@ -25,6 +25,7 @@ from .const import (
     DOMAIN,
     PLATFORMS,
 )
+from .barcode_lookup import async_lookup_gtin, normalize_gtin
 from .label_printer import ensure_label_images
 from .models import FreezeCategory, FreezeEntry, FreezerUnit
 from .store import FreezeKeeperStore
@@ -73,7 +74,7 @@ _VERSION    = json.loads((Path(__file__).parent / "manifest.json").read_text()).
 _CARD_JS    = "freezekeeper-card.js"
 _PANEL_HTML = "freezekeeper-panel.html"
 _CARD_URL   = f"/local/{_CARD_JS}?v={_VERSION}"
-_PANEL_URL  = f"/local/{_PANEL_HTML}?v={_VERSION}-inventory2"
+_PANEL_URL  = f"/local/{_PANEL_HTML}?v={_VERSION}-barcode4"
 
 
 def _deploy_file(src: Path, dst: Path) -> bool:
@@ -243,6 +244,10 @@ def _register_services(hass: HomeAssistant, store: FreezeKeeperStore) -> None:
     async def add_entries(call: ServiceCall) -> dict:
         frozen_date_raw: str | None = call.data.get("frozen_date")
         frozen_date = date.fromisoformat(frozen_date_raw) if frozen_date_raw else date.today()
+        gtin_raw: str = (call.data.get("gtin") or "").strip()
+        gtin = normalize_gtin(gtin_raw) if gtin_raw else None
+        if gtin_raw and gtin is None:
+            raise ServiceValidationError("Ungültige EAN: 8 bis 14 Ziffern erwartet.")
         entries = await store.async_add_entries(
             description=call.data["description"],
             category_id=call.data["category_id"],
@@ -250,8 +255,15 @@ def _register_services(hass: HomeAssistant, store: FreezeKeeperStore) -> None:
             package_total=int(call.data["package_total"]),
             freezer_unit=call.data["freezer_unit"],
             frozen_date=frozen_date,
+            gtin=gtin,
         )
         return {"entries": await labelled_entries(entries)}
+
+    async def lookup_gtin(call: ServiceCall) -> dict:
+        gtin = normalize_gtin(call.data["gtin"])
+        if gtin is None:
+            raise ServiceValidationError("Ungültige EAN: 8 bis 14 Ziffern erwartet.")
+        return await async_lookup_gtin(hass, store, gtin, _VERSION)
 
     async def update_entries(call: ServiceCall) -> dict:
         changes = {key: call.data[key] for key in (
@@ -330,8 +342,14 @@ def _register_services(hass: HomeAssistant, store: FreezeKeeperStore) -> None:
             vol.Required("package_total"): vol.Coerce(int),
             vol.Required("freezer_unit"): cv.string,
             vol.Optional("frozen_date"): cv.string,
+            vol.Optional("gtin"): cv.string,
         }),
         supports_response=SupportsResponse.OPTIONAL,
+    )
+    hass.services.async_register(
+        DOMAIN, "lookup_gtin", lookup_gtin,
+        schema=vol.Schema({vol.Required("gtin"): cv.string}),
+        supports_response=SupportsResponse.ONLY,
     )
     hass.services.async_register(
         DOMAIN, "update_entries", update_entries,

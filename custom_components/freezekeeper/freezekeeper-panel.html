@@ -64,6 +64,9 @@ input,select{padding:8px 10px;border-radius:6px;border:1px solid #334155;
 input:focus,select:focus{outline:2px solid #0ea5e9;border-color:transparent}
 .r2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .ir{display:flex;gap:8px}.ir input{flex:1}
+.filled{border-color:#22c55e!important;box-shadow:0 0 0 1px #22c55e55}
+.src{margin-top:-6px;padding:6px 10px;border-radius:6px;font-size:12px;background:#22c55e1a;border:1px solid #22c55e35;color:#4ade80}
+.src.none{color:#94a3b8;background:#33415540;border-color:#334155}
 .mhd{padding:8px 12px;border-radius:6px;background:#22c55e1a;border:1px solid #22c55e35;color:#4ade80;font-size:13px}
 .err{padding:8px 12px;border-radius:6px;background:#ef44441a;border:1px solid #ef444435;color:#f87171;font-size:13px}
 .pmsg{padding:8px 12px;border-radius:6px;font-size:13px;margin:6px 16px 0;
@@ -147,7 +150,7 @@ function _statusCell(e){
 function _fmtD(d){return`${String(d.getDate()).padStart(2,'0')}.${String(d.getMonth()+1).padStart(2,'0')}.${d.getFullYear()}`}
 function _addDays(d,n){const r=new Date(d);r.setDate(r.getDate()+n);return r}
 function _wdRow(l,v){return`<div class="wdr"><span>${l}</span><span>${_esc(String(v))}</span></div>`}
-function _emptyForm(){return{description:'',category_id:'',portions:1,package_total:1,freezer_unit:'',frozen_date:new Date().toISOString().slice(0,10)}}
+function _emptyForm(){return{gtin:'',description:'',category_id:'',portions:1,package_total:1,freezer_unit:'',frozen_date:new Date().toISOString().slice(0,10)}}
 function _toId(name){return name.toLowerCase().replace(/[äöüß]/g,c=>({ä:'ae',ö:'oe',ü:'ue',ß:'ss'}[c]||c)).replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'').slice(0,40)||'item_'+Date.now()}
 
 // ── Auth / API ────────────────────────────────────────────────────────────
@@ -221,7 +224,7 @@ const _s={
   view:'inventory',filter:'all',
   sortCol:'mhd_min',sortDir:'asc',
   colFilters:{},search:'',expandedId:null,selectedIds:new Set(),hiddenCols:[],columnsOpen:false,
-  form:_emptyForm(),withdrawInput:'',withdrawEntry:null,
+  form:_emptyForm(),gtinInfo:null,gtinLooked:'',filled:[],focus:null,withdrawInput:'',withdrawEntry:null,
   loading:false,error:null,printMsg:null,labelUrls:[],bulkEditOpen:false,editRowId:null,
   settingsTab:'categories',editForm:null,
 };
@@ -273,6 +276,7 @@ function _render(){
     v==='withdraw' ?_vWithdraw():
     v==='settings' ?_vSettings():'';
   if(v==='inventory')_syncSelectAll();
+  if(_s.focus){const el=app.querySelector(`[name="${_s.focus}"]`);_s.focus=null;el?.focus()}
 }
 
 // ── Inventory ─────────────────────────────────────────────────────────────
@@ -407,6 +411,9 @@ function _vAdd(){
   }
   const err=_s.error?`<div class="err">${_esc(_s.error)}</div>`:'';
   const pkg=parseInt(f.package_total)||1;
+  const fl=k=>_s.filled.includes(k)?' class="filled"':'';
+  const gi=_s.gtinInfo;
+  const src=gi?`<div class="src${gi.ok?'':' none'}">${_esc(gi.text)}</div>`:'';
   return`
     <div class="hdr">
       <button class="ibtn" data-a="to-inv">←</button>
@@ -414,18 +421,25 @@ function _vAdd(){
     </div>
     <div class="scrl"><form class="form" id="add-form">
       ${err}
+      <label>EAN / Barcode
+        <div class="ir">
+          <input name="gtin" inputmode="numeric" autocomplete="off" value="${_esc(f.gtin)}" placeholder="Scannen oder eintippen">
+          <button class="ibtn lg" type="button" data-a="scan-gtin" title="Mit Kamera scannen">📷</button>
+        </div>
+      </label>
+      ${src}
       <label>Beschreibung
-        <input name="description" value="${_esc(f.description)}" required placeholder="z. B. Kichererbsen-Curry">
+        <input name="description"${fl('description')} value="${_esc(f.description)}" required placeholder="z. B. Kichererbsen-Curry">
       </label>
       <label>Kategorie
-        <select name="category_id" required><option value="">– bitte wählen –</option>${catOpts}</select>
+        <select name="category_id"${fl('category_id')} required><option value="">– bitte wählen –</option>${catOpts}</select>
       </label>
       <div class="r2">
-        <label>Portionen<input name="portions" type="number" min="1" value="${f.portions}"></label>
+        <label>Portionen<input name="portions"${fl('portions')} type="number" min="1" value="${f.portions}"></label>
         <label>Einträge<input name="package_total" type="number" min="1" value="${pkg}"></label>
       </div>
       <label>Gefriereinheit
-        <select name="freezer_unit" required><option value="">– bitte wählen –</option>${unitOpts}</select>
+        <select name="freezer_unit"${fl('freezer_unit')} required><option value="">– bitte wählen –</option>${unitOpts}</select>
       </label>
       <label>Einfrierdatum
         <input name="frozen_date" type="date" value="${_esc(f.frozen_date)}">
@@ -448,6 +462,7 @@ function _vWithdraw(){
       ${_wdRow('Kategorie',cat)}${_wdRow('Einheit',e.freezer_unit)}
       ${_wdRow('Portionen',e.portions)}${_wdRow('Eingefroren',_fmtS(e.frozen_date))}
       ${_wdRow('MHD',_fmtS(e.mhd_min)+' – '+_fmtS(e.mhd_max))}${_wdRow('Status',tl)}
+      ${e.gtin?_wdRow('EAN',e.gtin):''}
     </div>
     <div class="fa">
       <button class="sbtn" data-a="confirm-wd" data-id="${e.id}">✓ Entnahme buchen</button>
@@ -535,6 +550,7 @@ function _vSettings(){
 function _closeContextMenu(){document.querySelector('.context-menu')?.remove()}
 function _onKeyDown(e){
   if(e.key!=='Escape')return;
+  if(_scan){_closeScanner();e.preventDefault();return}
   if(_s.bulkEditOpen&&_s.loading){e.preventDefault();return}
   if(_s.labelUrls.length){_s.labelUrls=[];_render()}
   else if(_s.bulkEditOpen){_s.bulkEditOpen=false;_s.editRowId=null;_render()}
@@ -614,6 +630,8 @@ function _onClick(e){
     case 'bulk-label':   _showLabels([..._s.selectedIds]);break;
     case 'label':        e.preventDefault();_showLabels([parseInt(id)]);break;
     case 'close-label':  _s.labelUrls=[];_render();break;
+    case 'scan-gtin':    _openScanner();break;
+    case 'close-scan':   _closeScanner();break;
     case 'scan-hint':    _s.printMsg={text:'Direktscan: Nutze die native Kamera-App, um den QR-Code zu scannen — die Entnahme wird automatisch gebucht.',ok:true};_render();setTimeout(()=>{_s.printMsg=null;_render();},5000);break;
   }
 }
@@ -627,8 +645,10 @@ function _onChange(e){
     try{localStorage.setItem(columnsKey,JSON.stringify(_s.hiddenCols))}catch{}
     _render();return;
   }
+  if(_s.view==='add'&&el.name==='gtin'){_s.form.gtin=el.value;_lookupGtin();return}
   if(_s.view==='add'&&el.name){
     _s.form[el.name]=el.value;
+    _unfill(el);
     if(['category_id','frozen_date','package_total'].includes(el.name))_render();
   }
   if(_s.view==='settings'&&_s.editForm&&el.name)_s.editForm.data[el.name]=el.value;
@@ -652,12 +672,16 @@ function _onInput(e){
     document.querySelector('[data-a="clear-filters"]').disabled=!_hasFilters();
     return;
   }
-  if(_s.view==='add'&&el.name)_s.form[el.name]=el.value;
+  if(_s.view==='add'&&el.name){_s.form[el.name]=el.value;_unfill(el)}
   if(_s.view==='settings'&&_s.editForm&&el.name)_s.editForm.data[el.name]=el.value;
 }
 
 function _onSubmit(e){
-  if(e.target.id==='add-form') _submitAdd(e.submitter?.value==='print');
+  if(e.target.id==='add-form'){
+    // Enter in the EAN field (hand scanners send it) looks the product up instead of saving.
+    if(document.activeElement?.name==='gtin'){_s.form.gtin=document.activeElement.value;_lookupGtin();return}
+    _submitAdd(e.submitter?.value==='print');
+  }
   if(e.target.id==='wd-form')  _lookupWithdraw();
   if(e.target.id==='edit-form')_submitEdit();
   if(e.target.id==='bulk-edit-form')_submitBulkEdit(e.target);
@@ -674,10 +698,11 @@ function _toHA(){
 }
 
 function _nav(view,filter){
+  _closeScanner();
   _s.view=view;_s.error=null;
   if(filter)_s.filter=filter;
   if(view==='withdraw'){_s.withdrawEntry=null;_s.withdrawInput='';}
-  if(view==='add')_s.form=_emptyForm();
+  if(view==='add'){_s.form=_emptyForm();_s.gtinInfo=null;_s.gtinLooked='';_s.filled=[];_s.focus='gtin'}
   if(view==='settings')_s.editForm=null;
   _render();
 }
@@ -769,6 +794,7 @@ async function _submitAdd(printNow=false){
       description:f.description,category_id:f.category_id,
       portions:parseInt(f.portions),package_total:parseInt(f.package_total),
       freezer_unit:f.freezer_unit,frozen_date:f.frozen_date,
+      ...(f.gtin.replace(/\D/g,'')?{gtin:f.gtin.replace(/\D/g,'')}:{}),
     });
     const ids=(res?.entries||[]).map(e=>e.id).filter(Number.isInteger);
     _s.filter='all';
@@ -818,6 +844,157 @@ async function _deleteUnit(id){
   if(!confirm(`Gefriereinheit „${unit?unit.name:id}" löschen?`))return;
   try{await _callSvc('delete_freezer_unit',{id});_reload();}
   catch(err){_s.error=String(err.message||err);_render();}
+}
+
+// ── EAN / Barcode ─────────────────────────────────────────────────────────
+const GTIN_FIELDS=['description','category_id','portions','freezer_unit'];
+function _unfill(el){
+  if(!_s.filled.includes(el.name))return;
+  _s.filled=_s.filled.filter(k=>k!==el.name);
+  el.classList.remove('filled');
+}
+async function _lookupGtin(){
+  const f=_s.form,gtin=(f.gtin||'').replace(/\D/g,'');
+  if(gtin===_s.gtinLooked)return;
+  // A new EAN replaces whatever the previous lookup filled in.
+  const blank=_emptyForm();
+  for(const k of _s.filled)f[k]=blank[k];
+  _s.filled=[];_s.gtinLooked=gtin;
+  if(!gtin){_s.gtinInfo=null;_render();return}
+  if(gtin.length<8||gtin.length>14){_s.gtinInfo={ok:false,text:'EAN: 8 bis 14 Ziffern'};_s.focus='gtin';_render();return}
+  f.gtin=gtin;
+  _s.gtinInfo={ok:false,text:'Suche …'};_render();
+  let res;
+  try{res=await _callSvcData('lookup_gtin',{gtin})}
+  catch(err){res={source:'error',error:String(err.message||err)}}
+  if(_s.view!=='add'||_s.form!==f||f.gtin!==gtin)return;
+  const set=(k,v)=>{
+    if(v==null||v==='')return;
+    if(k==='category_id'&&!(_d.categories||[]).some(c=>c.id===v))return;
+    if(k==='freezer_unit'&&!(_d.freezer_units||[]).some(u=>u.id===v))return;
+    const empty=k==='portions'?String(f.portions)===String(blank.portions):!f[k];
+    if(!empty)return;
+    f[k]=v;_s.filled.push(k);
+  };
+  const src=res?.source;
+  if(src==='entry'){
+    for(const k of GTIN_FIELDS)set(k,res[k]);
+    _s.gtinInfo={ok:true,text:`✓ Aus eigenem Eintrag vom ${String(res.entry_date||'').split('-').reverse().join('.')}`};
+  }else if(src==='openfoodfacts'){
+    set('description',res.description);
+    _s.gtinInfo={ok:true,text:'✓ Open Food Facts'};
+  }else if(src==='error'){
+    _s.gtinInfo={ok:false,text:'Open Food Facts nicht erreichbar'};
+  }else{
+    _s.gtinInfo={ok:false,text:'Kein Produkt gefunden'};
+  }
+  _s.focus=['description','category_id','freezer_unit'].find(k=>!f[k])||null;
+  _render();
+}
+
+let _scan=null;
+function _scanMsg(text){_s.gtinInfo={ok:false,text};_render()}
+// The panel runs in HA's sandboxed iframe, where the camera is blocked. Run the
+// scanner in the (same-origin) HA window instead, falling back to this window.
+function _scanWin(){try{return window.parent.document?window.parent:window}catch{return window}}
+async function _openScanner(){
+  if(_scan)return;
+  const W=_scanWin(),D=W.document;
+  if(!('BarcodeDetector' in W))return _scanMsg('Kamera-Scan wird von diesem Browser nicht unterstützt. Hand-Scanner oder Nummer eintippen.');
+  if(!W.navigator.mediaDevices?.getUserMedia)return _scanMsg('Kamera nur über HTTPS oder localhost verfügbar.');
+  let formats=[];
+  try{const sup=await W.BarcodeDetector.getSupportedFormats();formats=['ean_13','ean_8','upc_a','upc_e'].filter(x=>sup.includes(x))}catch{}
+  if(!formats.length)return _scanMsg('Dieser Browser erkennt keine EAN-Barcodes.');
+  const box=D.createElement('div');
+  box.style.cssText='position:fixed;inset:0;z-index:10000;background:#000d;display:grid;place-items:center;padding:16px;font-family:system-ui,sans-serif';
+  box.innerHTML=`<div style="width:min(480px,100%);display:grid;gap:10px;background:#1e293b;padding:12px;border-radius:8px">
+    <video playsinline muted style="width:100%;max-height:60vh;object-fit:cover;border-radius:6px;background:#000"></video>
+    <p style="margin:0;font-size:12px;color:#94a3b8;text-align:center">Warte auf Kamera-Freigabe … (ggf. in der Adressleiste erlauben)</p>
+    <button type="button" style="padding:6px 12px;border-radius:5px;border:1px solid #334155;background:none;color:#94a3b8;cursor:pointer;font-size:12px">✕ Abbrechen</button></div>`;
+  const onKey=e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();_closeScanner()}};
+  box.querySelector('button').addEventListener('click',_closeScanner);
+  D.addEventListener('keydown',onKey,true);
+  D.body.appendChild(box);
+  const scan=_scan={box,stream:null,timer:null,off:()=>D.removeEventListener('keydown',onKey,true)};
+  const msg=box.querySelector('p');
+  const status=(text,error)=>{msg.textContent=text;msg.style.color=error?'#f87171':'#94a3b8'};
+  try{
+    scan.stream=await W.navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});
+  }catch(err){
+    if(_scan!==scan)return;
+    // Keep the overlay open so the user sees why the camera stays black.
+    const hint={
+      NotAllowedError:'Kamera blockiert: im Schloss-Symbol der Adressleiste erlauben (macOS: Systemeinstellungen > Datenschutz & Sicherheit > Kamera > Chrome).',
+      NotFoundError:'Keine Kamera gefunden.',
+      NotReadableError:'Kamera wird von einer anderen App benutzt.',
+      OverconstrainedError:'Keine passende Kamera gefunden.',
+    }[err.name]||'Kamera nicht verfügbar.';
+    status(`${hint} (${err.name}: ${err.message})`,true);
+    return;
+  }
+  if(_scan!==scan){scan.stream.getTracks().forEach(t=>t.stop());return}
+  const video=box.querySelector('video');
+  const stop=()=>{scan.stream?.getTracks().forEach(t=>t.stop());scan.stream=null};
+  const useCam=async id=>{
+    stop();
+    let s;
+    try{s=await W.navigator.mediaDevices.getUserMedia({video:{deviceId:{exact:id}},audio:false})}
+    catch(err){status(`Kamera startet nicht (${err.name}: ${err.message})`,true);return false}
+    if(_scan!==scan){s.getTracks().forEach(t=>t.stop());return false}
+    stop();scan.stream=s;return true;
+  };
+  const play=async()=>{
+    video.srcObject=scan.stream;
+    try{await video.play();status('Barcode in die Kamera halten')}
+    catch(err){status(`Video startet nicht (${err.name}: ${err.message})`,true)}
+  };
+  // Chrome may default to a virtual camera without a feed (Insta360, OBS …); labels are only readable after permission.
+  let cams=[];
+  try{cams=(await W.navigator.mediaDevices.enumerateDevices()).filter(d=>d.kind==='videoinput')}catch{}
+  if(_scan!==scan)return;
+  const cur=scan.stream.getVideoTracks()[0]?.getSettings().deviceId;
+  let saved=null;try{saved=localStorage.getItem('fk_camera')}catch{}
+  const real=cams.filter(c=>!/virtual|obs|elgato|insta360|camo|snap|ndi/i.test(c.label));
+  const pick=(cams.find(c=>c.deviceId===saved)||real.find(c=>/facetime|built-in|integrated|back|rück|environment/i.test(c.label))||real[0])?.deviceId||cur;
+  if(pick&&pick!==cur)await useCam(pick);
+  if(_scan!==scan)return;
+  if(cams.length>1){
+    const sel=D.createElement('select');
+    sel.setAttribute('aria-label','Kamera');
+    sel.style.cssText='width:100%;padding:6px 8px;border-radius:5px;border:1px solid #334155;background:#0f172a;color:#f1f5f9;font-size:13px';
+    for(const c of cams)sel.add(new Option(c.label||`Kamera ${sel.length+1}`,c.deviceId));
+    sel.value=pick||cur||'';
+    sel.addEventListener('change',async()=>{
+      try{localStorage.setItem('fk_camera',sel.value)}catch{}
+      status('Kamera wird gewechselt …');
+      if(await useCam(sel.value))await play();
+    });
+    msg.before(sel);
+  }
+  if(scan.stream)await play();
+  const detector=new W.BarcodeDetector({formats});
+  const tick=async()=>{
+    if(_scan!==scan)return;
+    try{
+      const hit=(await detector.detect(video)).find(c=>/^\d{8,14}$/.test(c.rawValue));
+      if(hit&&_scan===scan){
+        _closeScanner();
+        _s.form.gtin=hit.rawValue;
+        _lookupGtin();
+        return;
+      }
+    }catch{}
+    scan.timer=setTimeout(tick,150);
+  };
+  tick();
+}
+function _closeScanner(){
+  if(!_scan)return;
+  clearTimeout(_scan.timer);
+  _scan.stream?.getTracks().forEach(t=>t.stop());
+  _scan.off();
+  _scan.box.remove();
+  _scan=null;
 }
 
 function _lookupWithdraw(){
@@ -920,6 +1097,8 @@ document.addEventListener('scroll',_closeContextMenu,true);
 window.addEventListener('blur',()=>{if(_s.columnsOpen){_s.columnsOpen=false;_render()}});
 document.addEventListener('change',_onChange);
 document.addEventListener('input',_onInput);
+// Select the EAN on focus so the next scan replaces it instead of appending.
+document.addEventListener('focusin',e=>{if(e.target.name==='gtin')e.target.select()});
 document.addEventListener('submit',e=>{e.preventDefault();_onSubmit(e)});
 </script>
 </body>

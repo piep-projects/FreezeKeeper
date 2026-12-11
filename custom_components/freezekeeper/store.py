@@ -66,6 +66,7 @@ class FreezeKeeperStore:
         package_total: int,
         freezer_unit: str,
         frozen_date: date,
+        gtin: str | None = None,
     ) -> list[FreezeEntry]:
         category = self._categories[category_id]
         mhd_min = frozen_date + timedelta(days=category.min_days)
@@ -86,6 +87,7 @@ class FreezeKeeperStore:
                 mhd_max=mhd_max,
                 status=EntryStatus.ACTIVE,
                 created_at=now,
+                gtin=gtin or None,
             )
             self._entries[self._next_id] = entry
             self._next_id += 1
@@ -136,6 +138,11 @@ class FreezeKeeperStore:
         self._entries.update(zip(ids, updated))
         await self._async_save()
         return updated
+
+    def get_latest_entry_by_gtin(self, gtin: str) -> FreezeEntry | None:
+        """Most recently created entry (active or withdrawn) with this GTIN."""
+        matches = [e for e in self._entries.values() if e.gtin == gtin]
+        return max(matches, key=lambda e: (e.created_at, e.id), default=None)
 
     def get_entry(self, entry_id: int) -> FreezeEntry | None:
         return self._entries.get(entry_id)
